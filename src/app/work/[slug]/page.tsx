@@ -108,14 +108,14 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
               </a>
             )}
           </div>
-          {p.photo && <Photo id={p.photo} aspect="aspect-[4/5]" priority className="mt-10 sm:max-w-sm" sizes="(min-width: 640px) 24rem, 100vw" />}
+          {p.photo && <Photo id={p.photo} aspect="aspect-[4/5]" priority className="mt-10 max-w-xs" sizes="20rem" />}
         </Container>
       </header>
 
       <Container className="py-8 sm:py-12">
         <div className="divide-y divide-line">
           {sections.map((s) => (
-            <section key={s.id} aria-labelledby={s.id} className="grid scroll-mt-8 gap-4 py-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+            <section key={s.id} aria-labelledby={s.id} className="grid scroll-mt-24 gap-4 py-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
               <h2 id={s.id} className="text-xl font-medium sm:text-2xl">{s.title}</h2>
               <div className="min-w-0 space-y-4 text-base">
               <Paras text={s.text} />
@@ -148,14 +148,14 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
             </section>
           ))}
 
-          <section aria-labelledby="limitations" className="grid scroll-mt-8 gap-4 py-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <section aria-labelledby="limitations" className="grid scroll-mt-24 gap-4 py-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
             <h2 id="limitations" className="text-xl font-medium sm:text-2xl">Limitations</h2>
             <ul className="list-disc space-y-2 rounded-r-2xl border-l-4 border-clay bg-stone p-6 pl-10 text-base sm:p-8 sm:pl-12">
               {p.limitations.map((l) => <li key={l}>{l}</li>)}
             </ul>
           </section>
 
-          <section aria-labelledby="sources" className="grid scroll-mt-8 gap-4 py-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <section aria-labelledby="sources" className="grid scroll-mt-24 gap-4 py-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
             <h2 id="sources" className="text-xl font-medium sm:text-2xl">Sources</h2>
             <div className="min-w-0 space-y-4">
             {p.sources.length ? (
@@ -183,7 +183,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
           </section>
         </div>
 
-          <section aria-labelledby="next" className="on-dark mt-6 grid scroll-mt-8 gap-6 rounded-2xl bg-ink p-8 text-ivory sm:p-10 lg:grid-cols-[1fr_2fr] lg:items-center lg:gap-16">
+          <section aria-labelledby="next" className="on-dark mt-6 grid scroll-mt-24 gap-6 rounded-2xl bg-ink p-8 text-ivory sm:p-10 lg:grid-cols-[1fr_2fr] lg:items-center lg:gap-16">
             <div>
               <Eyebrow light>Next</Eyebrow>
               <h2 id="next" className="sr-only">Next</h2>

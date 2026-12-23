@@ -7,12 +7,12 @@ export const NAV = [
   { href: "/work/", label: "Work" },
   { href: "/speaking/", label: "Speaking" },
   { href: "/insights/", label: "Insights" },
+  { href: "/contact/", label: "Contact" },
 ];
 
 const MORE = [
   { href: "/research/", label: "Research" },
   { href: "/organisations/", label: "Organisations" },
-  { href: "/contact/", label: "Contact" },
 ];
 
 export function UpRight() {
@@ -26,7 +26,7 @@ export function UpRight() {
 export function Header({ name }: { name: string }) {
   const words = name.split(" ");
   return (
-    <header className="relative z-20 border-b border-line bg-ivory">
+    <header className="sticky top-0 z-40 border-b border-line bg-ivory/90 backdrop-blur-md supports-[backdrop-filter]:bg-ivory/80">
       <Container className="flex h-18 items-center justify-between gap-6">
         <Link href="/" className="font-serif text-lg font-medium whitespace-nowrap tracking-tight sm:text-xl">
           {words[0]} <span className="hidden sm:inline">{words.slice(1, -1).join(" ")} </span>
@@ -64,7 +64,7 @@ export function Header({ name }: { name: string }) {
                 <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.6" />
               </svg>
             </summary>
-            <nav aria-label="Mobile" className="absolute inset-x-0 top-full border-b border-line bg-ivory shadow-sm">
+            <nav aria-label="Mobile" className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-line bg-ivory shadow-sm">
               <Container>
                 <ul className="flex flex-col py-3 text-base font-medium">
                   {[...NAV, ...MORE].map((n) => (

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getExpertise, getProjects } from "@/lib/content";
 import { canonical, withSocial } from "@/lib/site";
 import { Arrow, Button, Container, PageHero, Paras } from "@/components/ui";
-import { Photo } from "@/components/Photo";
+import { PhotoGallery } from "@/components/Photo";
 
 export const metadata: Metadata = withSocial({
   title: "Applied AI, Climate and Data Governance — Yazid Mikail",
@@ -17,10 +17,8 @@ export default function Expertise() {
   return (
     <>
       <PageHero eyebrow="Expertise" title="Four questions I help teams answer" intro={e.intro} />
-      <Container className="grid gap-6 pt-14 sm:grid-cols-3">
-        <Photo id="just-transition-talk" aspect="aspect-[4/3]" sizes="(min-width: 640px) 33vw, 100vw" />
-        <Photo id="beta-project-responsible-ai" aspect="aspect-[4/3]" sizes="(min-width: 640px) 33vw, 100vw" />
-        <Photo id="genz-electoral-integrity" aspect="aspect-[4/3]" sizes="(min-width: 640px) 33vw, 100vw" />
+      <Container className="pt-14">
+        <PhotoGallery cols={3} ids={["just-transition-talk", "beta-project-responsible-ai", "genz-electoral-integrity"]} />
       </Container>
       <Container className="py-20">
         <ol className="divide-y divide-line border-y border-line">

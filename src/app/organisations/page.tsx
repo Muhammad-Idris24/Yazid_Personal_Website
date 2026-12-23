@@ -27,7 +27,7 @@ export default function Organisations() {
               <h2 className="mt-3 text-2xl font-medium">{o.name}</h2>
               <p className="mt-2 text-sm font-semibold uppercase tracking-wider text-ink/70">{o.kind}</p>
               <p className="mt-4 font-semibold text-accent">{[o.role, o.period].filter(Boolean).join(" · ")}</p>
-              {o.photo && <Photo id={o.photo} aspect="aspect-[4/3]" className="mt-6 max-w-sm" sizes="(min-width: 1024px) 24rem, 100vw" />}
+              {o.photo && <Photo id={o.photo} aspect="aspect-[3/2]" className="mt-6 max-w-sm" sizes="(min-width: 1024px) 24rem, 100vw" />}
               {o.website && (
                 <a href={o.website} rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold underline">
                   Visit website <Arrow />

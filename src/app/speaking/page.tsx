@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { ENGAGEMENT_LABELS, formatDate, getEvents, getProfile, getResources } from "@/lib/content";
+import { ENGAGEMENT_LABELS, formatDate, getEvents, getProfile, getResources, getSettings } from "@/lib/content";
 import { canonical, withSocial } from "@/lib/site";
+import { mailtoFor } from "@/lib/enquiry";
 import { Arrow, Button, Container, PageHero, Paras } from "@/components/ui";
-import { Photo, PhotoMasonry } from "@/components/Photo";
+import { Photo, PhotoGallery } from "@/components/Photo";
 
 export const metadata: Metadata = withSocial({
   title: "Invite Yazid Mikail to Speak on AI and Climate",
@@ -20,6 +21,7 @@ const TOPICS = [
 const KIND_LABEL = { speaking: "Speaking / presenting", facilitation: "Facilitation", teaching: "Teaching", attendance: "Attendance", media: "Media coverage" } as const;
 
 export default function Speaking() {
+  const s = getSettings();
   const p = getProfile();
   const events = getEvents();
   const resources = getResources();
@@ -37,13 +39,13 @@ export default function Speaking() {
         title="Invite me to speak"
         intro="I speak and facilitate workshops on climate information, responsible AI adoption and data governance, in English and Hausa."
       >
-        <div className="mt-8"><Button href="/contact/">Send a speaking enquiry <Arrow /></Button></div>
+        <div className="mt-8"><Button href={s.email ? mailtoFor(s.email, "speaking") : "/contact/"}>Send a speaking enquiry <Arrow /></Button></div>
       </PageHero>
 
       <section aria-label="Photos from panels and events" className="pt-14 sm:pt-16">
-        <Container className="grid gap-6 md:grid-cols-6">
-          <Photo id="cop30-podium" aspect="aspect-[4/3]" className="md:col-span-4" priority sizes="(min-width: 768px) 60vw, 100vw" />
-          <Photo id="egri-facilitator-2026" aspect="aspect-[4/5] md:aspect-[2/3]" className="md:col-span-2" sizes="(min-width: 768px) 30vw, 100vw" />
+        <Container className="grid gap-6 md:grid-cols-3">
+          <Photo id="cop30-podium" aspect="aspect-[16/10]" className="md:col-span-2" priority sizes="(min-width: 768px) 60vw, 100vw" />
+          <Photo id="egri-facilitator-2026" aspect="aspect-[16/10] md:aspect-[4/5]" sizes="(min-width: 768px) 30vw, 100vw" />
         </Container>
       </section>
 
@@ -53,7 +55,7 @@ export default function Speaking() {
           <p className="mt-3 max-w-2xl text-ink/80">
             Negotiations, summits, workshops and community events. Captions describe what each photo shows.
           </p>
-          <PhotoMasonry
+          <PhotoGallery
             className="mt-10"
             ids={[
               "cop31-unfccc-table",

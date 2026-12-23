@@ -48,6 +48,12 @@
 - Vercel address (yazid-personal-website-ten.vercel.app) checked 23 Dec: it serves the initial commit — no og:image, card URL returns 404. This session's work is not yet committed. On Vercel the share-card base URL comes from VERCEL_PROJECT_PRODUCTION_URL automatically; keep NEXT_PUBLIC_SITE_URL and SITE_INDEXABLE unset until yazidsmikail.com is attached, so the temporary vercel.app address is never indexed.
 - Checked: lint, typecheck, build; no horizontal overflow on 6 photo pages at 320/768 px; homepage and Speaking layouts viewed at 1440 px.
 
+## Contact, images and navigation (23 Dec 2026, owner requests)
+- Contact form removed (component, /api/contact route, Resend settings). Contact is now email (yazidsmikail@gmail.com, owner-supplied) and LinkedIn (https://www.linkedin.com/in/yazid-s-mikail/, owner-supplied; tracking parameters removed). Topic links open an email with a subject line and prompts. Privacy notice updated (no form; Gmail, LinkedIn and Vercel named; retention still to be stated). Email and LinkedIn also appear in the footer and Person structured data (sameAs).
+- Images: one presentation system — uniform thumbnail grids (3:2 events, 4:5 portraits), small captions, calmer frames, and a full-size viewer (uncropped, with caption, arrow keys, Esc). Applied to the homepage, Speaking, About and Expertise; case, organisation, contact and band photos resized. Homepage About photo swapped for a 2400 px original (meeting-name-placard).
+- Header is sticky on all pages; side columns and anchor targets offset to sit below it; mobile menu scrolls within the viewport.
+- Checked: lint, typecheck, build; no horizontal overflow on 6 pages at 320/768 px; email links, viewer, sticky header (desktop and mobile) checked in the browser.
+
 ## Tests actually run (23 Dec 2026, local Windows)
 - `eslint` — pass. `tsc --noEmit` — pass. `next build` — pass (22 static pages).
 - Production server (`next start`): redirects returned expected 308/307 targets; draft articles 404; Insights/Speaking show empty-state copy; robots `Disallow: /`; `noindex, nofollow` meta; `POST /api/contact` → 503 (form closed).

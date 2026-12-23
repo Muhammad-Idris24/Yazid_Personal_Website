@@ -65,7 +65,7 @@ export default async function Article({ params }: PageProps<"/insights/[slug]">)
       </header>
 
       <Container className="grid gap-10 py-14 lg:grid-cols-[1fr_2.2fr] lg:gap-20">
-        <aside className="space-y-6 text-sm lg:sticky lg:top-8 lg:self-start">
+        <aside className="space-y-6 text-sm lg:sticky lg:top-24 lg:self-start">
           <dl className="space-y-4">
             <div><dt className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ink/70">Author</dt><dd className="mt-1 font-serif text-lg">{p.author}</dd></div>
             <div><dt className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ink/70">Published</dt><dd className="mt-1"><time dateTime={p.date}>{formatDate(p.date)}</time></dd></div>
