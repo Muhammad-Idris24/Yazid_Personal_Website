@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* Design tokens — see docs/DECISIONS.md. Warm editorial palette (owner dropped forest green, 23 Dec 2026).
+   Contrast: ink/ivory 15.5:1 · ink/stone 13.7:1 · accent/ivory 5.5:1 · ivory/accent 5.5:1 · gold/ink 6.7:1 · clay/ivory 6.5:1
+   · ink-70%/ivory 6.0:1 · ivory-60%/ink 6.4:1. Gold is a fill colour only: never gold text on light backgrounds. */
+@theme {
+  --color-ink: #1d1b18;
+  --color-ink-900: #121110;
+  --color-accent: #845a1e;
+  --color-stone: #ece5d8;
+  --color-ivory: #f7f3ec;
+  --color-gold: #c99a45;
+  --color-clay: #903f31;
+  --color-line: #ddd5c7;
+
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+
+}
+
+@layer base {
+  html {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-light :focus-visible, main :focus-visible {
+    outline-color: var(--color-accent);
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-gold);
+  }
+  ::selection { background: var(--color-gold); color: var(--color-ink); }
+  summary { cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Long-form article typography */
+.prose-article { font-size: 1.0625rem; line-height: 1.75; overflow-wrap: anywhere; min-width: 0; }
+.prose-article > * + * { margin-top: 1.25em; }
+.prose-article h2 { font-size: 1.5rem; margin-top: 2em; }
+.prose-article h3 { font-size: 1.2rem; margin-top: 1.75em; }
+.prose-article a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+.prose-article a:hover { color: var(--color-clay); }
+.prose-article ul { list-style: disc; padding-left: 1.4em; }
+.prose-article ol { list-style: decimal; padding-left: 1.4em; }
+.prose-article li + li { margin-top: 0.4em; }
+.prose-article blockquote { border-left: 3px solid var(--color-gold); padding-left: 1.1em; font-family: var(--font-serif); font-size: 1.125rem; }
+.prose-article strong { font-weight: 650; }
+.prose-article table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 1rem; }
+.prose-article th, .prose-article td { border-bottom: 1px solid var(--color-line); padding: 0.5em; text-align: left; }
+.prose-article hr { border-color: var(--color-line); }
+
+.faq-item[open] .faq-icon { transform: rotate(45deg); }
+.faq-icon { transition: transform 0.2s ease; }

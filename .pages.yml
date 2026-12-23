@@ -1,0 +1,355 @@
+# Pages CMS configuration — https://pagescms.org/docs/configuration/
+# Only records with status "published" appear on the live site.
+# Keep private notes, CVs and verification evidence out of every field.
+
+media:
+  input: public/uploads
+  output: /uploads
+  rename: safe
+
+components:
+  status:
+    name: status
+    label: Publication status
+    type: select
+    required: true
+    default: draft
+    description: "Only **published** records appear on the live site. Draft and reviewed records show only in local and preview builds."
+    options:
+      values:
+        - { value: draft, label: Draft }
+        - { value: reviewed, label: Reviewed }
+        - { value: published, label: Published }
+        - { value: retired, label: Retired }
+  source:
+    type: object
+    list: true
+    fields:
+      - { name: label, type: string, required: true }
+      - { name: url, type: string, pattern: { regex: "^https://\\S+$", message: "Use a full https:// link." } }
+
+content:
+  - name: site
+    label: Site
+    type: group
+    items:
+      - name: settings
+        label: Site settings & contact
+        type: file
+        path: content/settings.json
+        fields:
+          - { name: name, label: Full name, type: string, required: true }
+          - { name: short_name, label: Short name, type: string, required: true }
+          - { name: headline, label: Professional headline, type: string, required: true }
+          - { name: core_statement, label: Core statement, type: string, required: true }
+          - { name: descriptor, label: Supporting descriptor, type: string }
+          - { name: location, label: Base, type: string }
+          - { name: show_location, label: Show base publicly, type: boolean }
+          - { name: working_languages, label: Working languages, type: string }
+          - name: email
+            label: Public email (owner-approved only)
+            type: string
+            description: "Leave empty until Yazid confirms the exact address from the CV. It is hidden when empty."
+            pattern: { regex: "^$|^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", message: "Enter a valid email address or leave empty." }
+          - name: linkedin_url
+            label: LinkedIn profile URL (verified only)
+            type: string
+            pattern: { regex: "^$|^https://(www\\.)?linkedin\\.com/in/[^/]+/?$", message: "Use a full linkedin.com/in/ profile URL or leave empty." }
+          - name: contact_form_enabled
+            label: Contact form enabled
+            type: boolean
+            description: "Turn on only after the mail provider, inbox and an end-to-end test are approved. The server also requires CONTACT_DELIVERY to be configured."
+          - { name: portrait, label: Approved portrait, type: image, description: "Rights-cleared, owner-approved photograph only." }
+          - { name: portrait_alt, label: Portrait alt text, type: string }
+      - name: profile
+        label: Profile & biographies
+        type: file
+        path: content/profile.json
+        fields:
+          - { name: about_intro, label: About — opening line, type: text }
+          - { name: flood_story, label: About — childhood flood detail, type: text }
+          - { name: flood_story_approved, label: Flood detail approved by Yazid, type: boolean }
+          - { name: training, label: About — training, type: text }
+          - { name: where_i_started, label: About — where I started, type: text }
+          - { name: current_work, label: About — what I work on now, type: text }
+          - { name: what_i_want_to_build, label: About — what I want to build, type: text }
+          - { name: hobbies, label: About — away from work, type: text }
+          - { name: hobbies_approved, label: Hobbies approved by Yazid, type: boolean }
+          - { name: bio_50, label: 50-word biography, type: text }
+          - { name: bio_100, label: 100-word biography, type: text }
+          - { name: bio_150, label: 150-word biography, type: text }
+          - { name: bio_250, label: 250-word executive biography, type: text }
+          - { name: host_intro, label: Host introduction, type: text }
+          - { name: byline, label: Article byline, type: text }
+          - { name: education, label: Education, type: text }
+      - name: home
+        label: Homepage
+        type: file
+        path: content/home.json
+        fields:
+          - { name: hero_intro, label: Hero introduction, type: text, required: true }
+          - { name: hero_identity, label: Hero identity line, type: string }
+          - { name: hero_credentials, label: Hero credentials line, type: string }
+          - { name: feature_question, label: Featured question, type: string }
+          - { name: feature_body, label: Featured question body, type: text }
+          - { name: work_with_me, label: Work with me, type: text }
+          - { name: organisations_intro, label: Organisations intro, type: text }
+          - name: faq
+            label: Frequently asked questions
+            type: object
+            list: true
+            fields:
+              - { name: question, type: string, required: true }
+              - { name: answer, type: text, required: true }
+      - name: expertise
+        label: Expertise page
+        type: file
+        path: content/expertise.json
+        fields:
+          - { name: intro, type: text }
+          - name: areas
+            type: object
+            list: true
+            fields:
+              - { name: title, type: string, required: true }
+              - { name: question, type: string }
+              - { name: body, type: text }
+              - { name: related_case, label: Related case slug, type: string }
+          - { name: open_questions, type: text }
+      - name: advisory
+        label: Advisory page
+        type: file
+        path: content/advisory.json
+        fields:
+          - { name: intro, type: text }
+          - name: services
+            type: object
+            list: true
+            fields:
+              - { name: title, type: string, required: true }
+              - { name: body, type: text }
+              - { name: outputs, label: Possible outputs, type: string }
+          - { name: how_we_work, label: How we would work together, type: text }
+      - name: photos
+        label: Photos
+        type: file
+        path: content/photos.json
+        fields:
+          - name: photos
+            label: Photos
+            type: object
+            list: true
+            fields:
+              - { name: id, label: "ID (used by pages and case studies; do not change once in use)", type: string, required: true }
+              - { name: src, label: Image, type: image, required: true }
+              - { name: width, label: Width in pixels, type: number, required: true }
+              - { name: height, label: Height in pixels, type: number, required: true }
+              - { name: position, label: "Focal point for cropping (e.g. 50% 20%)", type: string }
+              - { name: alt, label: Alt text (describe what is visible), type: string, required: true }
+              - { name: caption, label: "Caption (only what is visible or verified; leave empty if unsure)", type: string }
+
+  - name: insights
+    label: Insights
+    type: collection
+    path: content/insights
+    filename: "{primary}.md"
+    view:
+      primary: slug
+      fields: [title, status, date, topic]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: slug, type: string, required: true, pattern: { regex: "^[a-z0-9]+(-[a-z0-9]+)*$", message: "Lowercase letters, numbers and hyphens only." } }
+      - { name: status, component: status }
+      - { name: date, type: date, required: true }
+      - { name: author, type: string, required: true, description: "Preserve original bylines (e.g. Yazid S. Mikail) on migrated posts." }
+      - name: topic
+        type: select
+        required: true
+        options:
+          values:
+            - { value: ai-in-practice, label: AI in practice }
+            - { value: climate-intelligence, label: Climate intelligence }
+            - { value: data-and-public-policy, label: Data and public policy }
+            - { value: building-institutions, label: Building institutions }
+      - { name: excerpt, type: text, required: true }
+      - { name: related_case, label: Related case slug, type: string }
+      - { name: cover, type: image, description: "Rights-cleared images only." }
+      - { name: cover_alt, label: Cover alt text, type: string }
+      - { name: cover_credit, label: Cover credit, type: string }
+      - { name: legacy, label: Migrated from old site, type: boolean }
+      - { name: legacy_url, label: Original URL, type: string, description: "Used to build the redirect from the old address." }
+      - { name: legacy_media_removed, label: Images removed during migration, type: number, description: "Images from the old post were not migrated because their rights are not cleared." }
+      - { name: body, type: rich-text }
+
+  - name: projects
+    label: Case studies
+    type: collection
+    path: content/projects
+    filename: "{primary}.md"
+    view:
+      primary: slug
+      fields: [title, status, order]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: slug, type: string, required: true, pattern: { regex: "^[a-z0-9]+(-[a-z0-9]+)*$", message: "Lowercase letters, numbers and hyphens only." } }
+      - { name: status, component: status }
+      - { name: order, type: number }
+      - { name: card_title, type: string }
+      - { name: card_summary, type: text }
+      - { name: photo, label: Photo ID (from Site → Photos), type: string }
+      - { name: tags, type: string, list: true }
+      - { name: lede, type: text, required: true }
+      - { name: location, type: string }
+      - { name: organisation, type: string }
+      - { name: website, label: Project website, type: string, pattern: { regex: "^(https://.+)?$", message: "Use a full https:// address" } }
+      - { name: period, type: string }
+      - { name: role, label: "Yazid's role (short)", type: string, required: true }
+      - { name: context, type: text, required: true }
+      - { name: role_detail, label: "Yazid's role", type: text, required: true }
+      - { name: team_contribution, label: Team contribution, type: text, required: true }
+      - { name: approach, type: text, required: true }
+      - { name: evidence, type: text, required: true }
+      - { name: limitations, type: string, list: true, required: true }
+      - { name: next_action, label: Next action, type: text }
+      - { name: metrics_caption, type: string }
+      - name: metrics
+        type: object
+        list: true
+        fields:
+          - { name: sample, type: string, required: true }
+          - { name: accuracy, type: string }
+          - { name: precision, type: string }
+          - { name: recall, type: string }
+      - { name: sources, component: source }
+      - name: enquiry_type
+        type: select
+        options:
+          values: [advisory, board, speaking, research, partnership, company, media, other]
+      - { name: body, type: rich-text }
+
+  - name: research
+    label: Research
+    type: collection
+    path: content/research
+    view:
+      fields: [title, status, date, kind]
+      default: { sort: date, order: desc }
+    filename: "{primary}.md"
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: status, component: status }
+      - name: kind
+        type: select
+        required: true
+        options:
+          values:
+            - { value: co-authored, label: Co-authored }
+            - { value: institutional, label: Institutional (Nest Africa) }
+      - { name: authors, type: string, required: true, description: "Credit every author. Do not attribute institutional work to Yazid individually." }
+      - { name: date, type: date, required: true }
+      - name: date_precision
+        type: select
+        options: { values: [day, month, year] }
+      - { name: venue, type: string }
+      - { name: summary, type: text }
+      - { name: url, type: string }
+      - { name: related_case, label: Related case slug, type: string }
+      - { name: body, type: rich-text }
+
+  - name: events
+    label: Speaking & media
+    type: collection
+    path: content/events
+    filename: "{primary}.md"
+    view:
+      fields: [title, status, date, engagement_status]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Event, type: string, required: true }
+      - { name: status, component: status }
+      - { name: date, type: date, required: true }
+      - name: date_precision
+        type: select
+        options: { values: [day, month, year] }
+      - name: kind
+        type: select
+        required: true
+        options:
+          values:
+            - { value: speaking, label: Speaking / presenting }
+            - { value: facilitation, label: Facilitation }
+            - { value: teaching, label: Teaching }
+            - { value: attendance, label: Attendance }
+            - { value: media, label: Media coverage }
+      - name: engagement_status
+        label: Engagement status
+        type: select
+        required: true
+        description: "Never upgrade invited/selected/prepared to delivered without a source. A published event needs a confirmed status, role and source link, or the build fails."
+        options:
+          values: [to-confirm, invited, selected, prepared, attended, delivered, covered, published]
+      - { name: role, type: string, description: "Use speaker, presenter, facilitator or keynote only when the source confirms it." }
+      - { name: topic, type: string }
+      - { name: location, type: string }
+      - { name: host, type: string }
+      - { name: source_url, label: Source link, type: string }
+      - { name: body, type: rich-text }
+
+  - name: experience
+    label: Experience
+    type: collection
+    path: content/experience
+    filename: "{primary}.md"
+    view:
+      fields: [organisation, role, type, status]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: organisation, type: string, required: true }
+      - { name: role, type: string, required: true }
+      - name: type
+        type: select
+        required: true
+        options:
+          values: [employment, assignment, advisory, teaching, mentorship, fellowship, education]
+      - { name: period, type: string, description: "Use exact dates only when supported." }
+      - { name: status, component: status }
+      - { name: order, type: number }
+      - { name: public_note, type: string }
+      - { name: body, label: Notes (not shown; no private or evidence notes), type: rich-text }
+
+  - name: organisations
+    label: Organisations
+    type: collection
+    path: content/organisations
+    filename: "{primary}.md"
+    view:
+      fields: [name, status, order]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: name, type: string, required: true }
+      - { name: status, component: status }
+      - { name: order, type: number }
+      - { name: role, type: string }
+      - { name: period, type: string }
+      - { name: kind, type: string }
+      - { name: summary, type: text }
+      - { name: detail, type: text }
+      - { name: photo, label: Photo ID (from Site → Photos), type: string }
+      - { name: who_should_contact, type: text }
+      - { name: website, type: string, description: "Verified canonical URL only." }
+      - { name: body, type: rich-text }
+
+  - name: resources
+    label: Resources & downloads
+    type: collection
+    path: content/resources
+    filename: "{primary}.md"
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: status, component: status }
+      - { name: description, type: text }
+      - { name: file, type: file, required: true }
+      - { name: rights, label: Rights / permission record, type: string, required: true }
+      - { name: body, type: rich-text }

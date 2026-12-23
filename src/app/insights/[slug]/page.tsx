@@ -1,0 +1,104 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { formatDate, getAllInsights, getInsight, getProfile, getProjects, getSettings, TOPICS } from "@/lib/content";
+import { renderMarkdown } from "@/lib/markdown";
+import { canonical, showDrafts, siteUrl } from "@/lib/site";
+import { Arrow, Button, Container, JsonLd } from "@/components/ui";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  const posts = getAllInsights();
+  // Static export of a dynamic route needs at least one param; the placeholder renders a 404.
+  return posts.length ? posts.map((p) => ({ slug: p.slug })) : [{ slug: "none" }];
+}
+
+export async function generateMetadata({ params }: PageProps<"/insights/[slug]">): Promise<Metadata> {
+  const p = getInsight((await params).slug);
+  if (!p) return {};
+  return {
+    title: `${p.title} — Yazid Mikail`,
+    description: p.excerpt,
+    alternates: canonical(`/insights/${p.slug}/`),
+    openGraph: { type: "article", publishedTime: p.date, authors: [p.author] },
+    robots: p.status === "published" && !showDrafts ? undefined : { index: false, follow: false },
+  };
+}
+
+export default async function Article({ params }: PageProps<"/insights/[slug]">) {
+  const { slug } = await params;
+  const p = getInsight(slug);
+  if (!p) notFound();
+  const profile = getProfile();
+  const s = getSettings();
+  const related = getProjects().find((x) => x.slug === p.related_case);
+
+  return (
+    <article>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: p.title,
+          datePublished: p.date,
+          author: { "@type": "Person", name: p.author },
+          description: p.excerpt,
+          ...(siteUrl ? { mainEntityOfPage: `${siteUrl}/insights/${p.slug}/` } : {}),
+        }}
+      />
+      <header className="border-b border-line">
+        <Container className="pt-14 pb-14 sm:pt-20">
+          <nav aria-label="Breadcrumb" className="text-xs font-semibold uppercase tracking-[0.18em] text-ink/70">
+            <Link href="/insights/" className="hover:text-accent">Insights</Link> <span aria-hidden>/</span> {TOPICS[p.topic]}
+          </nav>
+          <h1 className="mt-4 max-w-5xl text-3xl font-medium sm:text-4xl lg:text-5xl">{p.title}</h1>
+          <p className="mt-6 text-sm text-ink/75">
+            By {p.author} · <time dateTime={p.date}>{formatDate(p.date)}</time>
+          </p>
+        </Container>
+      </header>
+
+      <Container className="grid gap-10 py-14 lg:grid-cols-[1fr_2.2fr] lg:gap-20">
+        <aside className="space-y-6 text-sm lg:sticky lg:top-8 lg:self-start">
+          <dl className="space-y-4">
+            <div><dt className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ink/70">Author</dt><dd className="mt-1 font-serif text-lg">{p.author}</dd></div>
+            <div><dt className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ink/70">Published</dt><dd className="mt-1"><time dateTime={p.date}>{formatDate(p.date)}</time></dd></div>
+            <div><dt className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ink/70">Topic</dt><dd className="mt-1">{TOPICS[p.topic]}</dd></div>
+          </dl>
+          <Link href="/insights/" className="inline-flex items-center gap-2 font-semibold text-accent hover:text-clay">All insights <Arrow /></Link>
+        </aside>
+        <div className="min-w-0">
+        {p.legacy && (
+          <p className="mb-10 border-l-4 border-gold bg-white/60 p-4 text-sm text-ink/85">
+            First published on the previous website on {formatDate(p.date)}. Text preserved as originally written
+            {p.legacy_media_removed > 0 ? "; original images are not shown here." : "."}
+          </p>
+        )}
+        {p.cover && (
+          <figure className="mb-10">
+            <Image src={p.cover} alt={p.cover_alt} width={1200} height={675} className="h-auto w-full" />
+            {p.cover_credit && <figcaption className="mt-2 text-sm text-ink/70">{p.cover_credit}</figcaption>}
+          </figure>
+        )}
+        <div className="prose-article max-w-[78ch] lg:text-[1.125rem]" dangerouslySetInnerHTML={{ __html: renderMarkdown(p.body) }} />
+
+        <footer className="mt-16 space-y-8 border-t border-line pt-10">
+          {!p.legacy && <p className="max-w-[78ch] text-ink/80">{profile.byline}</p>}
+          <div className="flex flex-wrap gap-3">
+            {related && (
+              <Button href={`/work/${related.slug}/`}>
+                Explore {related.card_title || related.title} <Arrow />
+              </Button>
+            )}
+            <Button href="/contact/" variant="outline">
+              {related ? "Discuss an advisory review" : `Contact ${s.short_name}`}
+            </Button>
+          </div>
+        </footer>
+        </div>
+      </Container>
+    </article>
+  );
+}

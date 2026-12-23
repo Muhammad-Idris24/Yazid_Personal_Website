@@ -1,0 +1,11 @@
+{
+  "intro": "Bring me a decision you need to make. I can help you work out what to test, what could go wrong and what evidence would justify taking the next step.",
+  "services": [
+    { "title": "AI strategy and responsible adoption", "body": "Independent review or leadership workshop: map a workflow, identify human review points and agree a shortlist of trials.", "outputs": "Recommendation, risk register and review plan." },
+    { "title": "Applied research and technical review", "body": "Review a study design, assess available data or test whether a comparison answers the question.", "outputs": "Annotated method, limitations summary and decision-maker briefing." },
+    { "title": "Climate information and programme design", "body": "Review how guidance reaches intended users; compare messages for changes in timing or certainty; design a field protocol, outcome measures and learning plan.", "outputs": "Field protocol, outcome measures and learning plan." },
+    { "title": "Policy, governance and institutional advice", "body": "Review evidence, facilitate consultation or translate findings into policy options. I consider board and committee invitations where remit and time commitment are clear.", "outputs": "Evidence review, consultation design or policy options." },
+    { "title": "Executive learning and founder support", "body": "Practical workshops and technical clinics built around a real decision.", "outputs": "Workshop or clinic, with a reusable guide." }
+  ],
+  "how_we_work": "Tell me the decision, deadline and who will use the result. I’ll suggest a format, from a short review to a defined advisory assignment. If the work needs a delivery team, we can discuss an introduction to Nest Africa AI Consult. We agree scope and responsibility before work begins."
+}

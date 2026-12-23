@@ -1,0 +1,17 @@
+{
+  "hero_intro": "I’m a Nigerian data scientist and adviser working on climate intelligence and public policy. I help organisations test an idea, understand the evidence and decide whether to put it into practice.",
+  "hero_identity": "Data Scientist · AI for Good · Policy Innovation",
+  "hero_credentials": "Founder, Nest Africa AI Innovation Lab / Co-author, Africa Youth Climate Action Plan",
+  "feature_question": "What does “rain is likely” mean in Hausa?",
+  "feature_body": "A farmer deciding when to plant needs to know where rain is expected, when it might arrive and how certain the forecast is. At Nest Africa AI Innovation Lab, I lead our work on AyéMọlẹ AI, a multilingual climate platform built around questions like these.",
+  "work_with_me": "I advise on AI adoption, review research and help teams design climate programmes. I also lead workshops and speak about the choices behind the technology.",
+  "organisations_intro": "I founded Nest Africa AI Innovation Lab, help shape Nest Africa AI Consult’s services and lead Ripple Green Integrated Limited.",
+  "faq": [
+    { "question": "What kind of work do you take on?", "answer": "I advise on AI adoption, review research and help teams design climate programmes. I also lead workshops and speak about the choices behind the technology." },
+    { "question": "How can we start working together?", "answer": "Tell me the decision, deadline and who will use the result. I’ll suggest a format, from a short review to a defined advisory assignment. We agree scope and responsibility before work begins." },
+    { "question": "What if the work needs a full delivery team?", "answer": "If the work needs several specialists or a structured programme, we can discuss an introduction to Nest Africa AI Consult." },
+    { "question": "Do you speak at events and run workshops?", "answer": "Yes. I speak and facilitate workshops on climate information, responsible AI adoption and data governance. Share the audience, date, time zone, location and format." },
+    { "question": "Which languages do you work in?", "answer": "I work in both English and Hausa." },
+    { "question": "Do you consider board or committee invitations?", "answer": "I consider board and committee invitations where the remit and time commitment are clear. Share the mandate, term and expected time." }
+  ]
+}
