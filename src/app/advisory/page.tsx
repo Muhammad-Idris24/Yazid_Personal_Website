@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { getAdvisory } from "@/lib/content";
-import { canonical } from "@/lib/site";
+import { canonical, withSocial } from "@/lib/site";
 import { Arrow, Button, Container, PageHero } from "@/components/ui";
 import { Photo } from "@/components/Photo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "AI and Climate Advisory Services — Yazid Mikail",
   description: "Independent review, applied research, climate programme design, policy advice and executive learning.",
   alternates: canonical("/advisory/"),
-};
+});
 
 export default function Advisory() {
   const a = getAdvisory();
@@ -21,7 +21,7 @@ export default function Advisory() {
         </div>
       </PageHero>
       <Container className="grid gap-10 py-20 lg:grid-cols-[1fr_3fr] lg:gap-14">
-        <Photo id="portrait-suit-standing" caption={false} aspect="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[3/4]" className="lg:sticky lg:top-8 lg:self-start" sizes="(min-width: 1024px) 25vw, 100vw" />
+        <Photo id="sema-meeting" aspect="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[3/4]" className="lg:sticky lg:top-8 lg:self-start" sizes="(min-width: 1024px) 25vw, 100vw" />
         <ul className="grid gap-px overflow-hidden rounded-2xl bg-ink/15 md:grid-cols-2">
           {a.services.map((s, i) => (
             <li key={s.title} className="flex flex-col bg-ivory p-8">

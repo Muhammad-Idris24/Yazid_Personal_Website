@@ -1,7 +1,7 @@
 ---
 name: "Nest Africa AI Innovation Lab"
 status: published
-photo: nest-africa-banner
+photo: nest-africa-stand
 order: 1
 role: "Founder"
 period: "October 2024–present"

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { getProjects } from "@/lib/content";
-import { canonical } from "@/lib/site";
+import { canonical, withSocial } from "@/lib/site";
 import { Arrow, Button, Container, PageHero } from "@/components/ui";
 import { WorkCard } from "@/components/WorkCard";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Selected AI and Public Policy Projects — Yazid Mikail",
   description: "Case studies on multilingual climate information, satellite crop mapping, public data governance and youth climate policy.",
   alternates: canonical("/work/"),
-};
+});
 
 export default function Work() {
   const projects = getProjects();

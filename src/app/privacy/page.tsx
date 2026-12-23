@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { getSettings } from "@/lib/content";
-import { canonical } from "@/lib/site";
+import { canonical, withSocial } from "@/lib/site";
 import { Container, PageHero } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Website Privacy Notice — Yazid Mikail",
   description: "How this website handles personal data.",
   alternates: canonical("/privacy/"),
-};
+});
 
 /*
  * INCOMPLETE NOTICE — must be completed against the actual deployment before launch

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { EXPERIENCE_TYPES, getExperience, getProfile, getSettings } from "@/lib/content";
-import { canonical } from "@/lib/site";
+import { canonical, withSocial } from "@/lib/site";
 import { Arrow, Button, Container, PageHero, Paras } from "@/components/ui";
 import { Photo } from "@/components/Photo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "About Yazid Salahudeen Mikail — Data Scientist and Founder",
   description: "Nigerian data scientist and founder of Nest Africa AI Innovation Lab, working on applied AI, climate intelligence and public policy.",
   alternates: canonical("/about/"),
-};
+});
 
 export default function About() {
   const p = getProfile();
@@ -66,12 +66,17 @@ export default function About() {
         <Container>
           <h2 id="photos" className="text-2xl font-medium sm:text-3xl">At work and beyond</h2>
           <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+            <Photo id="portrait-traditional-cap" aspect="aspect-[3/4]" sizes="(min-width: 1024px) 25vw, 50vw" />
+            <Photo id="nest-africa-stand" aspect="aspect-[3/4]" sizes="(min-width: 1024px) 25vw, 50vw" />
+            <Photo id="portrait-black-and-white" aspect="aspect-[3/4]" sizes="(min-width: 1024px) 25vw, 50vw" />
             <Photo id="nest-africa-banner" aspect="aspect-[3/4]" sizes="(min-width: 1024px) 25vw, 50vw" />
             <Photo id="portrait-garden" aspect="aspect-[3/4]" sizes="(min-width: 1024px) 25vw, 50vw" />
             <Photo id="abuja-2021" aspect="aspect-[3/4]" sizes="(min-width: 1024px) 25vw, 50vw" />
             <Photo id="portrait-glasses" aspect="aspect-[3/4]" sizes="(min-width: 1024px) 25vw, 50vw" />
             <Photo id="coast-outdoors" aspect="aspect-[4/3]" className="col-span-2" sizes="(min-width: 1024px) 50vw, 100vw" />
+            <Photo id="outdoors-by-water" aspect="aspect-[4/3]" className="col-span-2" sizes="(min-width: 1024px) 50vw, 100vw" />
             <Photo id="portrait-white-shirt" aspect="aspect-[4/3]" className="col-span-2" sizes="(min-width: 1024px) 50vw, 100vw" />
+            <Photo id="workshop-facilitation" aspect="aspect-[4/3]" className="col-span-2" sizes="(min-width: 1024px) 50vw, 100vw" />
           </div>
         </Container>
       </section>

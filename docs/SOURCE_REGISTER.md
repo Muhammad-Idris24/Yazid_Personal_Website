@@ -70,3 +70,13 @@ Source: owner-supplied zip "Yazid Website Folder" (studio shoot, 10 files) and 1
 - `abuja-2021` carries a partial photographer watermark ("…Y - ABUJA 2021"); left intact.
 - Captions state only what is visible in the photo (placards, screens, banners). No event roles are inferred from photos.
 - **Owner to confirm:** photographer credit and publication rights for every photo; consent of other identifiable people in the event photos; whether the coast photo (personal) should appear while `hobbies_approved` is false.
+
+## Second photo batch (23 Dec 2026)
+
+Source: owner-supplied zip "Yazid Website Folder" (second export; 128 new photos, 3 videos, 1 document). 31 photos selected and added to `public/uploads/photos/` and `content/photos.json`.
+
+- Processing: HEIC files decoded with the Windows HEIF decoder to JPEG q95; all selected photos resized to at most 2400 px (Lanczos), EXIF orientation applied, all metadata stripped (removes GPS location). Three small originals (youngo-podium-baku, baku-podium-azerbaijan-flag, people-centred-tech-summit) enlarged 2× with Lanczos only. No retouching, colour change, cropping or AI generation.
+- Replaced low-resolution copies with originals from this batch: `panel-name-placard` → `kano-poetry-festival-panel`; `panel-ai-forum` (social-media screenshot with "2/11" overlay) → `ai-impact-summit-panel`.
+- Captions state only text visible in the photo (backdrops, screens, banners, placards). They do not assert Yazid's role at an event beyond what is visible (e.g. holding a microphone at a podium).
+- **Not published:** `CCF_2027_Project_Budget_and_Brief.docx` / `.pdf` (appears to be a private project budget — not opened, not copied into the repository); 3 videos (IMG_1358, IMG_1829, IMG_9461 .MOV); phone screenshots (lock screen, Instagram story with viewer names), food and street snaps; group photos where the focus is on other people; most personal travel photos (hobbies not yet approved).
+- **Owner to confirm:** photographer credits/rights (several carry event or photographer watermarks, e.g. iLEAD Africa, Future Forward, CFLI/FCIL Brain Builders); consent of other identifiable people; that the events shown may be named publicly. These photos may also help verify the 17 draft speaking/event records, whose status has not been changed.

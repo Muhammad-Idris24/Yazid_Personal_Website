@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { getOrganisations } from "@/lib/content";
-import { canonical } from "@/lib/site";
+import { canonical, withSocial } from "@/lib/site";
 import { Arrow, Button, Container, PageHero } from "@/components/ui";
 import { Photo } from "@/components/Photo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Nest Africa and Ripple Green — Yazid Mikail",
   description: "Nest Africa AI Innovation Lab, Nest Africa AI Consult and Ripple Green Integrated Limited: which organisation to contact.",
   alternates: canonical("/organisations/"),
-};
+});
 
 export default function Organisations() {
   const orgs = getOrganisations();

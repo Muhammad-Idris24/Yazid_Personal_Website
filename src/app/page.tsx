@@ -3,17 +3,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { UpRight } from "@/components/Header";
 import { getAllInsights, getHome, getOrganisations, getProfile, getProjects, getSettings, formatDate, TOPICS } from "@/lib/content";
-import { canonical, siteUrl } from "@/lib/site";
+import { canonical, siteUrl, withSocial, metadataBase } from "@/lib/site";
 import { Arrow, Button, Container, Eyebrow, JsonLd, SectionHeading } from "@/components/ui";
 import { Photo } from "@/components/Photo";
 import { WorkCard } from "@/components/WorkCard";
 import { Faq } from "@/components/Faq";
 import { PortraitSlot } from "@/components/PortraitSlot";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Yazid Salahudeen Mikail — Applied AI and Climate Intelligence",
   alternates: canonical("/"),
-};
+});
 
 export default function Home() {
   const s = getSettings();
@@ -34,7 +34,12 @@ export default function Home() {
         data={{
           "@context": "https://schema.org",
           "@type": "Person",
+          "@id": `${metadataBase.origin}/#person`,
           name: s.name,
+          alternateName: ["Yazid S. Mikail", "Yazid Mikail"],
+          image: new URL(s.portrait, metadataBase).toString(),
+          nationality: { "@type": "Country", name: "Nigeria" },
+          knowsAbout: ["Applied artificial intelligence", "Climate intelligence", "Weather and climate information services", "Data governance", "Public policy", "Remote sensing"],
           jobTitle: s.headline,
           description: profile.bio_50,
           ...(siteUrl ? { url: siteUrl } : {}),
@@ -199,9 +204,12 @@ export default function Home() {
             <Button href="/speaking/" variant="outline">Speaking and events <UpRight /></Button>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            <Photo id="panel-name-placard" aspect="aspect-[4/3] md:aspect-[3/4]" sizes="(min-width: 768px) 33vw, 100vw" />
-            <Photo id="youngo-delegate-seat" aspect="aspect-[4/3] md:aspect-[3/4]" sizes="(min-width: 768px) 33vw, 100vw" />
-            <Photo id="aycap-launch-2022" aspect="aspect-[4/3] md:aspect-[3/4]" sizes="(min-width: 768px) 33vw, 100vw" />
+            <Photo id="cop30-podium" aspect="aspect-[16/10]" className="md:col-span-2 md:row-span-2" sizes="(min-width: 768px) 66vw, 100vw" />
+            <Photo id="youngo-podium-baku" aspect="aspect-[16/10]" sizes="(min-width: 768px) 33vw, 100vw" />
+            <Photo id="rcoy-africa-accra" aspect="aspect-[16/10]" sizes="(min-width: 768px) 33vw, 100vw" />
+            <Photo id="wssd-doha-2025" aspect="aspect-[4/3]" sizes="(min-width: 768px) 33vw, 100vw" />
+            <Photo id="ai-impact-summit-panel" aspect="aspect-[4/3]" sizes="(min-width: 768px) 33vw, 100vw" />
+            <Photo id="kano-poetry-festival-panel" aspect="aspect-[4/3]" sizes="(min-width: 768px) 33vw, 100vw" />
           </div>
         </Container>
       </section>

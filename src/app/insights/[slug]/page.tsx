@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatDate, getAllInsights, getInsight, getProfile, getProjects, getSettings, TOPICS } from "@/lib/content";
 import { renderMarkdown } from "@/lib/markdown";
-import { canonical, showDrafts, siteUrl } from "@/lib/site";
+import { canonical, showDrafts, siteUrl, withSocial, metadataBase } from "@/lib/site";
 import { Arrow, Button, Container, JsonLd } from "@/components/ui";
 
 export const dynamicParams = false;
@@ -18,13 +18,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/insights/[slug]">): Promise<Metadata> {
   const p = getInsight((await params).slug);
   if (!p) return {};
-  return {
+  return withSocial({
     title: `${p.title} — Yazid Mikail`,
     description: p.excerpt,
     alternates: canonical(`/insights/${p.slug}/`),
     openGraph: { type: "article", publishedTime: p.date, authors: [p.author] },
     robots: p.status === "published" && !showDrafts ? undefined : { index: false, follow: false },
-  };
+  }, {}, `/insights/${p.slug}`);
 }
 
 export default async function Article({ params }: PageProps<"/insights/[slug]">) {
@@ -43,8 +43,12 @@ export default async function Article({ params }: PageProps<"/insights/[slug]">)
           "@type": "Article",
           headline: p.title,
           datePublished: p.date,
-          author: { "@type": "Person", name: p.author },
+          dateModified: p.date,
+          author: { "@type": "Person", name: p.author, ...(siteUrl ? { url: siteUrl } : {}) },
+          publisher: { "@type": "Person", name: p.author },
           description: p.excerpt,
+          inLanguage: "en-GB",
+          image: new URL(`/insights/${p.slug}/opengraph-image/`, metadataBase).toString(),
           ...(siteUrl ? { mainEntityOfPage: `${siteUrl}/insights/${p.slug}/` } : {}),
         }}
       />

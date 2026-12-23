@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllInsights, getProject, getProjects } from "@/lib/content";
-import { canonical, showDrafts } from "@/lib/site";
-import { Arrow, Button, Container, Eyebrow, Paras, Tag } from "@/components/ui";
+import { canonical, showDrafts, withSocial, metadataBase } from "@/lib/site";
+import { Arrow, Button, Container, Eyebrow, Paras, Tag, JsonLd } from "@/components/ui";
 import { Photo } from "@/components/Photo";
 
 export const dynamicParams = false;
@@ -15,12 +15,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const p = getProject((await params).slug);
   if (!p) return {};
-  return {
+  return withSocial({
     title: `${p.title} — Yazid Mikail`,
     description: p.lede,
     alternates: canonical(`/work/${p.slug}/`),
     robots: p.status === "published" && !showDrafts ? undefined : { index: false, follow: false },
-  };
+  }, {}, `/work/${p.slug}`);
 }
 
 const ENQUIRY_LABEL: Record<string, string> = {
@@ -49,6 +49,33 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
 
   return (
     <article>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "CreativeWork",
+              name: p.title,
+              headline: p.title,
+              description: p.lede,
+              url: new URL(`/work/${p.slug}/`, metadataBase).toString(),
+              image: new URL(`/work/${p.slug}/opengraph-image/`, metadataBase).toString(),
+              creator: { "@type": "Person", name: "Yazid Salahudeen Mikail" },
+              ...(p.website ? { sameAs: p.website } : {}),
+              ...(p.location ? { spatialCoverage: p.location } : {}),
+              keywords: p.tags.join(", "),
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: new URL("/", metadataBase).toString() },
+                { "@type": "ListItem", position: 2, name: "Work", item: new URL("/work/", metadataBase).toString() },
+                { "@type": "ListItem", position: 3, name: p.card_title || p.title },
+              ],
+            },
+          ],
+        }}
+      />
       <header className="border-b border-line">
         <Container className="pt-14 pb-16 sm:pt-20 sm:pb-20">
           <nav aria-label="Breadcrumb" className="text-xs font-semibold uppercase tracking-[0.18em] text-ink/70">

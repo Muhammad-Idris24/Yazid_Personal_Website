@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getSettings } from "@/lib/content";
 import { CATEGORIES } from "@/lib/enquiry";
-import { canonical, showDrafts } from "@/lib/site";
+import { canonical, showDrafts, withSocial } from "@/lib/site";
 import { Container, PageHero } from "@/components/ui";
 import { ContactForm } from "@/components/ContactForm";
 import { Photo } from "@/components/Photo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Contact Yazid Salahudeen Mikail",
   description: "Advisory, board, speaking, research, partnership, company and media enquiries.",
   alternates: canonical("/contact/"),
-};
+});
 
 export default function Contact() {
   const s = getSettings();
