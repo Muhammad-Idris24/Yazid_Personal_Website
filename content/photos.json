@@ -1,21 +1,418 @@
 {
   "photos": [
-    { "id": "portrait-hero", "src": "/uploads/photos/portrait-hero.jpg", "width": 2048, "height": 2560, "position": "50% 20%", "alt": "Yazid Salahudeen Mikail smiling, arms folded, in a dark suit and tie", "caption": "" },
-    { "id": "portrait-blue-shirt", "src": "/uploads/photos/portrait-blue-shirt.jpg", "width": 2048, "height": 2560, "position": "50% 25%", "alt": "Yazid Salahudeen Mikail smiling in a blue shirt and tie, jacket over his shoulder", "caption": "" },
-    { "id": "portrait-white-shirt", "src": "/uploads/photos/portrait-white-shirt.jpg", "width": 2048, "height": 2560, "position": "50% 20%", "alt": "Yazid Salahudeen Mikail smiling in a white shirt and tie, arms folded", "caption": "" },
-    { "id": "portrait-suit-seated", "src": "/uploads/photos/portrait-suit-seated.jpg", "width": 2048, "height": 2560, "position": "50% 40%", "alt": "Yazid Salahudeen Mikail seated on a chair in a dark suit", "caption": "" },
-    { "id": "portrait-suit-standing", "src": "/uploads/photos/portrait-suit-standing.jpg", "width": 2048, "height": 2560, "position": "50% 20%", "alt": "Yazid Salahudeen Mikail in a dark suit, one hand at his jacket button", "caption": "" },
-    { "id": "portrait-suit-close", "src": "/uploads/photos/portrait-suit-close.jpg", "width": 2048, "height": 2560, "position": "50% 20%", "alt": "Close portrait of Yazid Salahudeen Mikail in a dark suit and tie", "caption": "" },
-    { "id": "working-laptop", "src": "/uploads/photos/working-laptop.jpg", "width": 1161, "height": 1548, "position": "50% 30%", "alt": "Yazid Salahudeen Mikail at a desk, speaking on a video call on his laptop", "caption": "On a video call at his desk." },
-    { "id": "panel-ai-forum", "src": "/uploads/photos/panel-ai-forum.jpg", "width": 1476, "height": 828, "position": "35% 40%", "alt": "Yazid Salahudeen Mikail speaking into a microphone on a panel, seated beside other panellists", "caption": "Speaking on a panel at an AI forum." },
-    { "id": "abuja-2021", "src": "/uploads/photos/abuja-2021.jpg", "width": 1350, "height": 1332, "position": "50% 30%", "alt": "Yazid Salahudeen Mikail in a cream kaftan and cap, smiling and gesturing as he speaks", "caption": "" },
-    { "id": "portrait-garden", "src": "/uploads/photos/portrait-garden.jpg", "width": 904, "height": 1356, "position": "50% 25%", "alt": "Yazid Salahudeen Mikail outdoors in a grey kaftan and embroidered cap, with greenery behind him", "caption": "" },
-    { "id": "panel-name-placard", "src": "/uploads/photos/panel-name-placard.jpg", "width": 1356, "height": 904, "position": "45% 40%", "alt": "Yazid Salahudeen Mikail speaking into a microphone on stage, behind a placard bearing his name", "caption": "Speaking on a panel discussion." },
-    { "id": "youngo-delegate-seat", "src": "/uploads/photos/youngo-delegate-seat.jpg", "width": 1276, "height": 960, "position": "65% 50%", "alt": "Yazid Salahudeen Mikail seated at a meeting table behind a name placard reading YOUNGO", "caption": "At a meeting table behind his YOUNGO name placard." },
-    { "id": "aycap-launch-2022", "src": "/uploads/photos/aycap-launch-2022.jpg", "width": 830, "height": 1478, "position": "50% 50%", "alt": "Yazid Salahudeen Mikail standing in front of a screen announcing the Africa Youth Climate Action Plan launch, 17 November 2022, Zimbabwe Pavilion", "caption": "At the Africa Youth Climate Action Plan launch, Zimbabwe Pavilion, 17 November 2022." },
-    { "id": "nest-africa-banner", "src": "/uploads/photos/nest-africa-banner.jpg", "width": 1164, "height": 1545, "position": "50% 40%", "alt": "Yazid Salahudeen Mikail standing with arms folded beside a Nest Africa AI Innovation Lab banner", "caption": "Beside a Nest Africa AI Innovation Lab banner." },
-    { "id": "egri-facilitator-2026", "src": "/uploads/photos/egri-facilitator-2026.jpg", "width": 988, "height": 1238, "position": "50% 30%", "alt": "EGRI Governance and Policy Leadership Fellowship facilitator spotlight for Yazid S. Mikail, session on Policy Communication and Public Influence, 5 December 2026, 12:00 PM WAT", "caption": "EGRI Governance & Policy Leadership Fellowship facilitator spotlight, 5 December 2026." },
-    { "id": "coast-outdoors", "src": "/uploads/photos/coast-outdoors.jpg", "width": 1276, "height": 960, "position": "50% 50%", "alt": "Yazid Salahudeen Mikail smiling with arms outstretched on a rocky coastline by the sea", "caption": "" },
-    { "id": "portrait-glasses", "src": "/uploads/photos/portrait-glasses.jpg", "width": 1200, "height": 1200, "position": "50% 35%", "alt": "Portrait of Yazid Salahudeen Mikail in glasses, a patterned cap and a grey coat", "caption": "" }
+    {
+      "id": "portrait-hero",
+      "src": "/uploads/photos/portrait-hero.jpg",
+      "width": 2048,
+      "height": 2560,
+      "position": "50% 20%",
+      "alt": "Yazid Salahudeen Mikail smiling, arms folded, in a dark suit and tie",
+      "caption": ""
+    },
+    {
+      "id": "portrait-blue-shirt",
+      "src": "/uploads/photos/portrait-blue-shirt.jpg",
+      "width": 2048,
+      "height": 2560,
+      "position": "50% 25%",
+      "alt": "Yazid Salahudeen Mikail smiling in a blue shirt and tie, jacket over his shoulder",
+      "caption": ""
+    },
+    {
+      "id": "portrait-white-shirt",
+      "src": "/uploads/photos/portrait-white-shirt.jpg",
+      "width": 2048,
+      "height": 2560,
+      "position": "50% 20%",
+      "alt": "Yazid Salahudeen Mikail smiling in a white shirt and tie, arms folded",
+      "caption": ""
+    },
+    {
+      "id": "portrait-suit-seated",
+      "src": "/uploads/photos/portrait-suit-seated.jpg",
+      "width": 2048,
+      "height": 2560,
+      "position": "50% 40%",
+      "alt": "Yazid Salahudeen Mikail seated on a chair in a dark suit",
+      "caption": ""
+    },
+    {
+      "id": "portrait-suit-standing",
+      "src": "/uploads/photos/portrait-suit-standing.jpg",
+      "width": 2048,
+      "height": 2560,
+      "position": "50% 20%",
+      "alt": "Yazid Salahudeen Mikail in a dark suit, one hand at his jacket button",
+      "caption": ""
+    },
+    {
+      "id": "portrait-suit-close",
+      "src": "/uploads/photos/portrait-suit-close.jpg",
+      "width": 2048,
+      "height": 2560,
+      "position": "50% 20%",
+      "alt": "Close portrait of Yazid Salahudeen Mikail in a dark suit and tie",
+      "caption": ""
+    },
+    {
+      "id": "working-laptop",
+      "src": "/uploads/photos/working-laptop.jpg",
+      "width": 1161,
+      "height": 1548,
+      "position": "50% 30%",
+      "alt": "Yazid Salahudeen Mikail at a desk, speaking on a video call on his laptop",
+      "caption": "On a video call at his desk."
+    },
+    {
+      "id": "abuja-2021",
+      "src": "/uploads/photos/abuja-2021.jpg",
+      "width": 1350,
+      "height": 1332,
+      "position": "50% 30%",
+      "alt": "Yazid Salahudeen Mikail in a cream kaftan and cap, smiling and gesturing as he speaks",
+      "caption": ""
+    },
+    {
+      "id": "portrait-garden",
+      "src": "/uploads/photos/portrait-garden.jpg",
+      "width": 904,
+      "height": 1356,
+      "position": "50% 25%",
+      "alt": "Yazid Salahudeen Mikail outdoors in a grey kaftan and embroidered cap, with greenery behind him",
+      "caption": ""
+    },
+    {
+      "id": "youngo-delegate-seat",
+      "src": "/uploads/photos/youngo-delegate-seat.jpg",
+      "width": 1276,
+      "height": 960,
+      "position": "65% 50%",
+      "alt": "Yazid Salahudeen Mikail seated at a meeting table behind a name placard reading YOUNGO",
+      "caption": "At a meeting table behind his YOUNGO name placard."
+    },
+    {
+      "id": "aycap-launch-2022",
+      "src": "/uploads/photos/aycap-launch-2022.jpg",
+      "width": 830,
+      "height": 1478,
+      "position": "50% 50%",
+      "alt": "Yazid Salahudeen Mikail standing in front of a screen announcing the Africa Youth Climate Action Plan launch, 17 November 2022, Zimbabwe Pavilion",
+      "caption": "At the Africa Youth Climate Action Plan launch, Zimbabwe Pavilion, 17 November 2022."
+    },
+    {
+      "id": "nest-africa-banner",
+      "src": "/uploads/photos/nest-africa-banner.jpg",
+      "width": 1164,
+      "height": 1545,
+      "position": "50% 40%",
+      "alt": "Yazid Salahudeen Mikail standing with arms folded beside a Nest Africa AI Innovation Lab banner",
+      "caption": "Beside a Nest Africa AI Innovation Lab banner."
+    },
+    {
+      "id": "egri-facilitator-2026",
+      "src": "/uploads/photos/egri-facilitator-2026.jpg",
+      "width": 988,
+      "height": 1238,
+      "position": "50% 30%",
+      "alt": "EGRI Governance and Policy Leadership Fellowship facilitator spotlight for Yazid S. Mikail, session on Policy Communication and Public Influence, 5 December 2026, 12:00 PM WAT",
+      "caption": "EGRI Governance & Policy Leadership Fellowship facilitator spotlight, 5 December 2026."
+    },
+    {
+      "id": "coast-outdoors",
+      "src": "/uploads/photos/coast-outdoors.jpg",
+      "width": 1276,
+      "height": 960,
+      "position": "50% 50%",
+      "alt": "Yazid Salahudeen Mikail smiling with arms outstretched on a rocky coastline by the sea",
+      "caption": ""
+    },
+    {
+      "id": "portrait-glasses",
+      "src": "/uploads/photos/portrait-glasses.jpg",
+      "width": 1200,
+      "height": 1200,
+      "position": "50% 35%",
+      "alt": "Portrait of Yazid Salahudeen Mikail in glasses, a patterned cap and a grey coat",
+      "caption": ""
+    },
+    {
+      "id": "cop30-podium",
+      "src": "/uploads/photos/cop30-podium.jpg",
+      "width": 2400,
+      "height": 1350,
+      "position": "50% 45%",
+      "alt": "Yazid Salahudeen Mikail speaking at a podium on a UN Climate Change COP30 Brasil Amazônia stage, shown on a large screen beside UN and Brazilian flags",
+      "caption": "Speaking at a COP30 Brasil Amazônia session, UN Climate Change."
+    },
+    {
+      "id": "youngo-podium-baku",
+      "src": "/uploads/photos/youngo-podium-baku.jpg",
+      "width": 2560,
+      "height": 1706,
+      "position": "40% 35%",
+      "alt": "Yazid Salahudeen Mikail smiling as he speaks at a YOUNGO podium, with a Baku backdrop behind him",
+      "caption": "Speaking at the YOUNGO podium in Baku."
+    },
+    {
+      "id": "baku-podium-azerbaijan-flag",
+      "src": "/uploads/photos/baku-podium-azerbaijan-flag.jpg",
+      "width": 2340,
+      "height": 1566,
+      "position": "45% 40%",
+      "alt": "Yazid Salahudeen Mikail speaking at a podium beside the flag of Azerbaijan",
+      "caption": "Speaking at a podium beside the flag of Azerbaijan."
+    },
+    {
+      "id": "cop31-unfccc-table",
+      "src": "/uploads/photos/cop31-unfccc-table.jpg",
+      "width": 1800,
+      "height": 2400,
+      "position": "50% 55%",
+      "alt": "Yazid Salahudeen Mikail seated at a long table in front of a UN Climate Change COP31 Türkiye Antalya backdrop",
+      "caption": "At a UN Climate Change COP31 table, Antalya, Türkiye."
+    },
+    {
+      "id": "cop31-gauc-pavilion",
+      "src": "/uploads/photos/cop31-gauc-pavilion.jpg",
+      "width": 2400,
+      "height": 1350,
+      "position": "50% 50%",
+      "alt": "Yazid Salahudeen Mikail presenting to a seated audience at the GAUC pavilion, COP31 Antalya 2026",
+      "caption": "Presenting at the GAUC pavilion, COP31 Antalya, 2026."
+    },
+    {
+      "id": "cop31-ghana-pavilion",
+      "src": "/uploads/photos/cop31-ghana-pavilion.jpg",
+      "width": 2400,
+      "height": 1600,
+      "position": "45% 50%",
+      "alt": "Yazid Salahudeen Mikail seated in the audience at Ghana's pavilion, COP31 Türkiye, beside the Ghanaian flag",
+      "caption": "In the audience at Ghana's pavilion, COP31 Türkiye."
+    },
+    {
+      "id": "cop31-antalya-wall",
+      "src": "/uploads/photos/cop31-antalya-wall.jpg",
+      "width": 2400,
+      "height": 1800,
+      "position": "60% 60%",
+      "alt": "Yazid Salahudeen Mikail standing with arms folded beside a COP31 Türkiye Antalya logo wall",
+      "caption": "At COP31, Antalya, Türkiye."
+    },
+    {
+      "id": "wssd-doha-2025",
+      "src": "/uploads/photos/wssd-doha-2025.jpg",
+      "width": 2400,
+      "height": 1800,
+      "position": "55% 50%",
+      "alt": "Yazid Salahudeen Mikail standing in front of the Second World Summit for Social Development backdrop, 4–6 November 2025, Doha, Qatar",
+      "caption": "At the Second World Summit for Social Development, Doha, 4–6 November 2025."
+    },
+    {
+      "id": "igf-riyadh-2024",
+      "src": "/uploads/photos/igf-riyadh-2024.jpg",
+      "width": 1800,
+      "height": 2400,
+      "position": "50% 60%",
+      "alt": "Yazid Salahudeen Mikail standing in front of the UN Internet Governance Forum Riyadh 2024 desk",
+      "caption": "At the UN Internet Governance Forum, Riyadh, 2024."
+    },
+    {
+      "id": "west-africa-igf-2025",
+      "src": "/uploads/photos/west-africa-igf-2025.jpg",
+      "width": 1800,
+      "height": 2400,
+      "position": "50% 55%",
+      "alt": "Yazid Salahudeen Mikail shaking hands with another participant in front of the 17th West Africa Internet Governance Forum backdrop, May 2025, Nigeria",
+      "caption": "At the 17th West Africa Internet Governance Forum, Nigeria, May 2025."
+    },
+    {
+      "id": "genz-electoral-integrity",
+      "src": "/uploads/photos/genz-electoral-integrity.jpg",
+      "width": 2400,
+      "height": 1600,
+      "position": "45% 40%",
+      "alt": "Yazid Salahudeen Mikail speaking with a microphone in front of a banner for a Gen Z exhibition on countering electoral misinformation and disinformation",
+      "caption": "Speaking at a Gen Z exhibition on countering electoral misinformation and disinformation."
+    },
+    {
+      "id": "ai-impact-summit-panel",
+      "src": "/uploads/photos/ai-impact-summit-panel.jpg",
+      "width": 2400,
+      "height": 1600,
+      "position": "55% 40%",
+      "alt": "Yazid Salahudeen Mikail speaking into a microphone on a panel at the AI Impact Summit, seated beside other panellists",
+      "caption": "Speaking on a panel at the AI Impact Summit, Abuja."
+    },
+    {
+      "id": "ai-impact-summit-2026",
+      "src": "/uploads/photos/ai-impact-summit-2026.jpg",
+      "width": 2400,
+      "height": 1654,
+      "position": "50% 40%",
+      "alt": "Yazid Salahudeen Mikail with three other speakers on stage at the AI Impact Summit: AI for Economic Development and Social Good, Abuja, 30 January 2026",
+      "caption": "At the AI Impact Summit: AI for Economic Development and Social Good, Abuja, 30 January 2026."
+    },
+    {
+      "id": "people-centred-tech-summit",
+      "src": "/uploads/photos/people-centred-tech-summit.jpg",
+      "width": 1152,
+      "height": 1782,
+      "position": "50% 50%",
+      "alt": "Yazid Salahudeen Mikail speaking on stage in front of a Summit on People-Centred Technologies in Africa backdrop",
+      "caption": "Speaking at the Summit on People-Centred Technologies in Africa."
+    },
+    {
+      "id": "nest-africa-stand",
+      "src": "/uploads/photos/nest-africa-stand.jpg",
+      "width": 2400,
+      "height": 1600,
+      "position": "35% 50%",
+      "alt": "Yazid Salahudeen Mikail seated at the Nest Africa AI Innovation Lab exhibition stand",
+      "caption": "At the Nest Africa AI Innovation Lab stand."
+    },
+    {
+      "id": "rcoy-africa-accra",
+      "src": "/uploads/photos/rcoy-africa-accra.jpg",
+      "width": 2400,
+      "height": 1600,
+      "position": "50% 40%",
+      "alt": "Yazid Salahudeen Mikail speaking with a microphone on stage at the Regional Conference of Youth Africa, Knutsford University, Accra, Ghana",
+      "caption": "Speaking at the Regional Conference of Youth Africa, Knutsford University, Accra, Ghana."
+    },
+    {
+      "id": "rcoy-youth-statement",
+      "src": "/uploads/photos/rcoy-youth-statement.jpg",
+      "width": 2400,
+      "height": 1600,
+      "position": "50% 45%",
+      "alt": "Yazid Salahudeen Mikail with four other delegates holding copies of the Africa Regional Youth Statement 2026 at RCOY Africa",
+      "caption": "With delegates holding the Africa Regional Youth Statement 2026 at RCOY Africa."
+    },
+    {
+      "id": "beta-project-responsible-ai",
+      "src": "/uploads/photos/beta-project-responsible-ai.jpg",
+      "width": 2400,
+      "height": 1600,
+      "position": "50% 45%",
+      "alt": "Yazid Salahudeen Mikail presenting beside a slide on ethical technology frameworks and responsible AI in education, at the BETA Project intergenerational dialogue",
+      "caption": "Presenting on ethical technology frameworks and responsible AI in education, BETA Project."
+    },
+    {
+      "id": "kano-poetry-festival-panel",
+      "src": "/uploads/photos/kano-poetry-festival-panel.jpg",
+      "width": 2400,
+      "height": 1599,
+      "position": "45% 40%",
+      "alt": "Yazid Salahudeen Mikail speaking into a microphone on a panel at the Kano International Poetry Festival, behind a placard bearing his name",
+      "caption": "Speaking on a panel at the Kano International Poetry Festival."
+    },
+    {
+      "id": "just-transition-talk",
+      "src": "/uploads/photos/just-transition-talk.jpg",
+      "width": 1800,
+      "height": 2400,
+      "position": "40% 45%",
+      "alt": "Yazid Salahudeen Mikail speaking with a microphone beside a slide titled Just Transition",
+      "caption": "Presenting on the just transition."
+    },
+    {
+      "id": "mozilla-festival",
+      "src": "/uploads/photos/mozilla-festival.jpg",
+      "width": 1800,
+      "height": 2400,
+      "position": "50% 60%",
+      "alt": "Yazid Salahudeen Mikail seated in front of a Mozilla Festival sign",
+      "caption": "At the Mozilla Festival."
+    },
+    {
+      "id": "mozfest-2026-announcement",
+      "src": "/uploads/photos/mozfest-2026-announcement.jpg",
+      "width": 1038,
+      "height": 1280,
+      "position": "50% 40%",
+      "alt": "Mozilla Festival and Nest Africa AI Innovation Lab graphic: Meet us at MozFest 2026, 28–30 October 2026, Barcelona, Spain, featuring Yazid S. Mikail, Founder and CEO",
+      "caption": "Mozilla Festival 2026 announcement, 28–30 October 2026, Barcelona."
+    },
+    {
+      "id": "kaduna-youth-women-empowerment",
+      "src": "/uploads/photos/kaduna-youth-women-empowerment.jpg",
+      "width": 2400,
+      "height": 1600,
+      "position": "55% 50%",
+      "alt": "Yazid Salahudeen Mikail speaking with a microphone at the Kaduna Youth and Women Empowerment event, themed Igniting Change and Driving Economic Growth",
+      "caption": "Speaking at the Kaduna Youth & Women Empowerment event."
+    },
+    {
+      "id": "thrive360-solution-lab",
+      "src": "/uploads/photos/thrive360-solution-lab.jpg",
+      "width": 2400,
+      "height": 1600,
+      "position": "45% 45%",
+      "alt": "Yazid Salahudeen Mikail presenting in the Solution Lab at the Thrive 360 Youth Hub",
+      "caption": "Facilitating a session at the Thrive 360 Youth Hub Solution Lab."
+    },
+    {
+      "id": "workshop-facilitation",
+      "src": "/uploads/photos/workshop-facilitation.jpg",
+      "width": 2400,
+      "height": 1600,
+      "position": "50% 40%",
+      "alt": "Yazid Salahudeen Mikail gesturing as he facilitates a workshop with participants seated around tables",
+      "caption": "Facilitating a workshop."
+    },
+    {
+      "id": "kaduna-digital-peace",
+      "src": "/uploads/photos/kaduna-digital-peace.jpg",
+      "width": 2400,
+      "height": 1599,
+      "position": "40% 50%",
+      "alt": "Black-and-white photo of Yazid Salahudeen Mikail in conversation on stage under a screen reading Kaduna Digital Peace Promotion Advocates Project",
+      "caption": "Kaduna Digital Peace Promotion Advocates Project."
+    },
+    {
+      "id": "sema-meeting",
+      "src": "/uploads/photos/sema-meeting.jpg",
+      "width": 1800,
+      "height": 2400,
+      "position": "50% 45%",
+      "alt": "Yazid Salahudeen Mikail standing and speaking at a conference table in a SEMA meeting room",
+      "caption": "Speaking at a meeting in a SEMA conference room."
+    },
+    {
+      "id": "meeting-name-placard",
+      "src": "/uploads/photos/meeting-name-placard.jpg",
+      "width": 2400,
+      "height": 1600,
+      "position": "45% 40%",
+      "alt": "Yazid Salahudeen Mikail at a meeting table with a laptop, behind a placard bearing his name",
+      "caption": "At a meeting table behind his name placard."
+    },
+    {
+      "id": "portrait-traditional-cap",
+      "src": "/uploads/photos/portrait-traditional-cap.jpg",
+      "width": 1920,
+      "height": 2400,
+      "position": "50% 35%",
+      "alt": "Portrait of Yazid Salahudeen Mikail in a striped cap and embroidered kaftan",
+      "caption": ""
+    },
+    {
+      "id": "portrait-black-and-white",
+      "src": "/uploads/photos/portrait-black-and-white.jpg",
+      "width": 1600,
+      "height": 2400,
+      "position": "50% 35%",
+      "alt": "Black-and-white portrait of Yazid Salahudeen Mikail in an embroidered cap, hand at his chin in thought",
+      "caption": ""
+    },
+    {
+      "id": "outdoors-by-water",
+      "src": "/uploads/photos/outdoors-by-water.jpg",
+      "width": 2400,
+      "height": 1600,
+      "position": "50% 35%",
+      "alt": "Yazid Salahudeen Mikail outdoors by water, wearing a conference lanyard",
+      "caption": ""
+    }
   ]
 }

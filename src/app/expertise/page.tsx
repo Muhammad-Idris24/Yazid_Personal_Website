@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getExpertise, getProjects } from "@/lib/content";
-import { canonical } from "@/lib/site";
+import { canonical, withSocial } from "@/lib/site";
 import { Arrow, Button, Container, PageHero, Paras } from "@/components/ui";
+import { PhotoGallery } from "@/components/Photo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Applied AI, Climate and Data Governance — Yazid Mikail",
   description: "Applied AI and data science, climate intelligence and Earth observation, data governance and public policy, and institutional learning.",
   alternates: canonical("/expertise/"),
-};
+});
 
 export default function Expertise() {
   const e = getExpertise();
@@ -16,6 +17,9 @@ export default function Expertise() {
   return (
     <>
       <PageHero eyebrow="Expertise" title="Four questions I help teams answer" intro={e.intro} />
+      <Container className="pt-14">
+        <PhotoGallery cols={3} ids={["just-transition-talk", "beta-project-responsible-ai", "genz-electoral-integrity"]} />
+      </Container>
       <Container className="py-20">
         <ol className="divide-y divide-line border-y border-line">
           {e.areas.map((a, i) => {

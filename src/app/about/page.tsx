@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { EXPERIENCE_TYPES, getExperience, getProfile, getSettings } from "@/lib/content";
-import { canonical } from "@/lib/site";
+import { canonical, withSocial } from "@/lib/site";
 import { Arrow, Button, Container, PageHero, Paras } from "@/components/ui";
-import { Photo } from "@/components/Photo";
+import { Photo, PhotoGallery } from "@/components/Photo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "About Yazid Salahudeen Mikail — Data Scientist and Founder",
   description: "Nigerian data scientist and founder of Nest Africa AI Innovation Lab, working on applied AI, climate intelligence and public policy.",
   alternates: canonical("/about/"),
-};
+});
 
 export default function About() {
   const p = getProfile();
@@ -25,8 +25,8 @@ export default function About() {
       <PageHero eyebrow="About me" title={s.name} intro={s.headline} />
 
       <Container className="grid gap-14 py-16 sm:py-20 md:grid-cols-[2fr_3fr] lg:grid-cols-[1fr_2fr] lg:gap-20">
-        <aside className="lg:sticky lg:top-8 lg:self-start">
-          <Photo id="portrait-blue-shirt" caption={false} className="mb-8" priority sizes="(min-width: 1024px) 30vw, (min-width: 768px) 40vw, 100vw" />
+        <aside className="lg:sticky lg:top-24 lg:self-start">
+          <Photo id="portrait-blue-shirt" caption={false} className="mb-8 max-w-sm" priority sizes="(min-width: 1024px) 30vw, (min-width: 768px) 40vw, 100vw" />
           <p className="font-serif text-xl leading-snug">{s.core_statement}</p>
           <dl className="mt-8 space-y-4 text-sm">
             {s.show_location && s.location && (
@@ -50,7 +50,7 @@ export default function About() {
             <h2 id="started" className="text-2xl font-medium">Where I started</h2>
             <Paras text={p.where_i_started} />
           </section>
-          <section aria-labelledby="current" className="space-y-5 scroll-mt-8">
+          <section aria-labelledby="current" className="space-y-5 scroll-mt-24">
             <h2 id="current" className="text-2xl font-medium">What I work on now</h2>
             <Paras text={p.current_work} />
           </section>
@@ -65,14 +65,24 @@ export default function About() {
       <section aria-labelledby="photos" className="border-t border-line py-20">
         <Container>
           <h2 id="photos" className="text-2xl font-medium sm:text-3xl">At work and beyond</h2>
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            <Photo id="nest-africa-banner" aspect="aspect-[3/4]" sizes="(min-width: 1024px) 25vw, 50vw" />
-            <Photo id="portrait-garden" aspect="aspect-[3/4]" sizes="(min-width: 1024px) 25vw, 50vw" />
-            <Photo id="abuja-2021" aspect="aspect-[3/4]" sizes="(min-width: 1024px) 25vw, 50vw" />
-            <Photo id="portrait-glasses" aspect="aspect-[3/4]" sizes="(min-width: 1024px) 25vw, 50vw" />
-            <Photo id="coast-outdoors" aspect="aspect-[4/3]" className="col-span-2" sizes="(min-width: 1024px) 50vw, 100vw" />
-            <Photo id="portrait-white-shirt" aspect="aspect-[4/3]" className="col-span-2" sizes="(min-width: 1024px) 50vw, 100vw" />
-          </div>
+          <PhotoGallery
+            className="mt-10"
+            aspect="aspect-[4/5]"
+            ids={[
+              "portrait-traditional-cap",
+              "nest-africa-stand",
+              "portrait-black-and-white",
+              "nest-africa-banner",
+              "portrait-garden",
+              "workshop-facilitation",
+              "abuja-2021",
+              "portrait-glasses",
+              "outdoors-by-water",
+              "portrait-white-shirt",
+              "coast-outdoors",
+              "working-laptop",
+            ]}
+          />
         </Container>
       </section>
 

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { formatDate, getResearch } from "@/lib/content";
-import { canonical } from "@/lib/site";
+import { canonical, withSocial } from "@/lib/site";
 import { Arrow, Container, PageHero } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Research and Publications — Yazid Salahudeen Mikail",
   description: "Co-authored research and policy publications, plus selected institutional research from Nest Africa AI Innovation Lab.",
   alternates: canonical("/research/"),
-};
+});
 
 export default function Research() {
   const all = getResearch();

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { getSettings } from "@/lib/content";
-import { canonical } from "@/lib/site";
+import { canonical, withSocial } from "@/lib/site";
 import { Container, PageHero } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Website Privacy Notice — Yazid Mikail",
   description: "How this website handles personal data.",
   alternates: canonical("/privacy/"),
-};
+});
 
 /*
  * INCOMPLETE NOTICE — must be completed against the actual deployment before launch
@@ -22,14 +22,14 @@ export default function Privacy() {
       <Container className="py-14 sm:py-16">
         <div className="prose-article mx-auto max-w-[78ch]">
           <p className="border-l-4 border-gold bg-white/60 p-4 text-base">
-            <strong>Status:</strong> this notice describes the website as currently built. It will be updated with the
-            hosting and email providers and retention periods before the enquiry form opens.
+            <strong>Status:</strong> this notice describes the website as currently built. Retention periods will be
+            added before launch.
           </p>
 
           <h2>Who is responsible</h2>
           <p>
             {s.name} is responsible for this website and for personal data sent through it.
-            {s.email ? ` You can contact me at ${s.email}.` : " Contact details will be published here before the enquiry form opens."}
+            {s.email ? ` You can contact me at ${s.email}.` : ""}
           </p>
 
           <h2>What this website collects</h2>
@@ -40,8 +40,8 @@ export default function Privacy() {
               protect the service.
             </li>
             <li>
-              <strong>Enquiries.</strong> When the enquiry form is open, it collects your name, email address, enquiry
-              category, optional organisation and your message. It does not accept attachments.
+              <strong>Enquiries.</strong> This website has no contact form. If you write by email or through LinkedIn,
+              I receive whatever you choose to include, such as your name, email address and message.
             </li>
           </ul>
 
@@ -54,18 +54,18 @@ export default function Privacy() {
 
           <h2>Who processes it</h2>
           <p>
-            Providers for hosting and email delivery will be named here before the enquiry form opens, including whether
-            data is processed outside Nigeria and the safeguards that apply.
+            Emails are received in a Google (Gmail) account and LinkedIn messages are handled by LinkedIn, under those
+            providers’ own terms; both may process data outside Nigeria. The website itself is hosted by Vercel.
           </p>
 
           <h2>How long it is kept</h2>
-          <p>The retention period for enquiries will be stated here before the enquiry form opens.</p>
+          <p>The retention period for enquiries will be stated here before launch.</p>
 
           <h2>Your rights</h2>
           <p>
             Under the Nigeria Data Protection Act 2023 you can ask to access, correct or delete your personal data, object
             to its use, or withdraw consent where consent is the basis. You can also complain to the Nigeria Data
-            Protection Commission. To make a request, use the contact page and choose “Other”.
+            Protection Commission. To make a request, email me{s.email ? ` at ${s.email}` : ""}.
           </p>
         </div>
       </Container>

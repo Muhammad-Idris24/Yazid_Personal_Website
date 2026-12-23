@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { ENGAGEMENT_LABELS, formatDate, getEvents, getProfile, getResources } from "@/lib/content";
-import { canonical } from "@/lib/site";
+import { ENGAGEMENT_LABELS, formatDate, getEvents, getProfile, getResources, getSettings } from "@/lib/content";
+import { canonical, withSocial } from "@/lib/site";
+import { mailtoFor } from "@/lib/enquiry";
 import { Arrow, Button, Container, PageHero, Paras } from "@/components/ui";
-import { Photo } from "@/components/Photo";
+import { Photo, PhotoGallery } from "@/components/Photo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Invite Yazid Mikail to Speak on AI and Climate",
   description: "Signature topics, speaker biographies, host introduction and how to invite Yazid Salahudeen Mikail to speak or facilitate.",
   alternates: canonical("/speaking/"),
-};
+});
 
 const TOPICS = [
   { t: "When a forecast changes language", q: "What happens when a message about possible rain becomes a promise?" },
@@ -20,6 +21,7 @@ const TOPICS = [
 const KIND_LABEL = { speaking: "Speaking / presenting", facilitation: "Facilitation", teaching: "Teaching", attendance: "Attendance", media: "Media coverage" } as const;
 
 export default function Speaking() {
+  const s = getSettings();
   const p = getProfile();
   const events = getEvents();
   const resources = getResources();
@@ -37,16 +39,53 @@ export default function Speaking() {
         title="Invite me to speak"
         intro="I speak and facilitate workshops on climate information, responsible AI adoption and data governance, in English and Hausa."
       >
-        <div className="mt-8"><Button href="/contact/">Send a speaking enquiry <Arrow /></Button></div>
+        <div className="mt-8"><Button href={s.email ? mailtoFor(s.email, "speaking") : "/contact/"}>Send a speaking enquiry <Arrow /></Button></div>
       </PageHero>
 
       <section aria-label="Photos from panels and events" className="pt-14 sm:pt-16">
-        <Container className="grid gap-6 md:grid-cols-6">
-          <Photo id="panel-ai-forum" aspect="aspect-[4/3]" className="md:col-span-4" priority sizes="(min-width: 768px) 60vw, 100vw" />
-          <Photo id="egri-facilitator-2026" aspect="aspect-[4/5] md:aspect-[2/3]" className="md:col-span-2" sizes="(min-width: 768px) 30vw, 100vw" />
-          <Photo id="panel-name-placard" aspect="aspect-[4/3]" className="md:col-span-2" sizes="(min-width: 768px) 33vw, 100vw" />
-          <Photo id="youngo-delegate-seat" aspect="aspect-[4/3]" className="md:col-span-2" sizes="(min-width: 768px) 33vw, 100vw" />
-          <Photo id="aycap-launch-2022" aspect="aspect-[4/3]" className="md:col-span-2" sizes="(min-width: 768px) 33vw, 100vw" />
+        <Container className="grid gap-6 md:grid-cols-3">
+          <Photo id="cop30-podium" aspect="aspect-[16/10]" className="md:col-span-2" priority sizes="(min-width: 768px) 60vw, 100vw" />
+          <Photo id="egri-facilitator-2026" aspect="aspect-[16/10] md:aspect-[4/5]" sizes="(min-width: 768px) 30vw, 100vw" />
+        </Container>
+      </section>
+
+      <section aria-labelledby="moments" className="py-16 sm:py-20">
+        <Container>
+          <h2 id="moments" className="text-2xl font-medium sm:text-3xl">On stage and in the room</h2>
+          <p className="mt-3 max-w-2xl text-ink/80">
+            Negotiations, summits, workshops and community events. Captions describe what each photo shows.
+          </p>
+          <PhotoGallery
+            className="mt-10"
+            ids={[
+              "cop31-unfccc-table",
+              "youngo-podium-baku",
+              "wssd-doha-2025",
+              "cop31-gauc-pavilion",
+              "igf-riyadh-2024",
+              "rcoy-africa-accra",
+              "baku-podium-azerbaijan-flag",
+              "west-africa-igf-2025",
+              "rcoy-youth-statement",
+              "cop31-ghana-pavilion",
+              "people-centred-tech-summit",
+              "ai-impact-summit-panel",
+              "just-transition-talk",
+              "beta-project-responsible-ai",
+              "ai-impact-summit-2026",
+              "genz-electoral-integrity",
+              "mozilla-festival",
+              "kano-poetry-festival-panel",
+              "mozfest-2026-announcement",
+              "kaduna-youth-women-empowerment",
+              "cop31-antalya-wall",
+              "thrive360-solution-lab",
+              "workshop-facilitation",
+              "kaduna-digital-peace",
+              "youngo-delegate-seat",
+              "aycap-launch-2022",
+            ]}
+          />
         </Container>
       </section>
 

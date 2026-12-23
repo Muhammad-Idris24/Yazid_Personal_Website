@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { formatDate, getAllInsights, TOPICS, type Insight } from "@/lib/content";
-import { canonical } from "@/lib/site";
+import { canonical, withSocial } from "@/lib/site";
 import { Arrow, Container, PageHero } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Writing on AI, Climate and Public Policy — Yazid Mikail",
   description: "Essays and field notes on AI in practice, climate intelligence, data and public policy, and building institutions.",
   alternates: canonical("/insights/"),
-};
+});
 
 function List({ items }: { items: Insight[] }) {
   return (

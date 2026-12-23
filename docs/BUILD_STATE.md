@@ -2,7 +2,7 @@
 
 **Status:** Phases B–G implemented locally; awaiting owner inputs and review  
 **Last updated:** 23 December 2026  
-**Production deployment:** Not authorised — nothing pushed, deployed or published
+**Production deployment:** Initial commit is on GitHub and deployed by the owner to yazid-personal-website-ten.vercel.app (temporary, noindex). Later work is local and uncommitted.
 
 ## A. Repository audit (23 Dec 2026)
 - Folder contained only this build kit (`README.md`, `docs/`). No existing code, no git repository, no deployment, no env vars, no assets.
@@ -32,6 +32,27 @@
 - Placement: homepage hero, About block, "In the room" strip and Work-with-me band; About sidebar portrait and "At work and beyond" gallery; Speaking photo grid; AYCAP case header; Nest Africa AI Innovation Lab card; Advisory and Contact portraits.
 - Photo list, alt text and captions are CMS-editable (content/photos.json); projects and organisations take an optional photo ID.
 - Checked: all photos load at 375 and 1440 px; no horizontal overflow on 7 photo pages at 320/768/1440 px; lint, typecheck and build pass.
+
+## Social cards and SEO (23 Dec 2026, owner request)
+- Share card (1200×630 JPEG, ~71 KB): dark panel with name, tagline and core statement, studio portrait on the right. Site-wide card at /opengraph-image/ and /twitter-image/; each case study and article gets its own card with its title and summary (src/lib/og.tsx).
+- Every page emits og:title/description/url/image/type/site_name/locale and twitter:card=summary_large_image with title, description and image (withSocial in src/lib/site.ts).
+- Monogram favicon and Apple touch icon (src/app/icon.tsx, apple-icon.tsx); web manifest.
+- Structured data: WebSite (layout), Person with image, knowsAbout and worksFor (home), CreativeWork + BreadcrumbList (cases), Article with image and dates (articles).
+- robots.txt: blocks all crawlers until launch; after launch allows everything except /api/ and lists the sitemap. sitemap.xml: published pages only, with lastmod from content files, priority, change frequency and images.
+- Optional GOOGLE_SITE_VERIFICATION / BING_SITE_VERIFICATION env vars.
+- Tested with a production build using a placeholder domain (NEXT_PUBLIC_SITE_URL=https://launch-test.example, SITE_INDEXABLE=true): robots, sitemap, canonical, og/twitter tags on 5 pages, per-case cards, JSON-LD types, and card responses (200 image/jpeg, no redirect). Not tested against Facebook/LinkedIn/X debuggers — needs the live domain.
+- Launch blocker: share images need an absolute address. Until NEXT_PUBLIC_SITE_URL is set (or the site runs on Vercel, which supplies its own address), previews will not show the image.
+
+## Second photo batch (23 Dec 2026)
+- 31 new event and portrait photos (see SOURCE_REGISTER "Second photo batch"). Homepage "In the room" now leads with COP30, YOUNGO Baku and RCOY Africa; Speaking has an uncropped 26-photo gallery ("On stage and in the room"); Expertise has a 3-photo strip; About gallery extended; Advisory uses the SEMA meeting photo; Nest Lab card uses the exhibition stand.
+- Vercel address (yazid-personal-website-ten.vercel.app) checked 23 Dec: it serves the initial commit — no og:image, card URL returns 404. This session's work is not yet committed. On Vercel the share-card base URL comes from VERCEL_PROJECT_PRODUCTION_URL automatically; keep NEXT_PUBLIC_SITE_URL and SITE_INDEXABLE unset until yazidsmikail.com is attached, so the temporary vercel.app address is never indexed.
+- Checked: lint, typecheck, build; no horizontal overflow on 6 photo pages at 320/768 px; homepage and Speaking layouts viewed at 1440 px.
+
+## Contact, images and navigation (23 Dec 2026, owner requests)
+- Contact form removed (component, /api/contact route, Resend settings). Contact is now email (yazidsmikail@gmail.com, owner-supplied) and LinkedIn (https://www.linkedin.com/in/yazid-s-mikail/, owner-supplied; tracking parameters removed). Topic links open an email with a subject line and prompts. Privacy notice updated (no form; Gmail, LinkedIn and Vercel named; retention still to be stated). Email and LinkedIn also appear in the footer and Person structured data (sameAs).
+- Images: one presentation system — uniform thumbnail grids (3:2 events, 4:5 portraits), small captions, calmer frames, and a full-size viewer (uncropped, with caption, arrow keys, Esc). Applied to the homepage, Speaking, About and Expertise; case, organisation, contact and band photos resized. Homepage About photo swapped for a 2400 px original (meeting-name-placard).
+- Header is sticky on all pages; side columns and anchor targets offset to sit below it; mobile menu scrolls within the viewport.
+- Checked: lint, typecheck, build; no horizontal overflow on 6 pages at 320/768 px; email links, viewer, sticky header (desktop and mobile) checked in the browser.
 
 ## Tests actually run (23 Dec 2026, local Windows)
 - `eslint` — pass. `tsc --noEmit` — pass. `next build` — pass (22 static pages).

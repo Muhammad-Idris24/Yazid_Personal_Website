@@ -17,7 +17,7 @@
 - `docs/SITE_CONTENT.md` — website copy and content inventory.
 - `docs/DECISIONS.md` — confirmed stack, identity and decisions.
 - `docs/BUILD_STATE.md` — continuation state.
-- `docs/SOURCE_REGISTER.md` — internal verification controls.
+- `docs/SOURCE_REGISTER.md` — internal verification controls (kept locally, not in the repository).
 - `docs/EDITOR_GUIDE.md` — Pages CMS guide.
 - `docs/QA_CHECKLIST.md` — release tests.
 - `docs/DEVELOPER_HANDOFF.md` — owner handover.

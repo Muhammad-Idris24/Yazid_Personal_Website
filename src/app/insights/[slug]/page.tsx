@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatDate, getAllInsights, getInsight, getProfile, getProjects, getSettings, TOPICS } from "@/lib/content";
 import { renderMarkdown } from "@/lib/markdown";
-import { canonical, showDrafts, siteUrl } from "@/lib/site";
+import { canonical, showDrafts, siteUrl, withSocial, metadataBase } from "@/lib/site";
 import { Arrow, Button, Container, JsonLd } from "@/components/ui";
 
 export const dynamicParams = false;
@@ -18,13 +18,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/insights/[slug]">): Promise<Metadata> {
   const p = getInsight((await params).slug);
   if (!p) return {};
-  return {
+  return withSocial({
     title: `${p.title} — Yazid Mikail`,
     description: p.excerpt,
     alternates: canonical(`/insights/${p.slug}/`),
     openGraph: { type: "article", publishedTime: p.date, authors: [p.author] },
     robots: p.status === "published" && !showDrafts ? undefined : { index: false, follow: false },
-  };
+  }, {}, `/insights/${p.slug}`);
 }
 
 export default async function Article({ params }: PageProps<"/insights/[slug]">) {
@@ -43,8 +43,12 @@ export default async function Article({ params }: PageProps<"/insights/[slug]">)
           "@type": "Article",
           headline: p.title,
           datePublished: p.date,
-          author: { "@type": "Person", name: p.author },
+          dateModified: p.date,
+          author: { "@type": "Person", name: p.author, ...(siteUrl ? { url: siteUrl } : {}) },
+          publisher: { "@type": "Person", name: p.author },
           description: p.excerpt,
+          inLanguage: "en-GB",
+          image: new URL(`/insights/${p.slug}/opengraph-image/`, metadataBase).toString(),
           ...(siteUrl ? { mainEntityOfPage: `${siteUrl}/insights/${p.slug}/` } : {}),
         }}
       />
@@ -61,7 +65,7 @@ export default async function Article({ params }: PageProps<"/insights/[slug]">)
       </header>
 
       <Container className="grid gap-10 py-14 lg:grid-cols-[1fr_2.2fr] lg:gap-20">
-        <aside className="space-y-6 text-sm lg:sticky lg:top-8 lg:self-start">
+        <aside className="space-y-6 text-sm lg:sticky lg:top-24 lg:self-start">
           <dl className="space-y-4">
             <div><dt className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ink/70">Author</dt><dd className="mt-1 font-serif text-lg">{p.author}</dd></div>
             <div><dt className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ink/70">Published</dt><dd className="mt-1"><time dateTime={p.date}>{formatDate(p.date)}</time></dd></div>

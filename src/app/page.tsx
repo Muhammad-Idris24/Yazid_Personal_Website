@@ -3,17 +3,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { UpRight } from "@/components/Header";
 import { getAllInsights, getHome, getOrganisations, getProfile, getProjects, getSettings, formatDate, TOPICS } from "@/lib/content";
-import { canonical, siteUrl } from "@/lib/site";
+import { canonical, siteUrl, withSocial, metadataBase } from "@/lib/site";
 import { Arrow, Button, Container, Eyebrow, JsonLd, SectionHeading } from "@/components/ui";
-import { Photo } from "@/components/Photo";
+import { Photo, PhotoGallery } from "@/components/Photo";
 import { WorkCard } from "@/components/WorkCard";
 import { Faq } from "@/components/Faq";
 import { PortraitSlot } from "@/components/PortraitSlot";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Yazid Salahudeen Mikail — Applied AI and Climate Intelligence",
   alternates: canonical("/"),
-};
+});
 
 export default function Home() {
   const s = getSettings();
@@ -34,7 +34,12 @@ export default function Home() {
         data={{
           "@context": "https://schema.org",
           "@type": "Person",
+          "@id": `${metadataBase.origin}/#person`,
           name: s.name,
+          alternateName: ["Yazid S. Mikail", "Yazid Mikail"],
+          image: new URL(s.portrait, metadataBase).toString(),
+          nationality: { "@type": "Country", name: "Nigeria" },
+          knowsAbout: ["Applied artificial intelligence", "Climate intelligence", "Weather and climate information services", "Data governance", "Public policy", "Remote sensing"],
           jobTitle: s.headline,
           description: profile.bio_50,
           ...(siteUrl ? { url: siteUrl } : {}),
@@ -119,7 +124,7 @@ export default function Home() {
       <section aria-labelledby="about" className="py-20 sm:py-28">
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.35fr]">
           <div className="grid content-start gap-6 sm:grid-cols-2 lg:grid-cols-1">
-          <Photo id="working-laptop" aspect="aspect-[4/3]" caption={false} sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw" />
+          <Photo id="meeting-name-placard" aspect="aspect-[4/3]" caption={false} sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw" />
           <dl className="grid content-start gap-px overflow-hidden rounded-2xl bg-line text-sm">
             {[
               ["Professional headline", s.headline],
@@ -198,18 +203,26 @@ export default function Home() {
             <SectionHeading id="room" eyebrow="In the room" title="Panels, negotiations and launches" />
             <Button href="/speaking/" variant="outline">Speaking and events <UpRight /></Button>
           </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            <Photo id="panel-name-placard" aspect="aspect-[4/3] md:aspect-[3/4]" sizes="(min-width: 768px) 33vw, 100vw" />
-            <Photo id="youngo-delegate-seat" aspect="aspect-[4/3] md:aspect-[3/4]" sizes="(min-width: 768px) 33vw, 100vw" />
-            <Photo id="aycap-launch-2022" aspect="aspect-[4/3] md:aspect-[3/4]" sizes="(min-width: 768px) 33vw, 100vw" />
-          </div>
+          <PhotoGallery
+            className="mt-12"
+            ids={[
+              "cop30-podium",
+              "youngo-podium-baku",
+              "rcoy-africa-accra",
+              "wssd-doha-2025",
+              "ai-impact-summit-panel",
+              "cop31-gauc-pavilion",
+              "kano-poetry-festival-panel",
+              "beta-project-responsible-ai",
+            ]}
+          />
         </Container>
       </section>
 
       {/* WORK WITH ME */}
       <section aria-labelledby="advisory" className="on-dark bg-ink text-ivory">
         <Container className="grid gap-10 py-20 sm:py-24 lg:grid-cols-[0.8fr_1fr_1fr] lg:items-center lg:gap-14">
-          <Photo id="portrait-suit-seated" aspect="aspect-[4/3] lg:aspect-[4/5]" caption={false} className="hidden sm:block" sizes="(min-width: 1024px) 25vw, 100vw" />
+          <Photo id="portrait-suit-seated" aspect="aspect-[4/5]" caption={false} className="hidden max-w-xs lg:block" sizes="20rem" />
           <div>
             <Eyebrow light>Work with me</Eyebrow>
             <h2 id="advisory" className="mt-4 text-3xl font-medium sm:text-4xl">
