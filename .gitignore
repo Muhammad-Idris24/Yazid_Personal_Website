@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Private verification notes (build kit: never publish)
+docs/SOURCE_REGISTER.md
