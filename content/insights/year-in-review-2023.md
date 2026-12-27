@@ -1,20 +1,22 @@
 ---
-cover_credit: "From the original article on yazidsmikail.com"
-cover_alt: "Standing at the southernmost point of Uruguay"
-cover: "/uploads/insights/year-in-review-2023.jpg"
 title: "So Long, 2023: Thanks for All the Fish"
 slug: year-in-review-2023
-status: draft
+status: published
 date: 2024-01-04
-author: "Yazid S. Mikail"
+author: Yazid S. Mikail
 topic: building-institutions
-excerpt: "Just like Ritu Ghatourey rightly put it, Goodbyes make you think. They make you realize what you have had, what you have lost, and what you’ve taken for granted. I couldn’t stop this quote about goodbyes repeatedly playing in my head in…"
+excerpt: >-
+  Just like Ritu Ghatourey rightly put it, Goodbyes make you think. They make
+  you realize what you have had, what you have lost, and what you’ve taken for
+  granted. I couldn’t stop this quote about goodbyes repeatedly playing in my
+  head in…
+cover: /uploads/insights/year-in-review-2023.jpg
+cover_alt: Standing at the southernmost point of Uruguay
+cover_credit: From the original article on yazidsmikail.com
 legacy: true
-legacy_url: "https://yazidsmikail.com/so-long-2023-thanks-for-all-the-fish/"
+legacy_url: https://yazidsmikail.com/so-long-2023-thanks-for-all-the-fish/
 legacy_media_removed: 18
-related_case: ""
 ---
-
 Just like Ritu Ghatourey rightly put it, Goodbyes make you think. They make you realize what you have had, what you have lost, and what you’ve taken for granted. I couldn’t stop this quote about goodbyes repeatedly playing in my head in the last minutes of 2023. So Long, 2023: Thanks for All the Fish. 
 
 As a fan of the concept of “visualization”, for a moment, I closed my eyes to reflect on the year starting from January, 2023. Looking through my photo gallery provides even a clearer picture, which is why I love my gallery — filled with memories and pictures I barely share on socials. However, once in a while when I take a look at them often put a big smile on my face. 
