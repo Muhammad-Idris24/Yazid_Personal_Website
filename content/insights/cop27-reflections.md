@@ -1,20 +1,22 @@
 ---
-cover_credit: "From the original article on yazidsmikail.com"
-cover_alt: "Conversation at a pavilion at COP27"
-cover: "/uploads/insights/cop27-reflections.jpg"
-title: "Reflections, Learnings, and Recommendations; COP27"
+title: Reflections, Learnings, and Recommendations; COP27
 slug: cop27-reflections
-status: draft
+status: published
 date: 2023-01-04
-author: "Yazid S. Mikail"
+author: Yazid S. Mikail
 topic: climate-intelligence
-excerpt: "I landed at Sharm El-Sheik at about 2 a.m. and took a free shuttle bus provided by the conference organisers from the airport to the hotel where I will be staying. Anxious about how my first day at COP would be, I barely slept a wink! The…"
+excerpt: >-
+  I landed at Sharm El-Sheik at about 2 a.m. and took a free shuttle bus
+  provided by the conference organisers from the airport to the hotel where I
+  will be staying. Anxious about how my first day at COP would be, I barely
+  slept a wink! The…
+cover: /uploads/insights/cop27-reflections.jpg
+cover_alt: Conversation at a pavilion at COP27
+cover_credit: From the original article on yazidsmikail.com
 legacy: true
-legacy_url: "https://yazidsmikail.com/reflections-learnings-and-recommendations/"
+legacy_url: https://yazidsmikail.com/reflections-learnings-and-recommendations/
 legacy_media_removed: 6
-related_case: ""
 ---
-
 I landed at Sharm El-Sheik at about 2 a.m. and took a free shuttle bus provided by the conference organisers from the airport to the hotel where I will be staying. Anxious about how my first day at COP would be, I barely slept a wink!
 
 The taxi dropped me in front of the conference centre – the ‘Innovation Hub.’ There, I heard a woman and about 15 others chanting passionately. In amazement, I marched forward and saw more people, Indigenous people, holding banners, dressed in their cultural ways, and singing.
