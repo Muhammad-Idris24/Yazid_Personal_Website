@@ -1,17 +1,18 @@
 ---
-title: "When a forecast changes language, what else changes?"
+title: When a forecast changes language, what else changes?
 slug: when-a-forecast-changes-language
-status: draft
+status: published
 date: 2026-12-23
-author: "Yazid Salahudeen Mikail"
+author: Yazid Salahudeen Mikail
 topic: climate-intelligence
-excerpt: "When a forecast moves between languages, does its uncertainty move with it? A practical test for anyone responsible for getting a weather message from a technical team to the public."
-legacy: false
-legacy_url: ""
-legacy_media_removed: 0
+excerpt: >-
+  When a forecast moves between languages, does its uncertainty move with it? A
+  practical test for anyone responsible for getting a weather message from a
+  technical team to the public.
 related_case: ayemole-ai
+legacy: true
+legacy_media_removed: 0
 ---
-
 Imagine a weather message that reads, “Rain is possible on Friday morning.” Now imagine that the message a farmer hears is, “It will rain on Friday.”
 
 Two things have changed. The first sentence leaves room for the possibility that it will stay dry. The second sounds certain. And a window of a few hours has become an entire day. Both sentences are short. Both sound reasonable. Someone deciding whether to hire labour for the morning might make a different choice depending on which one arrives.
