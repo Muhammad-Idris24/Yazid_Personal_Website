@@ -413,6 +413,24 @@
       "position": "50% 35%",
       "alt": "Yazid Salahudeen Mikail outdoors by water, wearing a conference lanyard",
       "caption": ""
+    },
+    {
+      "id": "ayemole-delegates",
+      "src": "/uploads/photos/ayemole-delegates.jpg",
+      "width": 1620,
+      "height": 1304,
+      "position": "40% 45%",
+      "alt": "Yazid Salahudeen Mikail showing AyéMọlẹ AI on a laptop to two delegates at a UN climate meeting",
+      "caption": "Sharing AyéMọlẹ AI with delegates at a UN climate meeting. Image: ayemoleai.com."
+    },
+    {
+      "id": "katsina-workshop-2023",
+      "src": "/uploads/photos/katsina-workshop-2023.jpg",
+      "width": 1080,
+      "height": 720,
+      "position": "50% 45%",
+      "alt": "Participants of the one-day workshop on data-driven policy engagement in Katsina State, 2023",
+      "caption": "Participants at the Katsina State workshop, June 2023."
     }
   ]
 }

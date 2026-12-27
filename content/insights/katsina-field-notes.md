@@ -1,4 +1,7 @@
 ---
+cover_credit: "From the original article on yazidsmikail.com"
+cover_alt: "Participants of the one-day workshop on data-driven policy engagement in Katsina State"
+cover: "/uploads/insights/katsina-field-notes.jpg"
 title: "Building a Data-Driven Society: Strengthening Policy Engagement and Advocacy with Data in Katsina State"
 slug: katsina-field-notes
 status: draft

@@ -110,9 +110,9 @@ export async function socialCard({
 export function siteCard() {
   const s = getSettings();
   return socialCard({
-    eyebrow: "Data scientist · AI for good · Policy innovation",
+    eyebrow: "Strategy · Facilitation · Data science",
     title: s.name,
-    tagline: "Applied AI. Climate intelligence. Policy.",
+    tagline: "AI, climate resilience and public policy.",
     body: s.core_statement,
   });
 }

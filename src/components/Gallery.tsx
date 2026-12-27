@@ -78,7 +78,7 @@ export function Gallery({
                 />
               </button>
               {captions && p.caption && (
-                <figcaption className="mt-2.5 line-clamp-2 text-xs leading-snug text-ink/65 sm:text-[0.8rem]">{p.caption}</figcaption>
+                <figcaption className="mt-2.5 line-clamp-2 text-sm leading-snug text-ink/75">{p.caption}</figcaption>
               )}
             </figure>
           </li>

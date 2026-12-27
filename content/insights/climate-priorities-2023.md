@@ -1,4 +1,7 @@
 ---
+cover_credit: "From the original article on yazidsmikail.com"
+cover_alt: "Nigeria’s President-elect, 2023"
+cover: "/uploads/insights/climate-priorities-2023.jpg"
 title: "A call for action: What Nigeria’s President-elect must do on climate change"
 slug: climate-priorities-2023
 status: draft

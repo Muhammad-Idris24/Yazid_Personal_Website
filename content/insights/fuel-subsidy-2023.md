@@ -1,4 +1,7 @@
 ---
+cover_credit: "From the original article on yazidsmikail.com"
+cover_alt: "A fuel pump nozzle being used to refuel a car"
+cover: "/uploads/insights/fuel-subsidy-2023.jpg"
 title: "Fuel Subsidy Removal: Implications for Nigerian Environmentalists and the General Population"
 slug: fuel-subsidy-2023
 status: draft

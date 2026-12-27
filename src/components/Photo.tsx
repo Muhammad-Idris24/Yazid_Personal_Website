@@ -42,7 +42,7 @@ export function Photo({
           style={{ objectPosition: p.position }}
         />
       </div>
-      {caption && p.caption && <figcaption className="mt-2.5 text-xs leading-snug text-ink/65 sm:text-[0.8rem]">{p.caption}</figcaption>}
+      {caption && p.caption && <figcaption className="mt-2.5 text-sm leading-snug text-ink/75">{p.caption}</figcaption>}
     </figure>
   );
 }

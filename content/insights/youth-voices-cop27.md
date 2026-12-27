@@ -1,4 +1,7 @@
 ---
+cover_credit: "From the original article on yazidsmikail.com"
+cover_alt: "A young person being interviewed by the press at an Environmental Day event"
+cover: "/uploads/insights/youth-voices-cop27.jpg"
 title: "Young voices must be listened to at COP27!"
 slug: youth-voices-cop27
 status: draft

@@ -1,4 +1,7 @@
 ---
+cover_credit: "From the original article on yazidsmikail.com"
+cover_alt: "Delegates at the 15th Conference of the Parties to the UN Convention to Combat Desertification"
+cover: "/uploads/insights/cop15-and-cop27.jpg"
 title: "COP15 today, COP27 tomorrow: What exactly are these COPs?"
 slug: cop15-and-cop27
 status: draft

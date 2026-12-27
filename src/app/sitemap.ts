@@ -22,9 +22,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const pages: [string, number, MetadataRoute.Sitemap[number]["changeFrequency"], string[]][] = [
     ["", 1, "monthly", ["home.json", "settings.json", "profile.json"]],
-    ["about", 0.9, "monthly", ["profile.json"]],
+    ["services", 0.9, "monthly", ["services.json", "advisory.json"]],
+    ["about", 0.9, "monthly", ["about.json", "profile.json"]],
     ["work", 0.9, "monthly", ["projects"]],
-    ["advisory", 0.8, "yearly", ["advisory.json"]],
     ["expertise", 0.8, "yearly", ["expertise.json"]],
     ["speaking", 0.8, "monthly", ["events"]],
     ["insights", 0.8, "weekly", ["insights"]],

@@ -1,19 +1,21 @@
 import Link from "next/link";
 import { Container } from "./ui";
+import { NavLinks } from "./NavLinks";
+import { getAllInsights } from "@/lib/content";
 
-export const NAV = [
-  { href: "/about/", label: "About" },
-  { href: "/expertise/", label: "Expertise" },
-  { href: "/work/", label: "Work" },
-  { href: "/speaking/", label: "Speaking" },
-  { href: "/insights/", label: "Insights" },
-  { href: "/contact/", label: "Contact" },
-];
-
-const MORE = [
-  { href: "/research/", label: "Research" },
-  { href: "/organisations/", label: "Organisations" },
-];
+/** Main menu. Insights appears only once an article is published, so no empty page sits in the menu. */
+export function getNav() {
+  const hasInsights = getAllInsights().length > 0;
+  return [
+    { href: "/services/", label: "Services" },
+    { href: "/work/", label: "Work" },
+    { href: "/about/", label: "About" },
+    { href: "/speaking/", label: "Speaking" },
+    { href: "/research/", label: "Research" },
+    ...(hasInsights ? [{ href: "/insights/", label: "Insights" }] : []),
+    { href: "/contact/", label: "Contact" },
+  ];
+}
 
 export function UpRight() {
   return (
@@ -25,6 +27,7 @@ export function UpRight() {
 
 export function Header({ name }: { name: string }) {
   const words = name.split(" ");
+  const NAV = getNav();
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ivory/90 backdrop-blur-md supports-[backdrop-filter]:bg-ivory/80">
       <Container className="flex h-18 items-center justify-between gap-6">
@@ -35,20 +38,14 @@ export function Header({ name }: { name: string }) {
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-7 text-sm">
-            {NAV.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className="py-2 text-ink/80 hover:text-ink">
-                  {n.label}
-                </Link>
-              </li>
-            ))}
+          <ul className="flex items-center gap-6 text-sm">
+            <NavLinks items={NAV} variant="desktop" />
           </ul>
         </nav>
 
         <div className="flex items-center gap-2">
           <Link
-            href="/advisory/"
+            href="/services/"
             className="hidden min-h-11 shrink-0 items-center gap-2 rounded-lg bg-ink px-4 text-sm font-semibold whitespace-nowrap text-ivory hover:bg-accent sm:inline-flex"
           >
             Work with me <UpRight />
@@ -67,15 +64,9 @@ export function Header({ name }: { name: string }) {
             <nav aria-label="Mobile" className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-line bg-ivory shadow-sm">
               <Container>
                 <ul className="flex flex-col py-3 text-base font-medium">
-                  {[...NAV, ...MORE].map((n) => (
-                    <li key={n.href}>
-                      <Link href={n.href} className="block py-2 hover:text-accent">
-                        {n.label}
-                      </Link>
-                    </li>
-                  ))}
+                  <NavLinks items={NAV} variant="mobile" />
                   <li className="pt-3">
-                    <Link href="/advisory/" className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-ivory">
+                    <Link href="/services/" className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-ivory">
                       Work with me <UpRight />
                     </Link>
                   </li>

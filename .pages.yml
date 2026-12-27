@@ -55,9 +55,14 @@ content:
             label: LinkedIn profile URL (verified only)
             type: string
             pattern: { regex: "^$|^https://(www\\.)?linkedin\\.com/in/[^/]+/?$", message: "Use a full linkedin.com/in/ profile URL or leave empty." }
-          - name: contact_form_enabled
-            label: Contact form enabled
-            type: boolean
+          - name: x_url
+            label: X (Twitter) profile URL
+            type: string
+            pattern: { regex: "^$|^https://(x|twitter)\\.com/[^/]+/?$", message: "Use a full x.com profile URL or leave empty." }
+          - name: instagram_url
+            label: Instagram profile URL
+            type: string
+            pattern: { regex: "^$|^https://(www\\.)?instagram\\.com/[^/]+/?$", message: "Use a full instagram.com profile URL or leave empty." }
             description: "Turn on only after the mail provider, inbox and an end-to-end test are approved. The server also requires CONTACT_DELIVERY to be configured."
           - { name: portrait, label: Approved portrait, type: image, description: "Rights-cleared, owner-approved photograph only." }
           - { name: portrait_alt, label: Portrait alt text, type: string }
@@ -116,8 +121,108 @@ content:
               - { name: body, type: text }
               - { name: related_case, label: Related case slug, type: string }
           - { name: open_questions, type: text }
+      - name: services
+        label: Services page
+        type: file
+        path: content/services.json
+        fields:
+          - { name: intro, type: text }
+          - name: services
+            type: object
+            list: true
+            fields:
+              - { name: id, label: Anchor id, type: string, required: true }
+              - { name: title, type: string, required: true }
+              - { name: body, type: text }
+              - { name: example, label: Past assignment, type: text }
+              - { name: cta, label: Link text, type: string }
+              - { name: type, label: Enquiry type, type: select, options: { values: [advisory, facilitation, speaking, research, company, partnership, board, media, other] } }
+          - { name: retreat_intro, label: Retreats introduction, type: text }
+          - name: formats
+            type: object
+            list: true
+            fields:
+              - { name: format, type: string, required: true }
+              - { name: when, label: When it helps, type: text }
+              - { name: output, label: What we can produce, type: text }
+          - name: process
+            type: object
+            list: true
+            fields:
+              - { name: step, type: string, required: true }
+              - { name: body, type: text }
+          - { name: question, type: text }
+          - { name: question_note, type: text }
+          - name: faq
+            type: object
+            list: true
+            fields:
+              - { name: question, type: string, required: true }
+              - { name: answer, type: text }
+      - name: about
+        label: About page
+        type: file
+        path: content/about.json
+        fields:
+          - { name: positioning, type: text }
+          - { name: biography, label: Biography (first person), type: text }
+          - { name: portrait, label: Portrait photo id, type: string }
+          - name: journey
+            label: Journey and philosophy
+            type: object
+            list: true
+            fields:
+              - { name: period, type: string }
+              - { name: title, type: string, required: true }
+              - { name: body, type: text }
+          - { name: belief, type: text }
+          - { name: approach, type: text }
+          - name: roles
+            type: object
+            list: true
+            fields:
+              - { name: title, type: string, required: true }
+              - { name: body, type: text }
+          - name: milestones
+            label: Leadership journey and milestones
+            type: object
+            list: true
+            fields:
+              - { name: period, type: string }
+              - { name: current, label: Current role, type: boolean }
+              - { name: role, type: string, required: true }
+              - { name: organisation, type: string, required: true }
+              - { name: focus, type: text }
+          - name: consulting
+            label: Consulting assignments
+            type: object
+            list: true
+            fields:
+              - { name: client, type: string, required: true }
+              - { name: role, type: string, required: true }
+              - { name: period, type: string }
+              - { name: body, type: text }
+          - { name: learning, type: text }
+          - name: education
+            type: object
+            list: true
+            fields:
+              - { name: title, type: string, required: true }
+              - { name: institution, type: string, required: true }
+          - { name: certifications, type: string, list: true }
+          - { name: fellowships, type: string, list: true }
+          - name: recognition
+            type: object
+            list: true
+            fields:
+              - { name: title, type: string, required: true }
+              - { name: detail, type: string }
+          - { name: memberships, type: string, list: true }
+          - { name: languages, type: string }
+          - { name: short_bio, label: Short biography (third person), type: text }
+          - { name: one_line_bio, label: One-line biography, type: text }
       - name: advisory
-        label: Advisory page
+        label: Services — specialist advice
         type: file
         path: content/advisory.json
         fields:
@@ -226,7 +331,7 @@ content:
       - name: enquiry_type
         type: select
         options:
-          values: [advisory, board, speaking, research, partnership, company, media, other]
+          values: [advisory, facilitation, board, speaking, research, partnership, company, media, other]
       - { name: body, type: rich-text }
 
   - name: research

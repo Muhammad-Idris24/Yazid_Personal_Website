@@ -1,6 +1,7 @@
 ---
 title: "AyéMọlẹ AI"
 slug: ayemole-ai
+photo: ayemole-delegates
 status: published
 order: 1
 card_title: "AyéMọlẹ AI"

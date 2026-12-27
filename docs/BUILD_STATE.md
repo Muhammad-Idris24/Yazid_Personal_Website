@@ -54,6 +54,30 @@
 - Header is sticky on all pages; side columns and anchor targets offset to sit below it; mobile menu scrolls within the viewport.
 - Checked: lint, typecheck, build; no horizontal overflow on 6 pages at 320/768 px; email links, viewer, sticky header (desktop and mobile) checked in the browser.
 
+## Tightening pass (27 Dec 2026)
+- Content width 1536 → 1280px; section padding, gaps and the 3xl–6xl heading scale reduced site-wide (tokens in globals.css).
+- Work: four compact cards with photos (AyéMọlẹ AI image from ayemoleai.com; Katsina workshop photo; AYCAP launch). Crop-mapping keeps a chart from its published results (the arXiv licence does not allow reusing the paper's figures).
+- Insights: original featured images recovered from the old site's media library for the 10 archived articles (resized only; small originals enlarged 2× by resampling) and shown as list thumbnails and article covers.
+- No photo repeats across pages except the official headshot (hero, About download) and the Nest Africa stand (Organisations entry).
+- Closing calls to action are inset panels; the footer is darker with a gold top rule.
+- The navigation marks the current page (bronze underline on desktop, highlighted "You are here" row in the phone menu, `aria-current="page"`); child pages mark their section.
+- Drive folder checked: no files newer than the zip already imported.
+- Checked: lint, typecheck, production and preview (drafts) builds; no horizontal overflow on 13 pages at 320/390/430px; desktop and phone viewed in the browser.
+
+## Site rebuild on the review and case-study framework (27 Dec 2026)
+- Sources: Yazid's "Website Review Draft 01" (positioning, homepage order, services, consulting evidence, contact routes, design fixes), the CV PDF, the Master Professional Portfolio, owner-supplied bios and social handles. yayandi.com/about used only as a structural case study (no text copied).
+- Positioning: strategy consultant, data scientist and facilitator. New title, headline, share card and keywords.
+- Navigation: Services, Work, About, Speaking, Research, Contact. Insights appears automatically once an article is published. /advisory/ → /services/ (308).
+- Homepage: opening + Katsina proof line → services → three work examples → AyéMọlẹ AI → founder profile + organisations → three images → closing invitation. Affiliation strip, floating card, notebook and FAQ removed.
+- Services (new, content/services.json): three services paired with past assignments, retreat formats, facilitation process, specialist advice (advisory.json), FAQ.
+- About (content/about.json): biography, journey and philosophy, roles, milestones, consulting assignments, education and certifications, recognition, fellowships, memberships, organiser biographies with copy buttons, headshot download.
+- Work: consulting assignments section. Katsina case ends with "Plan a stakeholder workshop".
+- Speaking: topics, formats and biographies before photos; 8 photos first, 17 more behind a toggle; pending-coverage message removed.
+- Contact: /contact/?type=… preselects the enquiry; new "Workshop or retreat" type; "Company enquiry enquiry" fixed; copyable prompt and address; LinkedIn, X and Instagram.
+- Design: gold-on-cream numerals → bronze; captions 14px; hero crop excludes the blue vase; phone shows the headline before the portrait.
+- Held back pending owner confirmation (per the review): naming Transparency International / CISLAC for the Great Green Wall work, the Nest 2027 planning quote, YandyTech facilitation, and the two ventures' names.
+- Checked: lint, typecheck, build; no horizontal overflow on 11 pages at 320/390/430 px; desktop and phone viewed in the browser; /advisory/ redirect, contact preselection and sameAs verified.
+
 ## Tests actually run (23 Dec 2026, local Windows)
 - `eslint` — pass. `tsc --noEmit` — pass. `next build` — pass (22 static pages).
 - Production server (`next start`): redirects returned expected 308/307 targets; draft articles 404; Insights/Speaking show empty-state copy; robots `Disallow: /`; `noindex, nofollow` meta; `POST /api/contact` → 503 (form closed).

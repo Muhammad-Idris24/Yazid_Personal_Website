@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { formatDate, getAllInsights, TOPICS, type Insight } from "@/lib/content";
 import { canonical, withSocial } from "@/lib/site";
@@ -15,15 +16,22 @@ function List({ items }: { items: Insight[] }) {
     <ul className="divide-y divide-line border-y border-line">
       {items.map((p) => (
         <li key={p.slug}>
-          <Link href={`/insights/${p.slug}/`} className="group grid gap-3 py-8 md:grid-cols-[10rem_1fr_auto] md:items-baseline">
-            <span className="text-sm font-semibold uppercase tracking-wider text-ink/70">
-              <time dateTime={p.date}>{formatDate(p.date)}</time>
+          <Link href={`/insights/${p.slug}/`} className="group grid grid-cols-[6.5rem_1fr] gap-4 py-6 sm:grid-cols-[11rem_1fr] sm:gap-6">
+            <span className="relative block aspect-[4/3] overflow-hidden rounded-lg bg-stone ring-1 ring-ink/5">
+              {p.cover ? (
+                <Image src={p.cover} alt="" fill sizes="(min-width: 640px) 11rem, 6.5rem" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+              ) : (
+                <span aria-hidden className="grid h-full place-items-center font-serif text-2xl text-ink/30">YSM</span>
+              )}
             </span>
-            <span>
-              <span className="block font-serif text-xl font-medium group-hover:text-accent">{p.title}</span>
-              <span className="mt-2 block text-ink/80">{p.excerpt}</span>
+            <span className="min-w-0">
+              <span className="block text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-ink/65">
+                <time dateTime={p.date}>{formatDate(p.date)}</time>
+                <span className="text-accent"> · {TOPICS[p.topic]}</span>
+              </span>
+              <span className="mt-1.5 block font-serif text-lg leading-snug font-medium group-hover:text-accent">{p.title}</span>
+              <span className="mt-1.5 line-clamp-2 block text-sm text-ink/80 max-sm:hidden">{p.excerpt}</span>
             </span>
-            <span className="text-xs font-semibold uppercase tracking-wider text-accent">{TOPICS[p.topic]}</span>
           </Link>
         </li>
       ))}
@@ -51,7 +59,7 @@ export default function Insights() {
           ))}
         </ul>
       </PageHero>
-      <Container className="space-y-20 py-20">
+      <Container className="space-y-14 py-14">
         {posts.length === 0 && (
           <div className="max-w-2xl">
             <p className="text-base">Essays are being prepared and will appear here once they are published.</p>

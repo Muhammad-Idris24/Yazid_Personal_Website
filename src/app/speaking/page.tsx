@@ -1,27 +1,41 @@
 import type { Metadata } from "next";
-import { ENGAGEMENT_LABELS, formatDate, getEvents, getProfile, getResources, getSettings } from "@/lib/content";
+import { ENGAGEMENT_LABELS, formatDate, getEvents, getProfile, getResources } from "@/lib/content";
 import { canonical, withSocial } from "@/lib/site";
-import { mailtoFor } from "@/lib/enquiry";
+import { contactFor } from "@/lib/enquiry";
 import { Arrow, Button, Container, PageHero, Paras } from "@/components/ui";
 import { Photo, PhotoGallery } from "@/components/Photo";
+import { CopyButton } from "@/components/CopyButton";
 
 export const metadata: Metadata = withSocial({
-  title: "Invite Yazid Mikail to Speak on AI and Climate",
-  description: "Signature topics, speaker biographies, host introduction and how to invite Yazid Salahudeen Mikail to speak or facilitate.",
+  title: "Invite Yazid Mikail to Speak or Facilitate — AI, Climate and Data",
+  description: "Signature topics, session formats, speaker biographies and how to invite Yazid Salahudeen Mikail to speak, moderate or facilitate.",
   alternates: canonical("/speaking/"),
 });
 
 const TOPICS = [
   { t: "When a forecast changes language", q: "What happens when a message about possible rain becomes a promise?" },
-  { t: "Which AI pilot deserves a second round?", q: "Compare error rates, staff time and human review costs." },
-  { t: "Who gets a say in public data?", q: "Design consultations with meaningful next steps." },
-  { t: "From a satellite image to a policy claim", q: "How evaluation metrics can change conclusions." },
+  { t: "Which AI pilot deserves a second round?", q: "Compare error rates, staff time and human review costs before scaling." },
+  { t: "Who gets a say in public data?", q: "Designing consultations that lead to meaningful next steps." },
+  { t: "Young people at the climate table", q: "Lessons from building the Africa Youth Climate Action Plan with partners in 45 countries." },
+];
+
+const FORMATS = [
+  { t: "Keynote or talk", d: "A focused talk for conferences, summits and public events." },
+  { t: "Panel or moderation", d: "Panel contributions, or moderating a discussion between speakers." },
+  { t: "Workshop or training", d: "Hands-on sessions for teams, young people and public officials." },
+  { t: "Interview or podcast", d: "Media interviews on AI, climate information and data governance." },
+];
+
+const FIRST = ["cop31-unfccc-table", "youngo-podium-baku", "wssd-doha-2025", "cop31-gauc-pavilion", "igf-riyadh-2024", "rcoy-africa-accra"];
+const MORE = [
+  "baku-podium-azerbaijan-flag", "west-africa-igf-2025", "cop31-ghana-pavilion", "people-centred-tech-summit", "ai-impact-summit-2026", "mozilla-festival", "kano-poetry-festival-panel",
+  "mozfest-2026-announcement", "kaduna-youth-women-empowerment", "cop31-antalya-wall", "kaduna-digital-peace",
+  "youngo-delegate-seat",
 ];
 
 const KIND_LABEL = { speaking: "Speaking / presenting", facilitation: "Facilitation", teaching: "Teaching", attendance: "Attendance", media: "Media coverage" } as const;
 
 export default function Speaking() {
-  const s = getSettings();
   const p = getProfile();
   const events = getEvents();
   const resources = getResources();
@@ -36,76 +50,48 @@ export default function Speaking() {
     <>
       <PageHero
         eyebrow="Speaking & facilitation"
-        title="Invite me to speak"
-        intro="I speak and facilitate workshops on climate information, responsible AI adoption and data governance, in English and Hausa."
+        title="Invite me to speak or facilitate"
+        intro="I speak, moderate and facilitate on climate information, responsible AI and data governance, in English, Hausa and Yoruba. I have facilitated youth-led trainings in more than 15 countries and spoken at high-level meetings, including at the United Nations."
       >
-        <div className="mt-8"><Button href={s.email ? mailtoFor(s.email, "speaking") : "/contact/"}>Send a speaking enquiry <Arrow /></Button></div>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button href={contactFor("speaking")}>Invite me to speak <Arrow /></Button>
+          <Button href={contactFor("facilitation")} variant="outline">Plan a workshop <Arrow /></Button>
+        </div>
       </PageHero>
 
-      <section aria-label="Photos from panels and events" className="pt-14 sm:pt-16">
-        <Container className="grid gap-6 md:grid-cols-3">
-          <Photo id="cop30-podium" aspect="aspect-[16/10]" className="md:col-span-2" priority sizes="(min-width: 768px) 60vw, 100vw" />
-          <Photo id="egri-facilitator-2026" aspect="aspect-[16/10] md:aspect-[4/5]" sizes="(min-width: 768px) 30vw, 100vw" />
-        </Container>
-      </section>
-
-      <section aria-labelledby="moments" className="py-16 sm:py-20">
-        <Container>
-          <h2 id="moments" className="text-2xl font-medium sm:text-3xl">On stage and in the room</h2>
-          <p className="mt-3 max-w-2xl text-ink/80">
-            Negotiations, summits, workshops and community events. Captions describe what each photo shows.
-          </p>
-          <PhotoGallery
-            className="mt-10"
-            ids={[
-              "cop31-unfccc-table",
-              "youngo-podium-baku",
-              "wssd-doha-2025",
-              "cop31-gauc-pavilion",
-              "igf-riyadh-2024",
-              "rcoy-africa-accra",
-              "baku-podium-azerbaijan-flag",
-              "west-africa-igf-2025",
-              "rcoy-youth-statement",
-              "cop31-ghana-pavilion",
-              "people-centred-tech-summit",
-              "ai-impact-summit-panel",
-              "just-transition-talk",
-              "beta-project-responsible-ai",
-              "ai-impact-summit-2026",
-              "genz-electoral-integrity",
-              "mozilla-festival",
-              "kano-poetry-festival-panel",
-              "mozfest-2026-announcement",
-              "kaduna-youth-women-empowerment",
-              "cop31-antalya-wall",
-              "thrive360-solution-lab",
-              "workshop-facilitation",
-              "kaduna-digital-peace",
-              "youngo-delegate-seat",
-              "aycap-launch-2022",
-            ]}
-          />
-        </Container>
-      </section>
-
-      <Container className="py-20">
-        <h2 className="text-2xl font-medium sm:text-3xl">Signature topics</h2>
-        <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl bg-ink/15 md:grid-cols-2">
-          {TOPICS.map((x, i) => (
-            <li key={x.t} className="bg-ivory p-8">
-              <span aria-hidden className="font-serif text-3xl font-medium text-gold">0{i + 1}</span>
-              <h3 className="mt-3 text-xl font-medium">{x.t}</h3>
-              <p className="mt-2 text-ink/80">{x.q}</p>
-            </li>
-          ))}
-        </ul>
+      {/* TOPICS AND FORMATS */}
+      <Container className="grid gap-14 py-12 sm:py-14 lg:grid-cols-[1.4fr_1fr] lg:gap-10">
+        <section aria-labelledby="topics">
+          <h2 id="topics" className="text-2xl font-medium sm:text-3xl">Signature topics</h2>
+          <ul className="mt-8 grid gap-px overflow-hidden rounded-2xl bg-line sm:grid-cols-2">
+            {TOPICS.map((x, i) => (
+              <li key={x.t} className="bg-ivory p-7">
+                <span aria-hidden className="font-serif text-2xl text-accent">0{i + 1}</span>
+                <h3 className="mt-3 text-lg font-medium">{x.t}</h3>
+                <p className="mt-2 text-ink/80">{x.q}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="formats">
+          <h2 id="formats" className="text-2xl font-medium sm:text-3xl">Formats</h2>
+          <ul className="mt-8 divide-y divide-line border-y border-line">
+            {FORMATS.map((f) => (
+              <li key={f.t} className="py-4">
+                <h3 className="font-semibold">{f.t}</h3>
+                <p className="mt-1 text-ink/80">{f.d}</p>
+              </li>
+            ))}
+          </ul>
+          <Photo id="egri-facilitator-2026" aspect="aspect-[4/5]" className="mt-8 max-w-xs" sizes="20rem" />
+        </section>
       </Container>
 
-      <section aria-labelledby="bios" className="bg-stone py-20">
+      {/* BIOGRAPHIES */}
+      <section aria-labelledby="bios-h" className="scroll-mt-24 bg-stone py-12 sm:py-14" id="bios">
         <Container className="grid gap-12 lg:grid-cols-[1fr_2fr]">
           <div>
-            <h2 id="bios" className="text-2xl font-medium sm:text-3xl">Biographies</h2>
+            <h2 id="bios-h" className="text-2xl font-medium sm:text-3xl">Speaker biographies</h2>
             <p className="mt-3 text-ink/80">For programmes, introductions and press. Please use them as written.</p>
           </div>
           <div className="space-y-4">
@@ -115,7 +101,10 @@ export default function Speaking() {
                   Biography — {b.label}
                   <span aria-hidden className="faq-icon text-base">+</span>
                 </summary>
-                <div className="space-y-4 px-5 pb-6 text-ink/90"><Paras text={b.text} /></div>
+                <div className="space-y-4 px-5 pb-6 text-ink/90">
+                  <Paras text={b.text} />
+                  <CopyButton text={b.text} label={`Copy ${b.label} biography`} />
+                </div>
               </details>
             ))}
             <div className="on-dark rounded-xl bg-ink p-6 text-ivory">
@@ -126,12 +115,25 @@ export default function Speaking() {
         </Container>
       </section>
 
-      <Container className="py-20">
-        <h2 className="text-2xl font-medium sm:text-3xl">Engagements and coverage</h2>
-        <p className="mt-3 max-w-2xl text-ink/80">
-          Each entry states what actually happened — invited, selected, attended, delivered or covered — and the role confirmed by its source.
-        </p>
-        {events.length ? (
+      {/* PHOTOS — a small selection first */}
+      <section aria-labelledby="moments" className="py-12 sm:py-14">
+        <Container>
+          <h2 id="moments" className="text-2xl font-medium sm:text-3xl">On stage and in the room</h2>
+          <p className="mt-3 max-w-2xl text-ink/80">Negotiations, summits, workshops and community events. Captions describe what each photo shows.</p>
+          <PhotoGallery className="mt-10" ids={FIRST} />
+          <details className="group mt-10">
+            <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg border border-ink/25 bg-white/60 px-5 text-sm font-semibold hover:border-ink hover:bg-white">
+              <span className="group-open:hidden">Show {MORE.length} more photos</span>
+              <span className="hidden group-open:inline">Hide additional photos</span>
+            </summary>
+            <PhotoGallery className="mt-10" ids={MORE} />
+          </details>
+        </Container>
+      </section>
+
+      {events.length > 0 && (
+        <Container className="border-t border-line py-12 sm:py-14">
+          <h2 className="text-2xl font-medium sm:text-3xl">Engagements and coverage</h2>
           <ul className="mt-10 divide-y divide-line border-y border-line">
             {events.map((e) => (
               <li key={e.title + e.topic} className="grid gap-3 py-6 md:grid-cols-[9rem_1fr_auto] md:items-baseline">
@@ -149,26 +151,34 @@ export default function Speaking() {
               </li>
             ))}
           </ul>
-        ) : (
-          <p className="mt-8 border-l-4 border-gold pl-4 text-ink/85">
-            Verified engagements will be listed here once each event, date and role has been confirmed against its source.
-          </p>
-        )}
-        {resources.length > 0 && (
-          <section aria-labelledby="resources" className="mt-16">
-            <h2 id="resources" className="text-2xl font-medium sm:text-3xl">Resources</h2>
-            <ul className="mt-6 space-y-4">
-              {resources.map((r) => (
-                <li key={r.file}>
-                  <a href={r.file} className="font-semibold text-accent underline underline-offset-4" download>{r.title}</a>
-                  {r.description && <p className="text-ink/80">{r.description}</p>}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-        <div className="mt-12"><Button href="/contact/">Invite me to speak <Arrow /></Button></div>
-      </Container>
+        </Container>
+      )}
+
+      {resources.length > 0 && (
+        <Container className="pb-12">
+          <h2 className="text-2xl font-medium sm:text-3xl">Resources</h2>
+          <ul className="mt-6 space-y-4">
+            {resources.map((r) => (
+              <li key={r.file}>
+                <a href={r.file} className="font-semibold text-accent underline underline-offset-4" download>{r.title}</a>
+                {r.description && <p className="text-ink/80">{r.description}</p>}
+              </li>
+            ))}
+          </ul>
+        </Container>
+      )}
+
+      <section aria-label="Invite Yazid" className="pb-14 sm:pb-16">
+        <Container>
+        <div className="on-dark flex flex-col gap-6 rounded-2xl bg-ink px-6 py-8 text-ivory sm:flex-row sm:items-center sm:justify-between sm:px-10">
+          <h2 className="text-2xl font-medium sm:text-3xl">Planning an event?</h2>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Button href={contactFor("speaking")} variant="gold">Invite me to speak <Arrow /></Button>
+            <Button href={contactFor("facilitation")} variant="outline-light">Plan a workshop <Arrow /></Button>
+          </div>
+        </div>
+        </Container>
+      </section>
     </>
   );
 }

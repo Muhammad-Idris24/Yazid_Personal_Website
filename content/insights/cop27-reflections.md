@@ -1,4 +1,7 @@
 ---
+cover_credit: "From the original article on yazidsmikail.com"
+cover_alt: "Conversation at a pavilion at COP27"
+cover: "/uploads/insights/cop27-reflections.jpg"
 title: "Reflections, Learnings, and Recommendations; COP27"
 slug: cop27-reflections
 status: draft

@@ -17,7 +17,7 @@ const LINKS = [
 export default function NotFound() {
   return (
     <section className="border-b border-line">
-      <Container className="py-24 sm:py-32">
+      <Container className="py-16 sm:py-32">
         <Eyebrow>Error 404</Eyebrow>
         <h1 className="mt-4 font-serif text-5xl font-medium sm:text-6xl">Page not found</h1>
         <p className="mt-6 max-w-xl text-base text-ink/80">
