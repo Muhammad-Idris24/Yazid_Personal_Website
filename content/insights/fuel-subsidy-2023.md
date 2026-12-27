@@ -1,20 +1,23 @@
 ---
-cover_credit: "From the original article on yazidsmikail.com"
-cover_alt: "A fuel pump nozzle being used to refuel a car"
-cover: "/uploads/insights/fuel-subsidy-2023.jpg"
-title: "Fuel Subsidy Removal: Implications for Nigerian Environmentalists and the General Population"
+title: >-
+  Fuel Subsidy Removal: Implications for Nigerian Environmentalists and the
+  General Population
 slug: fuel-subsidy-2023
-status: draft
+status: published
 date: 2023-06-03
-author: "Yazid S. Mikail"
+author: Yazid S. Mikail
 topic: data-and-public-policy
-excerpt: "Fuel subsidy removal has been a topic of intense debate in Nigeria for many years, and its implications extend beyond economic considerations to encompass environmental concerns. Nigeria, as Africa’s largest oil producer, has long…"
+excerpt: >-
+  Fuel subsidy removal has been a topic of intense debate in Nigeria for many
+  years, and its implications extend beyond economic considerations to encompass
+  environmental concerns. Nigeria, as Africa’s largest oil producer, has long…
+cover: /uploads/insights/fuel-subsidy-2023.jpg
+cover_alt: A fuel pump nozzle being used to refuel a car
+cover_credit: From the original article on yazidsmikail.com
 legacy: true
-legacy_url: "https://yazidsmikail.com/fuel-subsidy-removal-implications-for-nigerian-environmentalists-and-the-general-population/"
+legacy_url: https://yazidsmikail.com/fuel-subsidy-removal-implications-for-nigerian-environmentalists-and-the-general-population/
 legacy_media_removed: 3
-related_case: ""
 ---
-
 Fuel subsidy removal has been a topic of intense debate in Nigeria for many years, and its implications extend beyond economic considerations to encompass environmental concerns. Nigeria, as Africa’s largest oil producer, has long maintained a fuel subsidy program aimed at stabilizing domestic fuel prices and providing relief for the general population. However, the decision to remove the subsidy has far-reaching consequences for both environmentalists and the Nigerian public at large.
 
 Shortly after the handover and inauguration of the Bola Ahmed Tinubu and Shettima administration, [the president approved the removal of fuel subsidies in Nigeria](https://punchng.com/nnpc-supports-tinubus-fuel-subsidy-removal-calls-for-calm/?amp). Despite Nigeria’s abundant oil reserves, the country continues to heavily rely on imported refined petroleum products, which not only puts a strain on its foreign exchange reserves but also leaves the country vulnerable to fluctuations in international oil prices. The underutilization of its refineries not only hampers Nigeria’s economic potential but also inhibits job creation and local value addition. Addressing this issue by reviving and modernizing the dormant refineries could not only reduce the nation’s dependency on imports but also stimulate economic growth, create employment opportunities, and contribute to the overall development of Nigeria’s energy sector.
