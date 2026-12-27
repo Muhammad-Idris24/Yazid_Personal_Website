@@ -1,17 +1,19 @@
 ---
 title: "A Call for Action: What Nigeria’s President-elect Must Do on Climate Change"
 slug: climate-priorities-march-20
-status: draft
+status: published
 date: 2023-03-20
-author: "Yazid S. Mikail"
+author: Yazid S. Mikail
 topic: data-and-public-policy
-excerpt: "In 2022, Nigeria experienced devastating floods in several parts of the country, affecting millions of people and causing significant damage to infrastructure and property. The floods were caused by a combination of factors, including…"
+excerpt: >-
+  In 2022, Nigeria experienced devastating floods in several parts of the
+  country, affecting millions of people and causing significant damage to
+  infrastructure and property. The floods were caused by a combination of
+  factors, including…
 legacy: true
-legacy_url: "https://yazidsmikail.com/a-call-for-action-what-nigerias-president-elect-must-do-on-climate-change-2/"
+legacy_url: https://yazidsmikail.com/a-call-for-action-what-nigerias-president-elect-must-do-on-climate-change-2/
 legacy_media_removed: 0
-related_case: ""
 ---
-
 In 2022, Nigeria experienced devastating floods in several parts of the country, affecting millions of people and causing significant damage to infrastructure and property. The floods were caused by a combination of factors, including heavy rainfall, poor urban planning, and inadequate drainage systems.
 
 According to reports, the floods affected at least 28 of the 36 states in Nigeria, with the worst-affected areas being in the northern and central parts of the country. Many communities were completely submerged, leaving residents stranded and in need of emergency assistance.
