@@ -1,20 +1,24 @@
 ---
-cover_credit: "From the original article on yazidsmikail.com"
-cover_alt: "President Bola Ahmed Tinubu"
-cover: "/uploads/insights/data-protection-2023.jpg"
-title: "Safeguarding Privacy in the Digital Age: Understanding Nigeria’s Data Protection Bill now Act."
+title: >-
+  Safeguarding Privacy in the Digital Age: Understanding Nigeria’s Data
+  Protection Bill now Act.
 slug: data-protection-2023
-status: draft
+status: published
 date: 2023-06-20
-author: "Yazid S. Mikail"
+author: Yazid S. Mikail
 topic: data-and-public-policy
-excerpt: "In an era where personal data has become a valuable commodity and digital interactions permeate every aspect of our lives, safeguarding privacy has never been more pressing. Recognising this urgency, Nigeria has taken a significant stride…"
+excerpt: >-
+  In an era where personal data has become a valuable commodity and digital
+  interactions permeate every aspect of our lives, safeguarding privacy has
+  never been more pressing. Recognising this urgency, Nigeria has taken a
+  significant stride…
+cover: /uploads/insights/data-protection-2023.jpg
+cover_alt: President Bola Ahmed Tinubu
+cover_credit: From the original article on yazidsmikail.com
 legacy: true
-legacy_url: "https://yazidsmikail.com/safeguarding-privacy-in-the-digital-age-understanding-nigerias-data-protection-bill-now-act/"
+legacy_url: https://yazidsmikail.com/safeguarding-privacy-in-the-digital-age-understanding-nigerias-data-protection-bill-now-act/
 legacy_media_removed: 0
-related_case: ""
 ---
-
 In an era where personal data has become a valuable commodity and digital interactions permeate every aspect of our lives, safeguarding privacy has never been more pressing. Recognising this urgency, Nigeria has taken a significant stride in fortifying data protection by introducing the Data Protection Regulation as a subsidiary legislation in Jan 2019. This groundbreaking legislation, now an act signed by the Nigerian president in June 2023, holds immense significance as it not only underscores the importance of individual privacy but also promises to be a pivotal force in bolstering data privacy and security across diverse sectors within the country. By delving into the essence of the Data Protection Act and its potential role, we embark on a journey to unravel how Nigeria is poised to empower its citizens in the digital age while strengthening the foundation of data protection and privacy in the ever-evolving landscape of technology.
 
 To begin with, the primary objective of this Act is to establish and provide an efficient regulatory framework for the protection of personal data; promote data processing practices that protect the security of personal data and the privacy of data subjects; ensure that personal data is processed in a fair, lawful and accountable manner; safeguard data subjects’ rights, and provide remedies and means of recourse in case of breach of those rights; ensure that data controllers and data processors fulfil their obligations to data subjects; and to minimize the harmful effect of personal data misuse or abuse on data subjects and other victims. 
