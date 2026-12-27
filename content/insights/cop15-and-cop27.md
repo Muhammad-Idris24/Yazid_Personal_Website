@@ -1,20 +1,24 @@
 ---
-cover_credit: "From the original article on yazidsmikail.com"
-cover_alt: "Delegates at the 15th Conference of the Parties to the UN Convention to Combat Desertification"
-cover: "/uploads/insights/cop15-and-cop27.jpg"
 title: "COP15 today, COP27 tomorrow: What exactly are these COPs?"
 slug: cop15-and-cop27
-status: draft
+status: published
 date: 2022-09-17
-author: "Yazid S. Mikail"
+author: Yazid S. Mikail
 topic: climate-intelligence
-excerpt: "Do you know that there is an ongoing Conference of the Parties (COP15) at Abidjan, Côte d’Ivoire? Now, you are probably saying, “Wait, but I thought there was a COP26 in Glasgow, UK just a few months ago?” That is right! World leaders at…"
+excerpt: >-
+  Do you know that there is an ongoing Conference of the Parties (COP15) at
+  Abidjan, Côte d’Ivoire? Now, you are probably saying, “Wait, but I thought
+  there was a COP26 in Glasgow, UK just a few months ago?” That is right! World
+  leaders at…
+cover: /uploads/insights/cop15-and-cop27.jpg
+cover_alt: >-
+  Delegates at the 15th Conference of the Parties to the UN Convention to Combat
+  Desertification
+cover_credit: From the original article on yazidsmikail.com
 legacy: true
-legacy_url: "https://yazidsmikail.com/best-ways-to-make-your-mobile-website-load-faster/"
+legacy_url: https://yazidsmikail.com/best-ways-to-make-your-mobile-website-load-faster/
 legacy_media_removed: 1
-related_case: ""
 ---
-
 Do you know that there is an ongoing Conference of the Parties (COP15) at Abidjan, Côte d’Ivoire? Now, you are probably saying, “Wait, but I thought there was a COP26 in Glasgow, UK just a few months ago?” That is right!
 
 World leaders at the UNCCD COP15 Abidjan Summit
