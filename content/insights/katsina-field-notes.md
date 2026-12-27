@@ -1,20 +1,27 @@
 ---
-cover_credit: "From the original article on yazidsmikail.com"
-cover_alt: "Participants of the one-day workshop on data-driven policy engagement in Katsina State"
-cover: "/uploads/insights/katsina-field-notes.jpg"
-title: "Building a Data-Driven Society: Strengthening Policy Engagement and Advocacy with Data in Katsina State"
+title: >-
+  Building a Data-Driven Society: Strengthening Policy Engagement and Advocacy
+  with Data in Katsina State
 slug: katsina-field-notes
-status: draft
+status: published
 date: 2023-06-11
-author: "Yazid S. Mikail"
+author: Yazid S. Mikail
 topic: data-and-public-policy
-excerpt: "“I have never attended a capacity-building workshop that has an immediate impact on me like this one — it changes my perspective on different aspects, especially problems in my community, state, and local governments.” This was a comment…"
-legacy: true
-legacy_url: "https://yazidsmikail.com/building-a-data-driven-society-strengthening-policy-engagement-and-advocacy-with-data-in-katsina-state/"
-legacy_media_removed: 5
+excerpt: >-
+  “I have never attended a capacity-building workshop that has an immediate
+  impact on me like this one — it changes my perspective on different aspects,
+  especially problems in my community, state, and local governments.” This was a
+  comment…
 related_case: katsina-data
+cover: /uploads/insights/katsina-field-notes.jpg
+cover_alt: >-
+  Participants of the one-day workshop on data-driven policy engagement in
+  Katsina State
+cover_credit: From the original article on yazidsmikail.com
+legacy: true
+legacy_url: https://yazidsmikail.com/building-a-data-driven-society-strengthening-policy-engagement-and-advocacy-with-data-in-katsina-state/
+legacy_media_removed: 5
 ---
-
 ***“I have never attended a capacity-building workshop that has an immediate impact on me like this one — it changes my perspective on different aspects, especially problems in my community, state, and local governments.”*** 
 
 This was a comment made by a traditional leader from Jibya a few moments after my first presentation on the data values campaign and the [five manifestos](https://www.data4sdgs.org/datavaluesproject/manifesto-demanding-fair-data-future). He was impressed and optimistic by his discovery of what data is and what it can be used for. With so much confidence, he told me that from this presentation, he has realized that most of the problems the state faces are related to a lack of open and responsive data systems, effective data use, and management. Hence, the capacity-building workshop is timely, he added. 
