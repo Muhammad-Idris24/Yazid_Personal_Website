@@ -10,7 +10,7 @@ excerpt: >-
   practical test for anyone responsible for getting a weather message from a
   technical team to the public.
 related_case: ayemole-ai
-legacy: true
+legacy: false
 legacy_media_removed: 0
 ---
 Imagine a weather message that reads, “Rain is possible on Friday morning.” Now imagine that the message a farmer hears is, “It will rain on Friday.”
