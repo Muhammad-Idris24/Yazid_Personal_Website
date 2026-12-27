@@ -1,20 +1,24 @@
 ---
-cover_credit: "From the original article on yazidsmikail.com"
-cover_alt: "Yazid Salahudeen Mikail speaking on a panel at SB60, Bonn"
-cover: "/uploads/insights/bonn-cop29.jpg"
-title: "Tick Tock: Can We Deliver Climate Action at COP29: Reflection and Analysis from SBI60"
+title: >-
+  Tick Tock: Can We Deliver Climate Action at COP29: Reflection and Analysis
+  from SBI60
 slug: bonn-cop29
-status: draft
+status: published
 date: 2024-06-28
-author: "Yazid S. Mikail"
+author: Yazid S. Mikail
 topic: climate-intelligence
-excerpt: "June 1st, 13:43 PM, I arrived in Bonn, Germany – the United Nations Framework Convention on Climate Change’s (UNFCCC) secretariat – with high anticipation for the SB60 meeting and a bit of nervousness. Anticipation because it was my first…"
+excerpt: >-
+  June 1st, 13:43 PM, I arrived in Bonn, Germany – the United Nations Framework
+  Convention on Climate Change’s (UNFCCC) secretariat – with high anticipation
+  for the SB60 meeting and a bit of nervousness. Anticipation because it was my
+  first…
+cover: /uploads/insights/bonn-cop29.jpg
+cover_alt: Yazid Salahudeen Mikail speaking on a panel at SB60, Bonn
+cover_credit: From the original article on yazidsmikail.com
 legacy: true
-legacy_url: "https://yazidsmikail.com/tick-tock-can-we-deliver-climate-action-at-cop29-reflection-and-analysis-from-sbi60/"
+legacy_url: https://yazidsmikail.com/tick-tock-can-we-deliver-climate-action-at-cop29-reflection-and-analysis-from-sbi60/
 legacy_media_removed: 0
-related_case: ""
 ---
-
 June 1st, 13:43 PM, I arrived in Bonn, Germany – the United Nations Framework Convention on Climate Change’s (UNFCCC) secretariat – with high anticipation for the SB60 meeting and a bit of nervousness. Anticipation because it was my first SBs, and nervousness because I was speaking at a high-level event on linkages between technology mechanisms and financial mechanisms.
 
 I believe (or at least guess) you are familiar with the UNFCCC’s COP meetings. The most recent (COP28) was hosted by the UAE government in Dubai, you can read more [here](https://www.cop28.com/en/). By November 11, 2024, the government of Azerbaijan will host the next (COP29) in Baku. Apart from the yearly COPs meetings, there are also the half-year SB meetings – not as popular nor as ceremonial. This year (June 3 – 13), the 60th Session of the Subsidiary Body for Scientific and Technological Advice (SBSTA) and the Subsidiary Body for Implementation (SB60) held again in Bonn. Many of the negotiated topics from COP28 were key agendas during the SB60 and would fit into COP29. I was present.
