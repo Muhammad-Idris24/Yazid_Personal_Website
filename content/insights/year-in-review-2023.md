@@ -1,4 +1,7 @@
 ---
+cover_credit: "From the original article on yazidsmikail.com"
+cover_alt: "Standing at the southernmost point of Uruguay"
+cover: "/uploads/insights/year-in-review-2023.jpg"
 title: "So Long, 2023: Thanks for All the Fish"
 slug: year-in-review-2023
 status: draft

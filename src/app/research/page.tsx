@@ -20,7 +20,7 @@ export default function Research() {
   return (
     <>
       <PageHero eyebrow="Research" title="Research and publications" />
-      <Container className="space-y-20 py-20">
+      <Container className="space-y-14 py-14">
         {groups.map((g) => {
           const items = all.filter((r) => r.kind === g.kind);
           if (!items.length) return null;

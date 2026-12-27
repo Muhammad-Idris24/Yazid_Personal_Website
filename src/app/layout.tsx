@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   keywords: [
     settings.name,
     "Yazid Mikail",
+    "strategy consultant Nigeria",
+    "facilitator",
+    "strategy retreat facilitation",
     "data scientist Nigeria",
     "applied AI",
     "AI for good",

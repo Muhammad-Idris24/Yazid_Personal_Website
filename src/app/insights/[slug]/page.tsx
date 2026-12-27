@@ -53,7 +53,7 @@ export default async function Article({ params }: PageProps<"/insights/[slug]">)
         }}
       />
       <header className="border-b border-line">
-        <Container className="pt-14 pb-14 sm:pt-20">
+        <Container className="pt-10 pb-14 sm:pt-14">
           <nav aria-label="Breadcrumb" className="text-xs font-semibold uppercase tracking-[0.18em] text-ink/70">
             <Link href="/insights/" className="hover:text-accent">Insights</Link> <span aria-hidden>/</span> {TOPICS[p.topic]}
           </nav>
@@ -64,7 +64,7 @@ export default async function Article({ params }: PageProps<"/insights/[slug]">)
         </Container>
       </header>
 
-      <Container className="grid gap-10 py-14 lg:grid-cols-[1fr_2.2fr] lg:gap-20">
+      <Container className="grid gap-10 py-10 lg:grid-cols-[1fr_2.2fr] lg:gap-12">
         <aside className="space-y-6 text-sm lg:sticky lg:top-24 lg:self-start">
           <dl className="space-y-4">
             <div><dt className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ink/70">Author</dt><dd className="mt-1 font-serif text-lg">{p.author}</dd></div>
@@ -75,20 +75,20 @@ export default async function Article({ params }: PageProps<"/insights/[slug]">)
         </aside>
         <div className="min-w-0">
         {p.legacy && (
-          <p className="mb-10 border-l-4 border-gold bg-white/60 p-4 text-sm text-ink/85">
+          <p className="mb-8 border-l-4 border-gold bg-white/60 p-4 text-sm text-ink/85">
             First published on the previous website on {formatDate(p.date)}. Text preserved as originally written
-            {p.legacy_media_removed > 0 ? "; original images are not shown here." : "."}
+            {p.legacy_media_removed > 0 && !p.cover ? "; original images are not shown here." : "."}
           </p>
         )}
         {p.cover && (
-          <figure className="mb-10">
-            <Image src={p.cover} alt={p.cover_alt} width={1200} height={675} className="h-auto w-full" />
+          <figure className="mb-8">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-stone"><Image src={p.cover} alt={p.cover_alt} fill priority sizes="(min-width: 1024px) 48rem, 100vw" className="object-cover" /></div>
             {p.cover_credit && <figcaption className="mt-2 text-sm text-ink/70">{p.cover_credit}</figcaption>}
           </figure>
         )}
         <div className="prose-article max-w-[78ch] lg:text-[1.125rem]" dangerouslySetInnerHTML={{ __html: renderMarkdown(p.body) }} />
 
-        <footer className="mt-16 space-y-8 border-t border-line pt-10">
+        <footer className="mt-10 space-y-8 border-t border-line pt-10">
           {!p.legacy && <p className="max-w-[78ch] text-ink/80">{profile.byline}</p>}
           <div className="flex flex-wrap gap-3">
             {related && (

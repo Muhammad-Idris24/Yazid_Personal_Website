@@ -19,7 +19,7 @@ export default function Privacy() {
   return (
     <>
       <PageHero eyebrow="Privacy" title="Website privacy notice" intro="This notice explains what personal data this website collects, why, and what you can ask for." />
-      <Container className="py-14 sm:py-16">
+      <Container className="py-10 sm:py-12">
         <div className="prose-article mx-auto max-w-[78ch]">
           <p className="border-l-4 border-gold bg-white/60 p-4 text-base">
             <strong>Status:</strong> this notice describes the website as currently built. Retention periods will be

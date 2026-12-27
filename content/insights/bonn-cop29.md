@@ -1,4 +1,7 @@
 ---
+cover_credit: "From the original article on yazidsmikail.com"
+cover_alt: "Yazid Salahudeen Mikail speaking on a panel at SB60, Bonn"
+cover: "/uploads/insights/bonn-cop29.jpg"
 title: "Tick Tock: Can We Deliver Climate Action at COP29: Reflection and Analysis from SBI60"
 slug: bonn-cop29
 status: draft

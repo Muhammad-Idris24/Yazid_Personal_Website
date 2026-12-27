@@ -1,4 +1,7 @@
 ---
+cover_credit: "From the original article on yazidsmikail.com"
+cover_alt: "President Bola Ahmed Tinubu"
+cover: "/uploads/insights/data-protection-2023.jpg"
 title: "Safeguarding Privacy in the Digital Age: Understanding Nigeria’s Data Protection Bill now Act."
 slug: data-protection-2023
 status: draft

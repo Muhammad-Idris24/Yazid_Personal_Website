@@ -2,31 +2,49 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { UpRight } from "@/components/Header";
-import { getAllInsights, getHome, getOrganisations, getProfile, getProjects, getSettings, formatDate, TOPICS } from "@/lib/content";
+import { getAbout, getHome, getOrganisations, getProfile, getProjects, getServices, getSettings } from "@/lib/content";
+import { contactFor, type Category } from "@/lib/enquiry";
 import { canonical, siteUrl, withSocial, metadataBase } from "@/lib/site";
 import { Arrow, Button, Container, Eyebrow, JsonLd, SectionHeading } from "@/components/ui";
-import { Photo, PhotoGallery } from "@/components/Photo";
-import { WorkCard } from "@/components/WorkCard";
-import { Faq } from "@/components/Faq";
+import { Photo } from "@/components/Photo";
 import { PortraitSlot } from "@/components/PortraitSlot";
 
 export const metadata: Metadata = withSocial({
-  title: "Yazid Salahudeen Mikail — Applied AI and Climate Intelligence",
+  title: "Yazid Salahudeen Mikail — Strategy Consultant, Data Scientist and Facilitator",
   alternates: canonical("/"),
 });
+
+/** Three short examples: who was involved, what Yazid did and what came out of it. Links go only to finished pages. */
+const EXAMPLES: { title: string; body: string; href: string; cta: string }[] = [
+  {
+    title: "A data strategy for water and sanitation in Kaduna",
+    body: "At the Kaduna State Bureau of Statistics, I led a team of six fellows to design a data management strategy for tracking progress on clean water and sanitation. We focused on what the state needed to know to monitor Sustainable Development Goal 6.",
+    href: "/services/#strategy",
+    cta: "Explore strategy support",
+  },
+  {
+    title: "A shared advocacy strategy in Katsina",
+    body: "What happens when the people described in a public dataset help shape it? In Katsina, I facilitated a workshop for more than 30 public officials, young people, community leaders and disability representatives. Together they developed a joint advocacy strategy for more open and responsive public data.",
+    href: "/work/katsina-data/",
+    cta: "Read the case",
+  },
+  {
+    title: "Helping climate founders explain where AI adds value",
+    body: "I assessed the AI needs of two climate ventures in Ghana and Kenya working in agriculture and carbon accounting. I worked with their teams on technical choices and helped them explain their proposed solutions to potential investors.",
+    href: contactFor("advisory"),
+    cta: "Discuss technical advice",
+  },
+];
 
 export default function Home() {
   const s = getSettings();
   const h = getHome();
+  const a = getAbout();
+  const sv = getServices();
   const profile = getProfile();
-  const projects = getProjects();
-  const selected = ["crop-mapping", "katsina-data"]
-    .map((slug) => projects.find((p) => p.slug === slug))
-    .filter((p) => p !== undefined);
   const orgs = getOrganisations();
-  const site = (name: string) => orgs.find((o) => o.name === name)?.website || undefined;
-  const ayemoleSite = projects.find((p) => p.slug === "ayemole-ai")?.website;
-  const latest = getAllInsights()[0];
+  const ayemoleSite = getProjects().find((p) => p.slug === "ayemole-ai")?.website;
+  const sameAs = [s.linkedin_url, s.x_url, s.instagram_url].filter(Boolean);
 
   return (
     <>
@@ -39,280 +57,208 @@ export default function Home() {
           alternateName: ["Yazid S. Mikail", "Yazid Mikail"],
           image: new URL(s.portrait, metadataBase).toString(),
           nationality: { "@type": "Country", name: "Nigeria" },
-          knowsAbout: ["Applied artificial intelligence", "Climate intelligence", "Weather and climate information services", "Data governance", "Public policy", "Remote sensing"],
+          knowsAbout: ["Organisational strategy", "Facilitation", "Applied artificial intelligence", "Climate intelligence", "Data governance", "Public policy"],
           jobTitle: s.headline,
           description: profile.bio_50,
           ...(siteUrl ? { url: siteUrl } : {}),
-          ...(s.linkedin_url ? { sameAs: [s.linkedin_url] } : {}),
+          ...(sameAs.length ? { sameAs } : {}),
           worksFor: orgs.filter((o) => o.website).map((o) => ({ "@type": "Organization", name: o.name, url: o.website })),
           alumniOf: { "@type": "CollegeOrUniversity", name: "Ahmadu Bello University, Zaria" },
-          knowsLanguage: ["en", "ha"],
+          knowsLanguage: ["en", "ha", "yo"],
         }}
       />
 
-      {/* HERO */}
+      {/* OPENING — one clear offer, two actions and a line of evidence */}
       <section className="pt-4 sm:pt-6">
         <Container>
-          <div className="relative overflow-hidden rounded-2xl bg-stone lg:min-h-[38rem]">
-            <div className="relative h-[24rem] sm:h-[30rem] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[56%]">
+          <div className="relative flex flex-col overflow-hidden rounded-2xl bg-stone lg:block lg:min-h-[38rem]">
+            <div className="relative order-2 h-[20rem] sm:h-[26rem] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[52%]">
               {s.portrait ? (
                 <Image
                   src={s.portrait}
                   alt={s.portrait_alt}
                   fill
                   priority
-                  sizes="(min-width: 1024px) 56vw, 100vw"
+                  sizes="(min-width: 1024px) 52vw, 100vw"
                   quality={85}
-                  className="object-cover object-[50%_22%]"
+                  className="object-cover object-[30%_20%] origin-[15%_30%] scale-[1.18]"
                 />
               ) : (
                 <div className="grid h-full place-items-center bg-ink/90 p-10"><PortraitSlot src="" alt="" initials="YSM" /></div>
               )}
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-stone via-stone/10 to-transparent lg:bg-gradient-to-r lg:from-stone lg:via-stone/25 lg:to-transparent" />
+              <div aria-hidden className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-stone to-transparent lg:inset-y-0 lg:left-0 lg:h-auto lg:w-40 lg:bg-gradient-to-r" />
             </div>
 
-            <div className="relative z-10 px-6 pb-10 sm:px-10 lg:w-[54%] lg:px-12 lg:py-24">
-              <Eyebrow>{h.hero_identity}</Eyebrow>
-              <h1 className="mt-6">
-                <span className="block font-serif text-xl font-medium text-ink/80 sm:text-2xl">{s.name}</span>
-                <span className="mt-3 block font-serif text-[2.35rem] leading-[1.06] font-medium tracking-[-0.02em] sm:text-5xl lg:text-[3.5rem]">
-                  {s.core_statement}
-                </span>
+            <div className="relative z-10 order-1 px-6 pt-10 pb-10 sm:px-10 lg:w-[52%] lg:px-12 lg:py-14">
+              <Eyebrow>{s.headline}</Eyebrow>
+              <h1 className="mt-6 font-serif text-[1.875rem] leading-[1.08] font-medium tracking-[-0.02em] sm:text-5xl lg:text-[2.75rem]">
+                {s.core_statement}
               </h1>
-              <p className="mt-6 max-w-md text-base text-ink/80">{h.hero_intro}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button href="/contact/">
-                  Discuss an assignment <UpRight />
+              <p className="mt-6 max-w-xl text-base text-ink/80">{sv.intro}</p>
+              <p className="mt-3 text-sm text-ink/70">
+                Based in {s.location}. I work in {s.working_languages}.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Button href={contactFor("advisory")}>
+                  Discuss a consulting assignment <Arrow />
                 </Button>
-                <Button href="/work/" variant="outline">
-                  Explore my work <UpRight />
+                <Button href={contactFor("facilitation")} variant="outline">
+                  Plan a workshop or retreat <Arrow />
                 </Button>
               </div>
+              <p className="mt-8 max-w-xl border-t border-ink/15 pt-5 text-sm text-ink/80">
+                In Katsina, I led a workshop where more than 30 participants developed a shared advocacy strategy for public data.{" "}
+                <Link href="/work/katsina-data/" className="inline-flex items-center gap-1 font-semibold text-accent underline underline-offset-4 hover:text-clay">
+                  Read the case <Arrow />
+                </Link>
+              </p>
             </div>
+          </div>
+        </Container>
+      </section>
 
-            <Link
-              href="/work/ayemole-ai/"
-              className="group absolute right-5 bottom-5 z-10 hidden max-w-[19rem] items-center gap-3 rounded-xl bg-ink/75 p-2.5 pr-3 text-ivory shadow-lg backdrop-blur-md hover:bg-ink/90 lg:flex"
-            >
-              <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-lg bg-gold font-serif text-xl text-ink">A</span>
-              <span className="min-w-0">
-                <span className="block text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-ivory/70">Currently leading</span>
-                <span className="block font-serif text-lg leading-tight">AyéMọlẹ AI</span>
-                <span className="block truncate text-xs text-ivory/75">Nest Africa AI Innovation Lab</span>
-              </span>
-              <span aria-hidden className="ml-1 grid size-8 shrink-0 place-items-center rounded-full bg-ivory text-ink"><UpRight /></span>
+      {/* SERVICES */}
+      <section aria-labelledby="services" className="py-14 sm:py-16">
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading id="services" eyebrow="Services" title="How I work with organisations" />
+            <Link href="/services/" className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-clay">
+              All services <Arrow />
             </Link>
           </div>
-        </Container>
-      </section>
-
-      {/* AFFILIATIONS — names only, no logos (none are cleared) */}
-      <section aria-label="Organisations and collaborations" className="border-b border-line">
-        <Container className="flex flex-col gap-4 py-8 md:flex-row md:items-center md:gap-10">
-          <p className="shrink-0 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-ink/75">Organisations &amp; collaborations</p>
-          <ul className="flex flex-wrap items-center gap-x-9 gap-y-3 text-ink/70">
-            <li className="font-serif text-lg">{site("Nest Africa AI Innovation Lab") ? <a href={site("Nest Africa AI Innovation Lab")} rel="noopener noreferrer" className="underline-offset-4 hover:text-accent hover:underline">Nest Africa AI Innovation Lab</a> : "Nest Africa AI Innovation Lab"}</li>
-            <li className="text-sm font-semibold tracking-[0.12em] uppercase">Nest Africa AI Consult</li>
-            <li className="font-serif text-lg italic">{site("Ripple Green Integrated Limited") ? <a href={site("Ripple Green Integrated Limited")} rel="noopener noreferrer" className="underline-offset-4 hover:text-accent hover:underline">Ripple Green Integrated</a> : "Ripple Green Integrated"}</li>
-            <li className="font-mono text-sm">Africa Youth Mobilisation for COP</li>
-            <li className="text-base font-semibold">GPSDD · Data Values</li>
-          </ul>
-        </Container>
-      </section>
-
-      {/* ABOUT */}
-      <section aria-labelledby="about" className="py-20 sm:py-28">
-        <Container className="grid gap-12 lg:grid-cols-[1fr_1.35fr]">
-          <div className="grid content-start gap-6 sm:grid-cols-2 lg:grid-cols-1">
-          <Photo id="meeting-name-placard" aspect="aspect-[4/3]" caption={false} sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw" />
-          <dl className="grid content-start gap-px overflow-hidden rounded-2xl bg-line text-sm">
-            {[
-              ["Professional headline", s.headline],
-              ["Founder", "Nest Africa AI Innovation Lab"],
-              ["Founder / CEO & Chairman", "Ripple Green Integrated Limited"],
-              ["Co-author", "Africa Youth Climate Action Plan"],
-              ...(s.show_location && s.location ? [["Based in", s.location]] : []),
-              ["Works in", s.working_languages],
-            ].map(([k, v]) => (
-              <div key={k} className="bg-stone px-6 py-5">
-                <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ink/70">{k}</dt>
-                <dd className="mt-1 font-serif text-lg">{v}</dd>
-              </div>
+          <ul className="mt-8 grid gap-px overflow-hidden rounded-2xl bg-line md:grid-cols-3">
+            {sv.services.map((x, i) => (
+              <li key={x.id} className="flex flex-col bg-ivory p-7 sm:p-8">
+                <span aria-hidden className="font-serif text-2xl text-accent">0{i + 1}</span>
+                <h3 className="mt-4 text-xl font-medium">{x.title}</h3>
+                <p className="mt-3 flex-1 text-ink/80">{x.body}</p>
+                <Link
+                  href={x.id === "workshops" ? contactFor("facilitation") : `/services/#${x.id}`}
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-clay"
+                >
+                  {x.cta} <Arrow />
+                </Link>
+              </li>
             ))}
-          </dl>
-          </div>
-          <div>
-            <Eyebrow>About</Eyebrow>
-            <h2 id="about" className="mt-5 text-2xl leading-snug font-medium sm:text-3xl">{profile.training}</h2>
-            <p className="mt-6 max-w-2xl text-base text-ink/80">{profile.bio_50}</p>
-            <div className="mt-8">
-              <Button href="/about/" variant="outline">
-                More about me <UpRight />
-              </Button>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* FEATURED QUESTION */}
-      <section aria-labelledby="feature" className="py-20 sm:py-28">
-        <Container className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
-          <div>
-            <Eyebrow>AyéMọlẹ AI · Nest Africa AI Innovation Lab</Eyebrow>
-            <h2 id="feature" className="mt-4 text-3xl font-medium sm:text-5xl">
-              {h.feature_question}
-            </h2>
-          </div>
-          <div>
-            <p className="text-base text-ink/85">{h.feature_body}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Button href="/work/ayemole-ai/">
-                Explore AyéMọlẹ AI <Arrow />
-              </Button>
-            </div>
-            {ayemoleSite && (
-              <a href={ayemoleSite} rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent underline underline-offset-4 hover:text-clay">
-                Visit ayemoleai.com <UpRight />
-              </a>
-            )}
-          </div>
+          </ul>
         </Container>
       </section>
 
       {/* SELECTED WORK */}
-      <section aria-labelledby="work" className="pb-20 sm:pb-28">
+      <section aria-labelledby="work" className="border-t border-line bg-white/40 py-14 sm:py-16">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading id="work" eyebrow="Selected work" title="Evidence you can inspect" />
-            <Link href="/work/" className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-accent hover:text-clay">
-              All case studies <Arrow />
+            <SectionHeading id="work" eyebrow="Selected work" title="What changed in the room" />
+            <Link href="/work/" className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-clay">
+              All work <Arrow />
             </Link>
           </div>
-          <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
-            {selected.map((p) => (
-              <WorkCard key={p.slug} p={p} />
-            ))}
+          <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
+            <Photo id="thrive360-solution-lab" aspect="aspect-[4/3]" sizes="(min-width: 1024px) 38vw, 100vw" />
+            <ol className="divide-y divide-line border-y border-line">
+              {EXAMPLES.map((x) => (
+                <li key={x.title} className="py-7">
+                  <h3 className="text-lg font-medium sm:text-xl">{x.title}</h3>
+                  <p className="mt-2 text-ink/80">{x.body}</p>
+                  <Link href={x.href} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-clay">
+                    {x.cta} <Arrow />
+                  </Link>
+                </li>
+              ))}
+            </ol>
           </div>
         </Container>
       </section>
 
-      {/* IN THE ROOM */}
-      <section aria-labelledby="room" className="border-t border-line py-20 sm:py-28">
+      {/* FEATURED PROJECT */}
+      <section aria-labelledby="feature" className="py-14 sm:py-16">
+        <Container className="grid gap-10 lg:grid-cols-2 lg:items-end">
+          <div>
+            <Eyebrow>Featured project · AyéMọlẹ AI</Eyebrow>
+            <h2 id="feature" className="mt-4 text-3xl font-medium sm:text-5xl">{h.feature_question}</h2>
+          </div>
+          <div>
+            <p className="text-base text-ink/85">
+              A farmer deciding when to plant has to know where the rain might fall, when it could arrive and how certain the forecast is. I founded Nest Africa AI Innovation Lab, where our team built AyéMọlẹ AI to help people ask questions like these in a language they use every day.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Button href="/work/ayemole-ai/">Explore AyéMọlẹ AI <Arrow /></Button>
+              {ayemoleSite && (
+                <a href={ayemoleSite} rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-accent underline underline-offset-4 hover:text-clay">
+                  Visit ayemoleai.com <UpRight />
+                </a>
+              )}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* FOUNDER PROFILE */}
+      <section aria-labelledby="about" className="border-t border-line py-14 sm:py-16">
+        <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.4fr] lg:gap-10">
+          <Photo id="meeting-name-placard" aspect="aspect-[4/3] lg:aspect-[4/5]" caption={false} className="lg:max-w-md" sizes="(min-width: 1024px) 30vw, 100vw" />
+          <div>
+            <Eyebrow>About</Eyebrow>
+            <h2 id="about" className="mt-5 text-2xl leading-snug font-medium sm:text-3xl">{a.belief}</h2>
+            <p className="mt-6 max-w-2xl text-base text-ink/80">{a.biography.split("\n\n")[0]}</p>
+            <ul className="mt-8 grid gap-px overflow-hidden rounded-xl bg-line sm:grid-cols-3">
+              {orgs.map((o) => (
+                <li key={o.name} className="bg-ivory p-5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-ink/70">{o.role}</p>
+                  {o.website ? (
+                    <a href={o.website} rel="noopener noreferrer" className="mt-2 inline-flex items-start gap-1.5 font-serif text-lg leading-snug hover:text-accent">
+                      {o.name} <span className="mt-1.5"><UpRight /></span>
+                    </a>
+                  ) : (
+                    <p className="mt-2 font-serif text-lg leading-snug">{o.name}</p>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href="/about/" variant="outline">More about me <Arrow /></Button>
+              <Button href="/organisations/" variant="outline">Organisations <Arrow /></Button>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* SPEAKING AND FACILITATION — a small selection */}
+      <section aria-labelledby="room" className="border-t border-line py-14 sm:py-16">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading id="room" eyebrow="In the room" title="Panels, negotiations and launches" />
-            <Button href="/speaking/" variant="outline">Speaking and events <UpRight /></Button>
+            <SectionHeading id="room" eyebrow="Speaking and facilitation" title="On stage and in the room" />
+            <Button href="/speaking/" variant="outline">Speaking and events <Arrow /></Button>
           </div>
-          <PhotoGallery
-            className="mt-12"
-            ids={[
-              "cop30-podium",
-              "youngo-podium-baku",
-              "rcoy-africa-accra",
-              "wssd-doha-2025",
-              "ai-impact-summit-panel",
-              "cop31-gauc-pavilion",
-              "kano-poetry-festival-panel",
-              "beta-project-responsible-ai",
-            ]}
-          />
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <Photo id="cop30-podium" aspect="aspect-[3/2]" sizes="(min-width: 768px) 30vw, 100vw" />
+            <Photo id="ai-impact-summit-panel" aspect="aspect-[3/2]" sizes="(min-width: 768px) 30vw, 100vw" />
+            <Photo id="rcoy-youth-statement" aspect="aspect-[3/2]" sizes="(min-width: 768px) 30vw, 100vw" />
+          </div>
         </Container>
       </section>
 
-      {/* WORK WITH ME */}
-      <section aria-labelledby="advisory" className="on-dark bg-ink text-ivory">
-        <Container className="grid gap-10 py-20 sm:py-24 lg:grid-cols-[0.8fr_1fr_1fr] lg:items-center lg:gap-14">
-          <Photo id="portrait-suit-seated" aspect="aspect-[4/5]" caption={false} className="hidden max-w-xs lg:block" sizes="20rem" />
+      {/* CLOSING INVITATION */}
+      <section aria-labelledby="closing" className="pb-14 sm:pb-16">
+        <Container>
+        <div className="on-dark grid gap-8 rounded-2xl bg-ink px-6 py-10 text-ivory sm:px-10 sm:py-12 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-10">
           <div>
             <Eyebrow light>Work with me</Eyebrow>
-            <h2 id="advisory" className="mt-4 text-3xl font-medium sm:text-4xl">
-              Bring me a decision you need to make
-            </h2>
+            <h2 id="closing" className="mt-4 text-3xl font-medium sm:text-4xl">What does your team need to agree on?</h2>
           </div>
           <div>
-            <p className="text-base text-ivory/90">{h.work_with_me}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button href="/advisory/" variant="gold">
-                Explore advisory services
-              </Button>
-              <Button href="/speaking/" variant="outline-light">
-                Invite me to speak
-              </Button>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* ORGANISATIONS */}
-      <section aria-labelledby="orgs" className="py-20 sm:py-28">
-        <Container>
-          <SectionHeading id="orgs" eyebrow="Organisations" title="Where the work happens" intro={h.organisations_intro} />
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl bg-ink/15 md:grid-cols-3">
-            {orgs.map((o) => (
-              <li key={o.name} className="flex flex-col bg-ivory p-7">
-                <p className="text-xs font-semibold uppercase tracking-wider text-ink/70">{o.kind}</p>
-                <h3 className="mt-3 text-xl font-medium">{o.name}</h3>
-                <p className="mt-2 text-sm font-semibold text-accent">{[o.role, o.period].filter(Boolean).join(" · ")}</p>
-                <p className="mt-4 flex-1 text-ink/80">{o.summary.split(". ")[0]}.</p>
-                {o.website && (
-                  <a href={o.website} rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent underline underline-offset-4 hover:text-clay">
-                    {new URL(o.website).hostname.replace(/^www\./, "")} <UpRight />
-                  </a>
-                )}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8">
-            <Button href="/organisations/" variant="outline">
-              Find the right organisation <Arrow />
-            </Button>
-          </div>
-        </Container>
-      </section>
-
-      {/* NOTEBOOK */}
-      <section aria-labelledby="notebook" className="bg-stone py-20 sm:py-28">
-        <Container className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
-          <div>
-            <Eyebrow>From my notebook</Eyebrow>
-            {latest ? (
-              <>
-                <h2 id="notebook" className="mt-4 text-2xl font-medium sm:text-4xl">
-                  {latest.title}
-                </h2>
-                <p className="mt-3 text-sm font-semibold uppercase tracking-wider text-ink/70">
-                  {TOPICS[latest.topic]} · {formatDate(latest.date)}
-                </p>
-              </>
-            ) : (
-              <h2 id="notebook" className="mt-4 text-2xl font-medium sm:text-4xl">
-                Writing on AI, climate and public policy
-              </h2>
-            )}
-          </div>
-          <div className="lg:pt-10">
-            <p className="text-base text-ink/85">
-              {latest ? latest.excerpt : "Essays are being prepared and will appear here once they are published."}
+            <p className="text-base text-ivory/90">
+              Tell me who needs to be involved, what is still undecided and when you need a plan. I’ll suggest a format for the work.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              {latest && (
-                <Button href={`/insights/${latest.slug}/`}>
-                  Read the essay <Arrow />
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              {(["advisory", "facilitation"] as Category[]).map((t, i) => (
+                <Button key={t} href={contactFor(t)} variant={i === 0 ? "gold" : "outline-light"}>
+                  {i === 0 ? "Discuss an assignment" : "Plan a workshop or retreat"} <Arrow />
                 </Button>
-              )}
-              <Button href="/contact/" variant="outline">
-                Get in touch
-              </Button>
+              ))}
             </div>
           </div>
-        </Container>
-      </section>
-
-      {/* FAQ */}
-      <section aria-labelledby="faq" className="py-20 sm:py-28">
-        <Container className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-          <SectionHeading id="faq" eyebrow="Working together" title="Frequently asked questions" />
-          <Faq items={h.faq} />
+        </div>
         </Container>
       </section>
     </>

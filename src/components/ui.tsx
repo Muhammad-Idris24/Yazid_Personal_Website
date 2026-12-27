@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { paragraphs } from "@/lib/markdown";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-[96rem] px-5 sm:px-8 lg:px-12 2xl:px-16 ${className}`}>{children}</div>;
+  return <div className={`mx-auto w-full max-w-[80rem] px-5 sm:px-8 lg:px-10 ${className}`}>{children}</div>;
 }
 
 type BtnProps = { href: string; children: ReactNode; variant?: "gold" | "dark" | "outline" | "outline-light"; className?: string };
@@ -68,7 +68,7 @@ export function Paras({ text, className = "" }: { text: string; className?: stri
 export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro?: string; children?: ReactNode }) {
   return (
     <section className="border-b border-line">
-      <Container className="grid gap-8 pt-14 pb-12 sm:pt-20 sm:pb-16 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-16">
+      <Container className="grid gap-8 pt-10 pb-10 sm:pt-14 sm:pb-12 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-10">
         <div>
           <Eyebrow>{eyebrow}</Eyebrow>
           <h1 className="mt-5 text-4xl font-medium sm:text-5xl lg:text-6xl">{title}</h1>

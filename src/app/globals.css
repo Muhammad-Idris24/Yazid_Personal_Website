@@ -16,6 +16,16 @@
   --font-serif: var(--font-source-serif), ui-serif, Georgia, "Times New Roman", serif;
   --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
 
+  /* Restrained display scale (27 Dec 2026): headings sized for reading, not for show. */
+  --text-3xl: 1.625rem;
+  --text-3xl--line-height: 1.2;
+  --text-4xl: 1.875rem;
+  --text-4xl--line-height: 1.16;
+  --text-5xl: 2.25rem;
+  --text-5xl--line-height: 1.12;
+  --text-6xl: 2.5rem;
+  --text-6xl--line-height: 1.1;
+
 }
 
 @layer base {

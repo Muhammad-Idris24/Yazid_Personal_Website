@@ -60,6 +60,8 @@ const settingsSchema = z.object({
   working_languages: str,
   email: z.string().email().or(z.literal("")).default(""),
   linkedin_url: z.string().regex(/^https:\/\/(www\.)?linkedin\.com\/in\/[^/]+\/?$/).or(z.literal("")).default(""),
+  x_url: z.string().regex(/^https:\/\/(x|twitter)\.com\/[^/]+\/?$/).or(z.literal("")).default(""),
+  instagram_url: z.string().regex(/^https:\/\/(www\.)?instagram\.com\/[^/]+\/?$/).or(z.literal("")).default(""),
   contact_form_enabled: z.boolean().default(false),
   portrait: str,
   portrait_alt: str,
@@ -135,6 +137,49 @@ export const getAdvisory = () =>
       intro: str,
       services: z.array(z.object({ title: z.string(), body: str, outputs: str })),
       how_we_work: str,
+    }),
+  );
+
+
+const faqItems = z.array(z.object({ question: z.string(), answer: z.string() })).default([]);
+
+export const getAbout = () =>
+  readJson(
+    "about.json",
+    z.object({
+      positioning: str,
+      biography: z.string(),
+      portrait: z.string(),
+      journey: z.array(z.object({ period: z.string(), title: z.string(), body: z.string() })),
+      belief: str,
+      approach: str,
+      roles: z.array(z.object({ title: z.string(), body: z.string() })),
+      milestones: z.array(z.object({ period: z.string(), current: z.boolean().default(false), role: z.string(), organisation: z.string(), focus: str })),
+      consulting: z.array(z.object({ client: z.string(), role: z.string(), period: str, body: z.string() })),
+      learning: str,
+      education: z.array(z.object({ title: z.string(), institution: z.string() })),
+      certifications: z.array(z.string()),
+      fellowships: z.array(z.string()),
+      recognition: z.array(z.object({ title: z.string(), detail: str })),
+      memberships: z.array(z.string()),
+      languages: str,
+      short_bio: z.string(),
+      one_line_bio: z.string(),
+    }),
+  );
+
+export const getServices = () =>
+  readJson(
+    "services.json",
+    z.object({
+      intro: z.string(),
+      services: z.array(z.object({ id: z.string(), title: z.string(), body: z.string(), example: str, cta: z.string(), type: z.string() })),
+      retreat_intro: str,
+      formats: z.array(z.object({ format: z.string(), when: z.string(), output: z.string() })),
+      process: z.array(z.object({ step: z.string(), body: z.string() })),
+      question: str,
+      question_note: str,
+      faq: faqItems,
     }),
   );
 

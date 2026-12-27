@@ -1,6 +1,7 @@
 ---
 title: "Who gets a say in public data?"
 slug: katsina-data
+photo: katsina-workshop-2023
 status: published
 order: 3
 card_title: "Who gets a say in public data?"
@@ -18,8 +19,8 @@ approach: "We used the Data Values Manifesto to discuss what participation in a 
 evidence: "Participants developed an advocacy strategy together. It set out requests for investment in open, responsive data systems and for people to have more say in how public data represents them."
 limitations:
   - "A separate follow-up would be needed to establish which recommendations public institutions adopted or funded."
-next_action: "Discuss how to design a consultation that leads to meaningful next steps."
+next_action: "Planning a consultation or stakeholder workshop? I can help design one that ends with clear recommendations and next steps."
 metrics: []
 sources: []
-enquiry_type: research
+enquiry_type: facilitation
 ---

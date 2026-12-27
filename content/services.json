@@ -1,0 +1,49 @@
+{
+  "intro": "I advise public institutions, development organisations and founders on AI, climate resilience and public policy. I also lead workshops and strategy retreats where teams decide what to pursue, what to stop and who will take responsibility.",
+  "services": [
+    {
+      "id": "strategy",
+      "title": "Organisational strategy",
+      "body": "I help leadership teams agree priorities, assign responsibility and set milestones for the next 90 days.",
+      "example": "At the Kaduna State Bureau of Statistics, I led a team of six fellows to design a data management strategy for tracking progress on clean water and sanitation (SDG 6).",
+      "cta": "Explore strategy support",
+      "type": "advisory"
+    },
+    {
+      "id": "workshops",
+      "title": "Workshops and retreats",
+      "body": "I design and facilitate working sessions around a decision your team needs to make together.",
+      "example": "In Katsina, I facilitated a workshop where more than 30 public officials, young people, community leaders and disability representatives developed a shared advocacy strategy for public data.",
+      "cta": "Plan a session",
+      "type": "facilitation"
+    },
+    {
+      "id": "advice",
+      "title": "AI, climate and policy advice",
+      "body": "I assess proposals, examine data and turn technical findings into practical options for your team.",
+      "example": "For Intellecap Advisory Services, I assessed the AI needs of two climate ventures in Ghana and Kenya and helped their teams explain their solutions to potential investors.",
+      "cta": "Discuss a brief",
+      "type": "advisory"
+    }
+  ],
+  "retreat_intro": "When a team has more priorities than time or money, the hardest part of planning is agreeing what can wait. I design sessions around decisions your team needs to make. We review the evidence, hear where people disagree and record what the team agrees to do.",
+  "formats": [
+    { "format": "Leadership retreat", "when": "You are preparing an annual plan, changing direction or deciding which programmes to continue.", "output": "Agreed priorities, a list of activities to pause and a 90-day plan with named leads." },
+    { "format": "Stakeholder workshop", "when": "Public officials, partners and communities see different parts of a problem and need a shared position.", "output": "A record of agreement and disagreement, recommendations and follow-up actions." },
+    { "format": "Executive workshop", "when": "Your team wants to assess an AI proposal or decide which part of a service to improve.", "output": "A shortlist of options, an initial test and criteria for deciding whether to continue." }
+  ],
+  "process": [
+    { "step": "Before the session", "body": "I review the plan with the sponsor. We identify the decisions to make, who needs to be present and who has authority to decide." },
+    { "step": "In the room", "body": "I ask participants to identify one recurring problem. We trace where responsibility breaks down, compare practical changes and agree who can act." },
+    { "step": "Afterwards", "body": "I send a record of decisions, open questions and the first review date." }
+  ],
+  "question": "If the person who usually makes this happen were away for a month, what would stop working?",
+  "question_note": "The answer often reveals where a team needs clearer roles, a shared process or permission to make a decision.",
+  "faq": [
+    { "question": "How can we start working together?", "answer": "Tell me the decision, deadline and who will use the result. I’ll suggest a format, from a short review to a defined advisory assignment or a facilitated retreat. We agree scope and responsibility before work begins." },
+    { "question": "What if the work needs a full delivery team?", "answer": "If the work needs several specialists or a structured programme, we can discuss an introduction to Nest Africa AI Consult." },
+    { "question": "Do you facilitate online as well as in person?", "answer": "Yes. Share the group size, dates, time zone and whether you have a venue in mind, and I’ll suggest a format that fits." },
+    { "question": "Which languages do you work in?", "answer": "I work in English, Hausa and Yoruba." },
+    { "question": "Do you consider board or committee invitations?", "answer": "I consider board and committee invitations where the remit and time commitment are clear. Share the mandate, term and expected time." }
+  ]
+}

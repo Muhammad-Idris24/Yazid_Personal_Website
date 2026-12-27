@@ -1,4 +1,7 @@
 ---
+cover_credit: "From the original article on yazidsmikail.com"
+cover_alt: "Launch of the Africa Youth Climate Action Plan at COP27"
+cover: "/uploads/insights/aycap-process.jpg"
 title: "Africa Youth Climate Action Plan (AYCAP) Publication"
 slug: aycap-process
 status: draft
