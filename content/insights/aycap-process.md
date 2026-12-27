@@ -1,20 +1,23 @@
 ---
-cover_credit: "From the original article on yazidsmikail.com"
-cover_alt: "Launch of the Africa Youth Climate Action Plan at COP27"
-cover: "/uploads/insights/aycap-process.jpg"
-title: "Africa Youth Climate Action Plan (AYCAP) Publication"
+title: Africa Youth Climate Action Plan (AYCAP) Publication
 slug: aycap-process
-status: draft
+status: published
 date: 2023-07-09
-author: "Yazid S. Mikail"
+author: Yazid S. Mikail
 topic: data-and-public-policy
-excerpt: "Traditionally, each year, young people convene and develop their list of demands ahead of the Conference of Parties (COP), and not much attention is given to how those demands are translated into tangible actions in national climate change…"
-legacy: true
-legacy_url: "https://yazidsmikail.com/africa-youth-climate-action-plan-aycap-publication/"
-legacy_media_removed: 3
+excerpt: >-
+  Traditionally, each year, young people convene and develop their list of
+  demands ahead of the Conference of Parties (COP), and not much attention is
+  given to how those demands are translated into tangible actions in national
+  climate change…
 related_case: aycap
+cover: /uploads/insights/aycap-process.jpg
+cover_alt: Launch of the Africa Youth Climate Action Plan at COP27
+cover_credit: From the original article on yazidsmikail.com
+legacy: true
+legacy_url: https://yazidsmikail.com/africa-youth-climate-action-plan-aycap-publication/
+legacy_media_removed: 3
 ---
-
 Traditionally, each year, young people convene and develop their list of demands ahead of the Conference of Parties (COP), and not much attention is given to how those demands are translated into tangible actions in national climate change response plans and whether those actions are effectively being implemented. 
 
 This makes it challenging for young people to hold the government accountable. As a result, young Africans decided to develop the Africa Youth Climate Action Plan (AYCAP) which will mainly serve as an accountability mechanism that monitors and evaluates the implementation of priority actions they have identified and included in the action plan. The AYCAP includes actions directed at the government as well as commitments made by young Africans to advance climate action.
