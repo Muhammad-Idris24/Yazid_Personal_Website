@@ -1,20 +1,22 @@
 ---
-cover_credit: "From the original article on yazidsmikail.com"
-cover_alt: "A young person being interviewed by the press at an Environmental Day event"
-cover: "/uploads/insights/youth-voices-cop27.jpg"
-title: "Young voices must be listened to at COP27!"
+title: Young voices must be listened to at COP27!
 slug: youth-voices-cop27
-status: draft
+status: published
 date: 2022-01-22
-author: "Yazid S. Mikail"
+author: Yazid S. Mikail
 topic: climate-intelligence
-excerpt: "COP27 is Africa’s COP. It must include young people in spaces that address Africa’s climate challenges. 60% of Africans are under 25, and more than a third of the continent’s population is between the ages of 15 and 34. Young people aren’t…"
+excerpt: >-
+  COP27 is Africa’s COP. It must include young people in spaces that address
+  Africa’s climate challenges. 60% of Africans are under 25, and more than a
+  third of the continent’s population is between the ages of 15 and 34. Young
+  people aren’t…
+cover: /uploads/insights/youth-voices-cop27.jpg
+cover_alt: A young person being interviewed by the press at an Environmental Day event
+cover_credit: From the original article on yazidsmikail.com
 legacy: true
-legacy_url: "https://yazidsmikail.com/young-voices-must-be-listened-to-at-cop27/"
+legacy_url: https://yazidsmikail.com/young-voices-must-be-listened-to-at-cop27/
 legacy_media_removed: 2
-related_case: ""
 ---
-
 COP27 is Africa’s COP. It must include young people in spaces that address Africa’s climate challenges. 60% of Africans are under 25, and more than a third of the continent’s population is between the ages of 15 and 34. Young people aren’t just ‘youth activists’, we are experts and professionals and we are on the front line of this crisis. COP27 would be incomplete without our voices. 
 
 COP27 is being held in Egypt, a country that contributes to less than 4% of global emissions, in a continent that despite contributing the least to the climate crisis, suffers some of its biggest impacts. Africa is suffering what it did not cause, threatening the livelihoods of over 100 million people due to its low adaptive capacity, and socioeconomic growth. Africa today loses between $7 billion and $15 billion a year to climate change and it doesn’t have access to the financing it needs to adapt. 
