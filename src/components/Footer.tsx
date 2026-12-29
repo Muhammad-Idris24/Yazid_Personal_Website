@@ -13,7 +13,7 @@ const label = "font-sans text-[0.7rem] font-semibold uppercase tracking-[0.18em]
 
 export function Footer({ settings }: { settings: Settings }) {
   /** Footer main menu mirrors the header menu, in the same order. */
-  const PRIMARY = [{ href: "/", label: "Home" }, ...getNav()];
+  const PRIMARY = getNav();
   const social = [
     { href: settings.linkedin_url, label: "LinkedIn" },
     { href: settings.x_url, label: "X (Twitter)" },

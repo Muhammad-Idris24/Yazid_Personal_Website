@@ -7,6 +7,7 @@ import { getAllInsights } from "@/lib/content";
 export function getNav() {
   const hasInsights = getAllInsights().length > 0;
   return [
+    { href: "/", label: "Home" },
     { href: "/services/", label: "Services" },
     { href: "/work/", label: "Work" },
     { href: "/about/", label: "About" },
@@ -38,7 +39,7 @@ export function Header({ name }: { name: string }) {
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-6 text-sm">
+          <ul className="flex items-center gap-5 text-sm xl:gap-6">
             <NavLinks items={NAV} variant="desktop" />
           </ul>
         </nav>

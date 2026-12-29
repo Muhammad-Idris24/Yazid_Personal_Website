@@ -8,7 +8,8 @@ type Item = { href: string; label: string };
 /** A section stays marked on its child pages, e.g. /work/katsina-data/ marks Work. */
 function isCurrent(pathname: string, href: string) {
   const p = pathname.endsWith("/") ? pathname : `${pathname}/`;
-  return p === href || p.startsWith(href);
+  if (href === "/") return p === "/";
+  return p.startsWith(href);
 }
 
 export function NavLinks({ items, variant }: { items: Item[]; variant: "desktop" | "mobile" }) {
