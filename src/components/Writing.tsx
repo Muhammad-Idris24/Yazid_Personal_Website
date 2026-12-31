@@ -70,7 +70,7 @@ function Entry({ p, topics }: { p: WritingItem; topics: Topics }) {
       <span className="min-w-0">
         <span className="block text-sm text-ink/70">{p.date} · {topics[p.topic]}</span>
         <span className="mt-1.5 block font-serif text-lg leading-snug font-medium group-hover:text-accent sm:text-xl">{p.title}</span>
-        <span className="mt-1.5 line-clamp-2 block text-ink/80 max-sm:hidden">{p.teaser}</span>
+        <span className="body-text mt-1.5 line-clamp-2 block text-ink/80 max-sm:hidden">{p.teaser}</span>
         {p.external && <span className="mt-2 block text-sm font-semibold text-accent">{p.external}</span>}
       </span>
     </>

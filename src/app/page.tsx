@@ -53,7 +53,7 @@ export default function Home() {
             <h1 className="text-[2rem] leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-[clamp(2.5rem,min(4vw,7.5svh),4rem)] min-[106rem]:text-[3.25rem]">
               {h.greeting}
             </h1>
-            <p className="mt-3 font-serif text-lg leading-snug text-gold sm:text-xl lg:mt-4 lg:text-2xl">{h.role_line}</p>
+            <p className="mt-3 text-left font-serif text-lg leading-snug text-gold sm:text-xl lg:mt-4 lg:text-2xl">{h.role_line}</p>
             <div className="mt-4 max-w-xl space-y-3 text-base text-ivory/85 lg:mt-6 lg:space-y-4 lg:text-lg">
               <Paras text={h.intro} />
             </div>
@@ -166,7 +166,7 @@ export default function Home() {
                   <Link href={`/insights/${p.slug}/`} className="group block py-6">
                     <span className="block text-sm text-ink/70"><time dateTime={p.date}>{formatDate(p.date)}</time> · {TOPICS[p.topic]}</span>
                     <span className="mt-1.5 block font-serif text-xl leading-snug font-medium group-hover:text-accent">{p.title}</span>
-                    <span className="mt-2 line-clamp-2 block text-ink/80">{p.excerpt}</span>
+                    <span className="body-text mt-2 line-clamp-2 block text-ink/80">{p.excerpt}</span>
                   </Link>
                 </li>
               ))}
