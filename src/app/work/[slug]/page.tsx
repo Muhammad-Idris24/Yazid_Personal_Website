@@ -157,7 +157,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
 
           <section aria-labelledby="limitations" className="grid scroll-mt-24 gap-4 py-10 lg:grid-cols-[1fr_2fr] lg:gap-10">
             <h2 id="limitations" className="text-xl font-medium sm:text-2xl">Limitations</h2>
-            <ul className="list-disc space-y-2 rounded-r-2xl border-l-4 border-clay bg-stone p-6 pl-10 text-base sm:p-8 sm:pl-12">
+            <ul className="body-text list-disc space-y-2 rounded-r-2xl border-l-4 border-clay bg-stone p-6 pl-10 text-base sm:p-8 sm:pl-12">
               {p.limitations.map((l) => <li key={l}>{l}</li>)}
             </ul>
           </section>

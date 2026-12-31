@@ -48,6 +48,14 @@
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
+  /* Justified body text (owner request, 31 Dec 2026). Hyphenation keeps word gaps even on narrow screens.
+     Bold label lines stay left-aligned; text-left opts a paragraph out, body-text opts another element in. */
+  p:not(.font-semibold), .prose-article li, .body-text {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+  }
   :focus-visible {
     outline: 3px solid var(--color-gold);
     outline-offset: 3px;

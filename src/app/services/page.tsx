@@ -88,7 +88,7 @@ export default function Services() {
                 <div>
                   <h2 id={`${x.id}-h`} className={`font-medium ${lead ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl"}`}>{x.title}</h2>
                   {x.question && (
-                    <p className={`mt-6 border-l-4 border-gold pl-5 font-serif text-xl leading-snug italic ${lead ? "text-ivory/90" : "text-ink/85"}`}>{x.question}</p>
+                    <p className={`mt-6 border-l-4 border-gold pl-5 text-left font-serif text-xl leading-snug italic ${lead ? "text-ivory/90" : "text-ink/85"}`}>{x.question}</p>
                   )}
                 </div>
                 <div>
