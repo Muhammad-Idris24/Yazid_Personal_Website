@@ -36,8 +36,7 @@ export async function socialCard({
   body?: string;
   photo?: string;
 }) {
-  const s = getSettings();
-  const host = siteUrl ? new URL(siteUrl).hostname.replace(/^www\./, "") : "";
+  const host = new URL(siteUrl).hostname;
   const long = title.length > 34;
   const limit = long ? 150 : 200;
   if (body && body.length > limit) body = body.slice(0, limit - 1).replace(/\s+\S*$/, "") + "…";
@@ -81,7 +80,7 @@ export async function socialCard({
               <span>CLIMATE INTELLIGENCE</span>
               <span>PUBLIC POLICY</span>
             </div>
-            <div style={{ marginTop: 14, fontFamily: "Open Sans", fontSize: 15, color: "rgba(247,243,236,0.6)" }}>{host || s.name}</div>
+            <div style={{ marginTop: 14, fontFamily: "Open Sans", fontSize: 15, color: "rgba(247,243,236,0.6)" }}>{host}</div>
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 # Yazid Salahudeen Mikail — Autonomous Website Build Kit
 
 **Stack:** Next.js App Router, TypeScript, Tailwind CSS, GitHub, Vercel and Pages CMS.  
-**Proposed domain:** `https://yazidsmikail.com` — confirm ownership and DNS before use.
+**Primary domain:** `https://www.yazidsmikail.com` — every other address redirects here.
 
 ## Start
 1. Open the existing Yazid website repository in Codex or Claude Code.

@@ -60,7 +60,7 @@ export default function Home() {
           knowsAbout: ["Organisational strategy", "Facilitation", "Applied artificial intelligence", "Climate intelligence", "Data governance", "Public policy"],
           jobTitle: s.headline,
           description: profile.bio_50,
-          ...(siteUrl ? { url: siteUrl } : {}),
+          url: siteUrl,
           ...(sameAs.length ? { sameAs } : {}),
           worksFor: orgs.filter((o) => o.website).map((o) => ({ "@type": "Organization", name: o.name, url: o.website })),
           alumniOf: { "@type": "CollegeOrUniversity", name: "Ahmadu Bello University, Zaria" },
