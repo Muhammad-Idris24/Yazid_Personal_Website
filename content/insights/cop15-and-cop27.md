@@ -4,7 +4,7 @@ slug: cop15-and-cop27
 status: published
 date: 2022-09-17
 author: Yazid S. Mikail
-topic: climate-intelligence
+topic: "climate"
 excerpt: >-
   Do you know that there is an ongoing Conference of the Parties (COP15) at
   Abidjan, Côte d’Ivoire? Now, you are probably saying, “Wait, but I thought

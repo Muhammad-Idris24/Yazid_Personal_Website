@@ -1,17 +1,17 @@
 ---
-title: "Identifying cropland from satellite observations"
+title: "Mapping Crops in Mexico with Satellite Data and AI"
 slug: crop-mapping
 status: published
 order: 2
 card_title: "Mapping cropland in Mexico"
 card_summary: "My co-authors and I studied what a series of satellite observations can tell us about the land below."
 tags: [Research, Earth observation]
-lede: "Can satellite observations over time help distinguish a crop pixel from a non-crop pixel in Mexico?"
+lede: "My co-authors and I studied how machine learning could help identify crop types from satellite observations."
 location: Mexico
 organisation: "Co-authored research"
 period: "Research proof of concept, 2024"
 role: Co-author
-context: "Knowing where crops are grown underpins agricultural planning, but field surveys are slow and expensive. Satellites observe the same land repeatedly through a season, and the way a pixel changes over time can hint at whether it is cropland."
+context: "Can satellite observations over time help distinguish a crop pixel from a non-crop pixel in Mexico?\n\nKnowing where crops are grown underpins agricultural planning, but field surveys are slow and expensive. Satellites observe the same land repeatedly through a season, and the way a pixel changes over time can hint at whether it is cropland."
 role_detail: "I co-authored the study with E. Ulises Moya-Sánchez, Daisy Nyang’anyi, Michael J. Smith and Isabella Smythe."
 team_contribution: "The study is a joint piece of work by all five authors. Results belong to the author group, not to any one contributor."
 approach: "We explored how changing training data affected a transformer model evaluated in Mexico, comparing a Mexico-only training sample, a global sample and a filtered sample on a binary crop / non-crop task."

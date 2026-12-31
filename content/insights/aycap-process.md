@@ -4,7 +4,7 @@ slug: aycap-process
 status: published
 date: 2023-07-09
 author: Yazid S. Mikail
-topic: data-and-public-policy
+topic: "climate"
 excerpt: >-
   Traditionally, each year, young people convene and develop their list of
   demands ahead of the Conference of Parties (COP), and not much attention is

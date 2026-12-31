@@ -12,7 +12,7 @@ const serif = Source_Serif_4({ variable: "--font-source-serif", subsets: ["latin
 const sans = Open_Sans({ variable: "--font-open-sans", subsets: ["latin", "latin-ext"], display: "swap" });
 
 const settings = getSettings();
-const defaultTitle = `${settings.name} — ${settings.headline}`;
+const defaultTitle = `${settings.name} – AI & Climate Consultant in Nigeria`;
 
 export const metadata: Metadata = {
   metadataBase,
@@ -20,27 +20,11 @@ export const metadata: Metadata = {
     default: defaultTitle,
     template: "%s",
   },
-  description: settings.core_statement + " " + settings.descriptor,
+  description: settings.core_statement,
   applicationName: settings.name,
   authors: [{ name: settings.name, url: siteUrl }],
   creator: settings.name,
   publisher: settings.name,
-  keywords: [
-    settings.name,
-    "Yazid Mikail",
-    "strategy consultant Nigeria",
-    "facilitator",
-    "strategy retreat facilitation",
-    "data scientist Nigeria",
-    "applied AI",
-    "AI for good",
-    "climate intelligence",
-    "weather information",
-    "AI policy",
-    "data governance",
-    "Nest Africa AI Innovation Lab",
-    "AyéMọlẹ AI",
-  ],
   category: "technology",
   formatDetection: { email: false, address: false, telephone: false },
   ...(process.env.GOOGLE_SITE_VERIFICATION || process.env.BING_SITE_VERIFICATION
@@ -57,12 +41,12 @@ export const metadata: Metadata = {
     siteName: settings.name,
     locale: "en_GB",
     title: defaultTitle,
-    description: settings.core_statement + " " + settings.descriptor,
+    description: settings.core_statement,
   },
   twitter: {
     card: "summary_large_image",
     title: defaultTitle,
-    description: settings.core_statement + " " + settings.descriptor,
+    description: settings.core_statement,
   },
 };
 

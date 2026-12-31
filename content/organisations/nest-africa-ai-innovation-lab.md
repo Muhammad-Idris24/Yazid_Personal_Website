@@ -3,11 +3,11 @@ name: "Nest Africa AI Innovation Lab"
 status: published
 photo: nest-africa-stand
 order: 1
-role: "Founder"
+role: "Founder & Executive Director"
 period: "October 2024–present"
 kind: "Nonprofit lab"
-summary: "I founded the Lab to give researchers, practitioners and communities a place to work together on problems that matter to them. Our work includes climate information, AI governance, public innovation and practical technical education."
-detail: "The team developed AyéMọlẹ AI to make local weather and climate information easier to access. We also work with entrepreneurs. In Kaduna, we began an incubation partnership with CleanUp MDC, whose voice service connects waste collectors with recycling centres."
-who_should_contact: "Research institutions, governments, community organisations and funders interested in a shared public-interest question."
+summary: "I founded and lead the Lab. Get in touch about collaborative research, public-interest AI, climate resilience and programmes that build local capacity."
+detail: ""
+who_should_contact: ""
 website: "https://nestafrica.ai/"
 ---

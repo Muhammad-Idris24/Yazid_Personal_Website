@@ -27,7 +27,7 @@ export function canonical(path: string): { canonical: string } {
  * tags, so every shared link shows the right headline. Images come from the nearest
  * opengraph-image / twitter-image file.
  */
-const SHARE_ALT = "Yazid Salahudeen Mikail — strategy consultant, data scientist and facilitator";
+const SHARE_ALT = "Yazid Salahudeen Mikail – AI and climate consultant, data scientist and facilitator";
 
 /** cardBase: route whose opengraph-image / twitter-image files hold this page’s own card (default: site card). */
 export function withSocial(m: Metadata, extra: Record<string, unknown> = {}, cardBase = ""): Metadata {

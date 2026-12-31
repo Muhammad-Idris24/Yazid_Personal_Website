@@ -3,8 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllInsights, getProject, getProjects, getPhoto } from "@/lib/content";
 import { canonical, showDrafts, withSocial, metadataBase } from "@/lib/site";
-import { Arrow, Button, Container, Eyebrow, Paras, Tag, JsonLd } from "@/components/ui";
-import { contactFor, type Category } from "@/lib/enquiry";
+import { Arrow, Button, Container, Eyebrow, JsonLd, Paras, SmartLink, Tag } from "@/components/ui";
+import { contactFor, type Category, type ConsultingTopic } from "@/lib/enquiry";
 import { Photo } from "@/components/Photo";
 
 export const dynamicParams = false;
@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const p = getProject((await params).slug);
   if (!p) return {};
   return withSocial({
-    title: `${p.title} — Yazid Mikail`,
-    description: p.card_summary || p.lede,
+    title: p.title,
+    description: p.lede,
     alternates: canonical(`/work/${p.slug}/`),
     robots: p.status === "published" && !showDrafts ? undefined : { index: false, follow: false },
   }, {}, `/work/${p.slug}`);
@@ -39,7 +39,8 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   const projects = getProjects();
   const idx = projects.findIndex((x) => x.slug === p.slug);
   const next = projects[(idx + 1) % projects.length];
-  const insight = getAllInsights().find((i) => i.related_case === p.slug);
+  const related = getAllInsights().find((i) => i.related_case === p.slug);
+  const insight = related && !p.sources.some((x) => x.url === `/insights/${related.slug}/`) ? related : undefined;
 
   const sections: { id: string; title: string; text: string }[] = [
     { id: "context", title: "Context", text: p.context },
@@ -59,7 +60,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
               "@type": "CreativeWork",
               name: p.title,
               headline: p.title,
-              description: p.card_summary || p.lede,
+              description: p.lede,
               url: new URL(`/work/${p.slug}/`, metadataBase).toString(),
               image: new URL(`/work/${p.slug}/opengraph-image/`, metadataBase).toString(),
               creator: { "@type": "Person", "@id": `${metadataBase.origin}/#person`, name: "Yazid Salahudeen Mikail" },
@@ -71,7 +72,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
               "@type": "BreadcrumbList",
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "Home", item: new URL("/", metadataBase).toString() },
-                { "@type": "ListItem", position: 2, name: "Work", item: new URL("/work/", metadataBase).toString() },
+                { "@type": "ListItem", position: 2, name: "My Work", item: new URL("/work/", metadataBase).toString() },
                 { "@type": "ListItem", position: 3, name: p.card_title || p.title },
               ],
             },
@@ -81,7 +82,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
       <header className="border-b border-line">
         <Container className="pt-10 pb-12 sm:pt-14 sm:pb-20">
           <nav aria-label="Breadcrumb" className="text-xs font-semibold uppercase tracking-[0.18em] text-ink/70">
-            <Link href="/work/" className="hover:text-accent">Work</Link> <span aria-hidden>/</span> <span>{p.card_title || p.title}</span>
+            <Link href="/work/" className="hover:text-accent">My Work</Link> <span aria-hidden>/</span> <span>{p.card_title || p.title}</span>
           </nav>
           <div className="mt-4 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-10">
             <h1 className="text-3xl font-medium sm:text-5xl lg:text-6xl">{p.title}</h1>
@@ -161,23 +162,17 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
             </ul>
           </section>
 
-          <section aria-labelledby="sources" className="grid scroll-mt-24 gap-4 py-10 lg:grid-cols-[1fr_2fr] lg:gap-10">
+          {(p.sources.length > 0 || insight) && <section aria-labelledby="sources" className="grid scroll-mt-24 gap-4 py-10 lg:grid-cols-[1fr_2fr] lg:gap-10">
             <h2 id="sources" className="text-xl font-medium sm:text-2xl">Sources</h2>
             <div className="min-w-0 space-y-4">
-            {p.sources.length ? (
+            {p.sources.length > 0 && (
               <ul className="space-y-3">
                 {p.sources.map((s) => (
                   <li key={s.label}>
-                    {s.url ? (
-                      <a href={s.url} rel="noopener noreferrer" className="text-accent underline underline-offset-4 hover:text-clay">{s.label}</a>
-                    ) : (
-                      s.label
-                    )}
+                    {s.url ? <SmartLink href={s.url} className="text-accent underline underline-offset-4 hover:text-clay">{s.label}</SmartLink> : s.label}
                   </li>
                 ))}
               </ul>
-            ) : (
-              <p className="text-ink/80">Public source documents for this case are being compiled and will be linked here once verified.</p>
             )}
             {insight && (
               <p>
@@ -186,7 +181,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
               </p>
             )}
             </div>
-          </section>
+          </section>}
         </div>
 
           <section aria-labelledby="next" className="on-dark mt-6 grid scroll-mt-24 gap-6 rounded-2xl bg-ink p-8 text-ivory sm:p-10 lg:grid-cols-[1fr_2fr] lg:items-center lg:gap-10">
@@ -197,7 +192,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
             <div>
             {p.next_action && <p className="font-serif text-xl leading-snug">{p.next_action}</p>}
             <div className="mt-6">
-              <Button href={ENQUIRY_LABEL[p.enquiry_type] ? contactFor(p.enquiry_type as Category) : "/contact/"} variant="gold">{ENQUIRY_LABEL[p.enquiry_type] ?? "Get in touch"} <Arrow /></Button>
+              <Button href={ENQUIRY_LABEL[p.enquiry_type] ? contactFor(p.enquiry_type as Category, p.enquiry_topic as ConsultingTopic | "") : "/contact/"} variant="gold">{ENQUIRY_LABEL[p.enquiry_type] ?? "Get in touch"} <Arrow /></Button>
             </div>
             </div>
           </section>

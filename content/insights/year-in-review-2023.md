@@ -4,7 +4,7 @@ slug: year-in-review-2023
 status: published
 date: 2024-01-04
 author: Yazid S. Mikail
-topic: building-institutions
+topic: "people"
 excerpt: >-
   Just like Ritu Ghatourey rightly put it, Goodbyes make you think. They make
   you realize what you have had, what you have lost, and what you’ve taken for

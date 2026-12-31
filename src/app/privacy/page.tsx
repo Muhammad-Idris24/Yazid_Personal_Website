@@ -4,7 +4,7 @@ import { canonical, withSocial } from "@/lib/site";
 import { Container, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = withSocial({
-  title: "Website Privacy Notice — Yazid Mikail",
+  title: "Website Privacy Notice – Yazid Mikail",
   description: "How this website handles personal data.",
   alternates: canonical("/privacy/"),
 });

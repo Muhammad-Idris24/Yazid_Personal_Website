@@ -103,3 +103,12 @@ Exact CV email + inbox; verified LinkedIn URL; Nest Lab public title; Consult ti
 3. Run Lighthouse/axe + manual a11y; trim JS if needed.
 4. Configure contact after approval; finish privacy notice; test all 8 categories end to end.
 5. Domain confirmed (31 Dec 2026): `https://www.yazidsmikail.com` is fixed in `src/lib/site.ts` and `next.config.ts`; `NEXT_PUBLIC_SITE_URL` is no longer used. Production is indexable unless `SITE_INDEXABLE=false`. This replaces the earlier domain and indexing notes above.
+
+## January 2027 launch comments (31 Dec 2026)
+All 40 comments applied except the items below. This replaces earlier notes on the page structure, `expertise.json`, `advisory.json`, the FAQ and the header button. New content files: `work.json`, `speaking.json`, `notebook.json`.
+
+Still needed from the owner:
+- Enquiry retention period, for the two unfinished statements in `src/app/privacy/page.tsx`.
+- Author lists for the reservoir and cholera papers.
+- The finished ten-year reflection.
+- Sitemap submission in Google Search Console, and enquiry tracking after launch.

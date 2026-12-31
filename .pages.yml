@@ -26,7 +26,7 @@ components:
     list: true
     fields:
       - { name: label, type: string, required: true }
-      - { name: url, type: string, pattern: { regex: "^https://\\S+$", message: "Use a full https:// link." } }
+      - { name: url, type: string, pattern: { regex: "^(https://\\S+|/\\S*)$", message: "Use a full https:// link, or a path on this site such as /speaking/#gallery." } }
 
 content:
   - name: site
@@ -41,8 +41,7 @@ content:
           - { name: name, label: Full name, type: string, required: true }
           - { name: short_name, label: Short name, type: string, required: true }
           - { name: headline, label: Professional headline, type: string, required: true }
-          - { name: core_statement, label: Core statement, type: string, required: true }
-          - { name: descriptor, label: Supporting descriptor, type: string }
+          - { name: core_statement, label: Description on share cards, type: text, required: true }
           - { name: location, label: Base, type: string }
           - { name: show_location, label: Show base publicly, type: boolean }
           - { name: working_languages, label: Working languages, type: string }
@@ -71,137 +70,66 @@ content:
         type: file
         path: content/profile.json
         fields:
-          - { name: about_intro, label: About — opening line, type: text }
-          - { name: flood_story, label: About — childhood flood detail, type: text }
-          - { name: flood_story_approved, label: Flood detail approved by Yazid, type: boolean }
-          - { name: training, label: About — training, type: text }
-          - { name: where_i_started, label: About — where I started, type: text }
-          - { name: current_work, label: About — what I work on now, type: text }
-          - { name: what_i_want_to_build, label: About — what I want to build, type: text }
-          - { name: hobbies, label: About — away from work, type: text }
-          - { name: hobbies_approved, label: Hobbies approved by Yazid, type: boolean }
-          - { name: bio_50, label: 50-word biography, type: text }
-          - { name: bio_100, label: 100-word biography, type: text }
-          - { name: bio_150, label: 150-word biography, type: text }
-          - { name: bio_250, label: 250-word executive biography, type: text }
-          - { name: host_intro, label: Host introduction, type: text }
+          - { name: bio_50, label: 50-word biography, type: text, required: true }
+          - { name: bio_100, label: 100-word biography, type: text, required: true }
+          - { name: host_intro, label: Host introduction, type: text, required: true }
           - { name: byline, label: Article byline, type: text }
-          - { name: education, label: Education, type: text }
       - name: home
         label: Homepage
         type: file
         path: content/home.json
         fields:
-          - { name: hero_intro, label: Hero introduction, type: text, required: true }
-          - { name: hero_identity, label: Hero identity line, type: string }
-          - { name: hero_credentials, label: Hero credentials line, type: string }
-          - { name: feature_question, label: Featured question, type: string }
-          - { name: feature_body, label: Featured question body, type: text }
-          - { name: work_with_me, label: Work with me, type: text }
-          - { name: organisations_intro, label: Organisations intro, type: text }
-          - name: faq
-            label: Frequently asked questions
+          - { name: greeting, label: Main heading, type: string, required: true }
+          - { name: role_line, label: Professional description, type: string, required: true }
+          - { name: intro, label: Introduction, type: text, required: true }
+          - name: experience
+            label: Experience row (keep each qualifier with its figure)
             type: object
             list: true
             fields:
-              - { name: question, type: string, required: true }
-              - { name: answer, type: text, required: true }
-      - name: expertise
-        label: Expertise page
-        type: file
-        path: content/expertise.json
-        fields:
-          - { name: intro, type: text }
-          - name: areas
+              - { name: figure, type: string, required: true }
+              - { name: label, label: What it measures, type: string, required: true }
+          - name: examples
+            label: A few things I’ve worked on
             type: object
             list: true
             fields:
               - { name: title, type: string, required: true }
-              - { name: question, type: string }
-              - { name: body, type: text }
-              - { name: related_case, label: Related case slug, type: string }
-          - { name: open_questions, type: text }
-      - name: services
-        label: Services page
-        type: file
-        path: content/services.json
-        fields:
-          - { name: intro, type: text }
-          - name: services
-            type: object
-            list: true
-            fields:
-              - { name: id, label: Anchor id, type: string, required: true }
-              - { name: title, type: string, required: true }
-              - { name: body, type: text }
-              - { name: example, label: Past assignment, type: text }
-              - { name: cta, label: Link text, type: string }
-              - { name: type, label: Enquiry type, type: select, options: { values: [advisory, facilitation, speaking, research, company, partnership, board, media, other] } }
-          - { name: retreat_intro, label: Retreats introduction, type: text }
-          - name: formats
-            type: object
-            list: true
-            fields:
-              - { name: format, type: string, required: true }
-              - { name: when, label: When it helps, type: text }
-              - { name: output, label: What we can produce, type: text }
-          - name: process
-            type: object
-            list: true
-            fields:
-              - { name: step, type: string, required: true }
-              - { name: body, type: text }
-          - { name: question, type: text }
-          - { name: question_note, type: text }
-          - name: faq
-            type: object
-            list: true
-            fields:
-              - { name: question, type: string, required: true }
-              - { name: answer, type: text }
+              - { name: body, type: text, required: true }
+              - { name: href, label: Page it opens, type: string, required: true }
+              - { name: photo, label: Photo ID (first example only), type: string }
+          - { name: personal_title, type: string, required: true }
+          - { name: personal_body, type: text, required: true }
+          - { name: closing_title, label: Closing invitation (Home and About), type: string, required: true }
+          - { name: closing_body, type: text, required: true }
       - name: about
         label: About page
         type: file
         path: content/about.json
         fields:
-          - { name: positioning, type: text }
-          - { name: biography, label: Biography (first person), type: text }
-          - { name: portrait, label: Portrait photo id, type: string }
-          - name: journey
-            label: Journey and philosophy
+          - { name: story, label: A little about me, type: text, required: true }
+          - { name: portrait, label: Portrait photo ID, type: string, required: true }
+          - { name: working, label: Working across borders and time zones, type: text, required: true }
+          - name: current
+            label: What I do now
             type: object
             list: true
             fields:
-              - { name: period, type: string }
-              - { name: title, type: string, required: true }
-              - { name: body, type: text }
-          - { name: belief, type: text }
-          - { name: approach, type: text }
-          - name: roles
-            type: object
-            list: true
-            fields:
-              - { name: title, type: string, required: true }
-              - { name: body, type: text }
-          - name: milestones
-            label: Leadership journey and milestones
-            type: object
-            list: true
-            fields:
-              - { name: period, type: string }
-              - { name: current, label: Current role, type: boolean }
-              - { name: role, type: string, required: true }
               - { name: organisation, type: string, required: true }
-              - { name: focus, type: text }
-          - name: consulting
-            label: Consulting assignments
+              - { name: role, type: string, required: true }
+              - { name: period, type: string, required: true }
+              - { name: focus, label: What I do or did, type: text }
+              - { name: url, label: Link, type: string }
+          - name: previous
+            label: Selected previous roles (latest end date first)
             type: object
             list: true
             fields:
-              - { name: client, type: string, required: true }
+              - { name: organisation, type: string, required: true }
               - { name: role, type: string, required: true }
-              - { name: period, type: string }
-              - { name: body, type: text }
+              - { name: period, type: string, required: true }
+              - { name: focus, label: What I do or did, type: text }
+              - { name: url, label: Link, type: string }
           - { name: learning, type: text }
           - name: education
             type: object
@@ -218,23 +146,100 @@ content:
               - { name: title, type: string, required: true }
               - { name: detail, type: string }
           - { name: memberships, type: string, list: true }
-          - { name: languages, type: string }
-          - { name: short_bio, label: Short biography (third person), type: text }
-          - { name: one_line_bio, label: One-line biography, type: text }
-      - name: advisory
-        label: Services — specialist advice
+      - name: work
+        label: My Work page
         type: file
-        path: content/advisory.json
+        path: content/work.json
         fields:
-          - { name: intro, type: text }
+          - { name: intro, type: text, required: true }
+          - name: sections
+            type: object
+            list: true
+            fields:
+              - { name: id, label: "Anchor (do not change, other pages link to it)", type: string, required: true }
+              - { name: nav, label: Short name in the sector links, type: string, required: true }
+              - { name: title, type: string, required: true }
+              - { name: intro, type: text }
+              - { name: photo, label: Photo ID, type: string }
+              - name: entries
+                type: object
+                list: true
+                fields:
+                  - { name: title, type: string, required: true }
+                  - { name: href, label: Page or link it opens, type: string }
+                  - { name: role, label: "Capacity, place and dates", type: string }
+                  - { name: body, type: text, required: true, description: "Leave a blank line between paragraphs. **Bold** and [links](/work/) work here." }
+              - { name: cta, label: Button text, type: string, required: true }
+              - { name: cta_href, label: Button link, type: string, required: true }
+      - name: services
+        label: Services page
+        type: file
+        path: content/services.json
+        fields:
+          - { name: intro, type: text, required: true }
           - name: services
             type: object
             list: true
             fields:
+              - { name: id, label: "Anchor (do not change, other pages link to it)", type: string, required: true }
+              - { name: nav, label: Short name in the jump links, type: string, required: true }
               - { name: title, type: string, required: true }
-              - { name: body, type: text }
-              - { name: outputs, label: Possible outputs, type: string }
-          - { name: how_we_work, label: How we would work together, type: text }
+              - { name: body, type: text, required: true, description: "Leave a blank line between paragraphs. **Bold** and [links](/work/) work here." }
+              - { name: takeaway, label: What you take away, type: text, required: true }
+              - { name: after, label: Closing line, type: text }
+              - { name: question, label: Question I help teams answer, type: string }
+              - { name: cta, label: Button text, type: string, required: true }
+              - { name: cta_href, label: Button link, type: string, required: true }
+              - { name: more, label: Second link text, type: string }
+              - { name: more_href, label: Second link, type: string }
+              - { name: home_title, label: Homepage card title (empty = not on Home), type: string }
+              - { name: home_body, label: Homepage card text, type: text }
+              - { name: home_cta, label: Homepage card link, type: string }
+          - name: formats
+            type: object
+            list: true
+            fields:
+              - { name: format, type: string, required: true }
+              - { name: when, label: When it helps, type: text, required: true }
+              - { name: output, label: What we can produce, type: text, required: true }
+          - name: process
+            type: object
+            list: true
+            fields:
+              - { name: step, type: string, required: true }
+              - { name: body, type: text, required: true }
+          - { name: question, label: One question I bring to the room, type: text }
+          - { name: question_note, type: text }
+          - { name: fees, label: How do fees work?, type: text, required: true }
+      - name: speaking
+        label: Speaking page (introduction and topics)
+        type: file
+        path: content/speaking.json
+        fields:
+          - { name: intro, type: text, required: true }
+          - name: topics
+            type: object
+            list: true
+            fields:
+              - { name: title, type: string, required: true }
+              - { name: body, type: text, required: true }
+          - { name: formats, type: text, required: true }
+      - name: notebook
+        label: Insights page (introduction and linked writing)
+        type: file
+        path: content/notebook.json
+        fields:
+          - { name: intro, type: text, required: true }
+          - name: linked
+            label: Writing published elsewhere
+            type: object
+            list: true
+            fields:
+              - { name: title, type: string, required: true }
+              - { name: teaser, type: text }
+              - { name: url, type: string, required: true }
+              - { name: topic, type: select, required: true, options: { values: [people, leadership, ai-data, climate] } }
+              - { name: year, type: string, required: true }
       - name: photos
         label: Photos
         type: file
@@ -273,10 +278,12 @@ content:
         required: true
         options:
           values:
-            - { value: ai-in-practice, label: AI in practice }
-            - { value: climate-intelligence, label: Climate intelligence }
-            - { value: data-and-public-policy, label: Data and public policy }
-            - { value: building-institutions, label: Building institutions }
+            - { value: people, label: People & everyday life }
+            - { value: leadership, label: Leadership }
+            - { value: ai-data, label: AI & data }
+            - { value: climate, label: Climate & policy }
+      - { name: pinned, label: Pin to the lead position on Home and Insights, type: boolean }
+      - { name: redirect_to, label: Replaced by (slug), type: string, description: "For a retired duplicate only. Its address then redirects to this article." }
       - { name: excerpt, type: text, required: true }
       - { name: related_case, label: Related case slug, type: string }
       - { name: cover, type: image, description: "Rights-cleared images only." }
@@ -332,6 +339,11 @@ content:
         type: select
         options:
           values: [advisory, facilitation, board, speaking, research, partnership, company, media, other]
+      - name: enquiry_topic
+        label: Consulting subject (advisory only)
+        type: select
+        options:
+          values: [ai, climate, enterprise, research]
       - { name: body, type: rich-text }
 
   - name: research
@@ -352,14 +364,15 @@ content:
           values:
             - { value: co-authored, label: Co-authored }
             - { value: institutional, label: Institutional (Nest Africa) }
+      - { name: type, label: Publication type, type: string }
       - { name: authors, type: string, required: true, description: "Credit every author. Do not attribute institutional work to Yazid individually." }
       - { name: date, type: date, required: true }
       - name: date_precision
         type: select
         options: { values: [day, month, year] }
       - { name: venue, type: string }
-      - { name: summary, type: text }
-      - { name: url, type: string }
+      - { name: summary, label: Why the finding matters (one sentence), type: text }
+      - { name: url, label: Link, type: string }
       - { name: related_case, label: Related case slug, type: string }
       - { name: body, type: rich-text }
 
@@ -372,8 +385,21 @@ content:
       fields: [title, status, date, engagement_status]
       default: { sort: date, order: desc }
     fields:
-      - { name: title, label: Event, type: string, required: true }
+      - { name: title, label: Title of the talk or session, type: string, required: true }
       - { name: status, component: status }
+      - name: section
+        label: List on the Speaking page
+        type: select
+        required: true
+        options:
+          values:
+            - { value: talks, label: Selected talks and panels }
+            - { value: workshops, label: Workshops and facilitation }
+            - { value: invited, label: Invited sessions and webinars }
+            - { value: media, label: Media and recognition }
+            - { value: none, label: Not shown }
+      - { name: order, label: Position in the list (first three show before “See all”), type: number }
+      - { name: anchor, label: "Anchor (do not change, other pages link to it)", type: string }
       - { name: date, type: date, required: true }
       - name: date_precision
         type: select
@@ -399,8 +425,17 @@ content:
       - { name: topic, type: string }
       - { name: location, type: string }
       - { name: host, type: string }
-      - { name: source_url, label: Source link, type: string }
-      - { name: body, type: rich-text }
+      - { name: source_url, label: Main source link, type: string }
+      - name: links
+        label: Supporting links
+        type: object
+        list: true
+        fields:
+          - { name: label, type: string, required: true }
+          - { name: url, type: string, required: true }
+      - { name: home_title, label: Homepage wording (empty = not on Home), type: string }
+      - { name: home_note, label: Homepage note, type: string }
+      - { name: body, label: What I did, type: text }
 
   - name: experience
     label: Experience

@@ -1,0 +1,93 @@
+{
+  "intro": "I’ve worked with organisations at very different stages, from founders testing their first idea to teams working on national policy. Here are some of the questions they brought to the table and the part I played.",
+  "sections": [
+    {
+      "id": "ai",
+      "nav": "AI & sustainable development",
+      "title": "AI for climate action and sustainable development",
+      "intro": "",
+      "photo": "beta-project-responsible-ai",
+      "entries": [
+        { "title": "AyéMọlẹ AI", "href": "/work/ayemole-ai/", "role": "Founder and project lead, Nest Africa AI Innovation Lab", "body": "How do you make a forecast useful to someone who needs to decide whether to plant, travel or prepare for a storm? I led the development of our multilingual climate assistant. More than 1,500 responses informed the design, and our team tested the tool across 20 communities." },
+        { "title": "Responsible AI in education", "href": "https://www.linkedin.com/posts/yazid-s-mikail_ai-aiineducation-aigovernance-ugcPost-7432373901936140288-jlU_/", "role": "Facilitator, Kaduna State Ministry of Education", "body": "At the invitation of Smart Aid Initiative, I worked with education officials on the use of AI in teaching, assessment and administration. We examined privacy, bias, misinformation and where staff need to check the output." },
+        { "title": "Mapping cropland in Mexico", "href": "/work/crop-mapping/", "role": "Co-author", "body": "I worked with fellow researchers on using satellite observations and machine learning to distinguish crop types. The work brought together my interests in agriculture, climate and access to useful data." }
+      ],
+      "cta": "Discuss AI in your organisation",
+      "cta_href": "/contact/?type=advisory&topic=ai"
+    },
+    {
+      "id": "climate",
+      "nav": "Climate policy & governance",
+      "title": "Climate policy, governance and negotiations",
+      "intro": "From COP27 in Egypt to COP31 in Türkiye, I participated in the UN climate process, facilitated sessions and supported negotiations through youth consultations, policy analysis and interventions. I’ve worked on how climate commitments translate into national programmes and how young people can influence those decisions.",
+      "photo": "youngo-podium-baku",
+      "entries": [
+        { "title": "COP27", "href": "/work/aycap/", "role": "Sharm el-Sheikh, Egypt · 2022", "body": "As Policy Lead for Africa Youth Mobilisation for COP, I helped lead and co-author the Africa Youth Climate Action Plan, launched at COP27. Five regional dialogues and responses from 551 young people across 54 countries informed the plan." },
+        { "title": "COP28", "href": "", "role": "Dubai, United Arab Emirates · 2023", "body": "I led first-year data collection and validation with 42 civil society organisations and presented the findings at COP28." },
+        { "title": "COP29", "href": "", "role": "Baku, Azerbaijan · 2024", "body": "I contributed to youth advocacy in the negotiations and spoke at the YOUNGO podium. Earlier that year, I [represented YOUNGO at the Bonn climate meetings](/speaking/#bonn) on links between climate technology and finance." },
+        { "title": "COP30", "href": "/speaking/#cop30", "role": "Belém, Brazil · 2025", "body": "I delivered a high-level intervention for YOUNGO and presented and moderated a session on AI, resilience and a just transition." },
+        { "title": "COP31", "href": "/speaking/#cop31", "role": "Antalya, Türkiye · 2026", "body": "I continued supporting the negotiations and presented at the Global Alliance of Universities on Climate pavilion." },
+        { "title": "Nigeria’s Great Green Wall Initiative", "href": "", "role": "Research consultant, Transparency International and CISLAC · 2024", "body": "I co-led a governance review. We mapped responsibilities, examined spending and assessed how communities and civil society could hold those implementing the initiative accountable. We presented the findings at a validation workshop." }
+      ],
+      "cta": "Discuss climate policy or programme design",
+      "cta_href": "/contact/?type=advisory&topic=climate"
+    },
+    {
+      "id": "enterprise",
+      "nav": "Enterprise support & mentorship",
+      "title": "Enterprise support and founder mentorship",
+      "intro": "I enjoy working with founders while the questions are still open. Who has the problem? What have you tried? What would you learn from the next round of funding?",
+      "photo": "",
+      "entries": [
+        { "title": "iDICE Startup Bridge Founders Lab", "href": "https://idicestartupbridge.ng/founders-lab/", "role": "Mentor · Cohort 2 · Nigeria · 2026", "body": "I worked with early-stage founders on turning customer conversations into evidence, showing what their prototypes could do and explaining what made their ideas different. For the grant application, we worked through how to connect a proposed budget to the next milestone in the business." },
+        { "title": "Women-in-WACREN Climate Innovation Lab", "href": "https://indico.wacren.net/event/292/", "role": "Technical facilitator and mentor · Abuja, Togo and Côte d’Ivoire · October 2026–January 2027", "body": "I led a technology clinic in Abuja on climate data, AI, geospatial tools and rapid prototyping. I’ve also mentored women-led innovation teams in Togo and Côte d’Ivoire. We examined what data they could access, which assumptions needed testing and how to demonstrate an idea to a potential partner." },
+        { "title": "Intellecap Advisory Services · Innovate Africa Challenge", "href": "", "role": "AI and climate incubation consultant · Ghana and Kenya · July–October 2024", "body": "I assessed the AI needs of two ventures working in agriculture and carbon accounting. I helped the founders examine data requirements, refine their technical proposals and explain their choices to potential investors." }
+      ],
+      "cta": "Invite me to mentor founders or advise an accelerator",
+      "cta_href": "/contact/?type=advisory&topic=enterprise"
+    },
+    {
+      "id": "strategy",
+      "nav": "Organisational strategy & facilitation",
+      "title": "Organisational strategy, retreats and facilitation",
+      "intro": "",
+      "photo": "thrive360-solution-lab",
+      "entries": [
+        { "title": "Nest Africa AI Innovation Lab", "href": "", "role": "Organisational leadership", "body": "In December 2026, I brought our team together to plan for 2027. As Executive Director, I have to weigh research priorities, available funding, staff capacity and partnerships. I bring that experience into the retreats I facilitate for other teams." },
+        { "title": "e-CAPH", "href": "https://www.linkedin.com/posts/yazid-s-mikail_communities-climatechange-climaterisks-activity-7497587664162844672--rNY", "role": "Climate-responsive programme design", "body": "As a board member, I facilitated a working session with the leadership team. We took their existing programmes and explored where climate risks could affect delivery and what the team could change." },
+        { "title": "DEAN Initiative", "href": "https://www.linkedin.com/posts/yazid-s-mikail_youthday-climateaction-ndcs-activity-7493319860983205888-nEI2", "role": "Two-day Youth Policy Alignment Lab", "body": "I helped participants connect their projects to Nigeria’s climate commitments and specific SDG targets, then consider what evidence would show their contribution." },
+        { "title": "Katsina", "href": "/work/katsina-data/", "role": "Public data and community participation", "body": "I facilitated a session with more than 30 participants. Public officials and community representatives worked in groups and developed a shared advocacy strategy for more responsive public data systems." }
+      ],
+      "cta": "Plan a workshop or leadership retreat",
+      "cta_href": "/contact/?type=facilitation"
+    },
+    {
+      "id": "data",
+      "nav": "Data, research & public policy",
+      "title": "Data, research and public policy",
+      "intro": "",
+      "photo": "",
+      "entries": [
+        { "title": "Kaduna State Bureau of Statistics", "href": "", "role": "Tracking SDG 6", "body": "I led a team of six fellows in designing a data management strategy to help the state track progress on clean water and sanitation." },
+        { "title": "Global Partnership for Sustainable Development Data", "href": "", "role": "Data governance", "body": "I helped lead consultations on the UN Global Digital Compact and facilitated a discussion in Uruguay on the ethics of managing data in the age of AI." },
+        { "title": "Institute for Peace and Security Studies", "href": "", "role": "Policy analysis", "body": "I analysed conflict data and policy frameworks for the Africa Peace and Security Programme, including research on Mauritius." }
+      ],
+      "cta": "Read my research and publications",
+      "cta_href": "/research/"
+    },
+    {
+      "id": "funding",
+      "nav": "Grantmaking & advisory boards",
+      "title": "Grantmaking and advisory boards",
+      "intro": "I’ve worked on both sides of a grant application. I know the challenge of explaining an idea in a few hundred words. I’ve also been in the room deciding which ideas to fund.",
+      "photo": "",
+      "entries": [
+        { "title": "Comic Relief US", "href": "https://www.comicrelief.org/about-us/youth-advisory-council", "role": "", "body": "I contributed to the Juntanza Fund and the AI for Good Challenge, reviewing applications, assessing teams and supporting grantees after selection." },
+        { "title": "The Iris Project", "href": "", "role": "", "body": "As a founding advisory board member, I helped develop selection criteria and mentored environmental grantees. In Kenya, I worked with a grantee on involving local families in the redesign of a mangrove restoration project." },
+        { "title": "The HEY Global Climate Fund", "href": "", "role": "", "body": "I helped design and manage the fund, from reviewing applications and coordinating selection to following up with grantees as they delivered their projects." }
+      ],
+      "cta": "Discuss grant review or advisory support",
+      "cta_href": "/contact/?type=advisory&topic=research"
+    }
+  ]
+}

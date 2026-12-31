@@ -8,10 +8,16 @@ import { Photo } from "@/components/Photo";
 import { ContactRoutes } from "@/components/ContactRoutes";
 
 export const metadata: Metadata = withSocial({
-  title: "Contact Yazid Salahudeen Mikail",
-  description: "Consulting assignments, workshops and retreats, speaking, research collaborations and team proposals. Email or LinkedIn.",
+  title: "Contact Yazid Mikail – Consulting, Workshops & Speaking",
+  description: "Ask about availability and fees for a consulting assignment, training session, leadership retreat, speaking engagement or research collaboration.",
   alternates: canonical("/contact/"),
 });
+
+const INTRO = `You don’t need a finished proposal to reach out. Tell me a little about your organisation, what you’re trying to achieve and when you need help. If you already have terms of reference or an event brief, attach them when your email opens.
+
+For paid assignments, I’ll suggest a scope and fee once I understand the work. If you have a budget range, feel free to include it.
+
+I’m based in Kaduna, Nigeria (UTC+1), and work across time zones. For an event, please include your city or time zone.`;
 
 export default function Contact() {
   const s = getSettings();
@@ -23,11 +29,13 @@ export default function Contact() {
 
   return (
     <>
-      <PageHero
-        eyebrow="Contact"
-        title="What would you like to work on together?"
-        intro="Choose the kind of support you need and tell me what you want to achieve. If you’re planning a retreat, start with the decision you want the group to make by the time everyone leaves."
-      />
+      <PageHero title="What are you working on?" intro={INTRO}>
+        <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-semibold">
+          {s.email && <a href={`mailto:${s.email}`} className="text-accent underline underline-offset-4 hover:text-clay">{s.email}</a>}
+          {s.email && s.linkedin_url && <span aria-hidden>·</span>}
+          {s.linkedin_url && <a href={s.linkedin_url} rel="me noopener noreferrer" className="text-accent underline underline-offset-4 hover:text-clay">LinkedIn</a>}
+        </p>
+      </PageHero>
 
       <Container className="py-12 sm:py-14">
         {s.email && <ContactRoutes email={s.email} />}

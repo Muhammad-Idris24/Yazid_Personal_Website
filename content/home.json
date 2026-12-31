@@ -1,17 +1,37 @@
 {
-  "hero_intro": "I’m a Nigerian data scientist and adviser working on climate intelligence and public policy. I help organisations test an idea, understand the evidence and decide whether to put it into practice.",
-  "hero_identity": "Data Scientist · AI for Good · Policy Innovation",
-  "hero_credentials": "Founder, Nest Africa AI Innovation Lab / Co-author, Africa Youth Climate Action Plan",
-  "feature_question": "What does “rain is likely” mean in Hausa?",
-  "feature_body": "A farmer deciding when to plant needs to know where rain is expected, when it might arrive and how certain the forecast is. At Nest Africa AI Innovation Lab, I lead our work on AyéMọlẹ AI, a multilingual climate platform built around questions like these.",
-  "work_with_me": "I advise on AI adoption, review research and help teams design climate programmes. I also lead workshops and speak about the choices behind the technology.",
-  "organisations_intro": "I founded Nest Africa AI Innovation Lab, help shape Nest Africa AI Consult’s services and lead Ripple Green Integrated Limited.",
-  "faq": [
-    { "question": "What kind of work do you take on?", "answer": "I advise on AI adoption, review research and help teams design climate programmes. I also lead workshops and speak about the choices behind the technology." },
-    { "question": "How can we start working together?", "answer": "Tell me the decision, deadline and who will use the result. I’ll suggest a format, from a short review to a defined advisory assignment. We agree scope and responsibility before work begins." },
-    { "question": "What if the work needs a full delivery team?", "answer": "If the work needs several specialists or a structured programme, we can discuss an introduction to Nest Africa AI Consult." },
-    { "question": "Do you speak at events and run workshops?", "answer": "Yes. I speak and facilitate workshops on climate information, responsible AI adoption and data governance. Share the audience, date, time zone, location and format." },
-    { "question": "Which languages do you work in?", "answer": "I work in both English and Hausa." },
-    { "question": "Do you consider board or committee invitations?", "answer": "I consider board and committee invitations where the remit and time commitment are clear. Share the mandate, term and expected time." }
-  ]
+  "greeting": "Hi, I’m Yazid Salahudeen Mikail.",
+  "role_line": "AI and climate consultant, data scientist and facilitator",
+  "intro": "I help organisations figure out where AI fits into their work, from making sense of field reports to getting climate information to farmers. I advise teams on climate policy and how to measure progress towards the Sustainable Development Goals (SDGs).\n\nI lead strategy retreats and workshops too. If your team has ten good ideas and the resources to pursue three, I can help you choose the three and decide what happens on Monday morning.",
+  "experience": [
+    { "figure": "10 years", "label": "in international development" },
+    { "figure": "15+ countries", "label": "where I’ve facilitated training and policy discussions" },
+    { "figure": "80+ countries", "label": "represented in my international network" }
+  ],
+  "examples": [
+    {
+      "title": "What does “rain is likely” mean in Hausa?",
+      "body": "If you’re deciding whether to plant tomorrow, you’ll probably have a few more questions. At Nest Africa AI Innovation Lab, my team and I built AyéMọlẹ AI so people can ask them in a language they use every day.",
+      "href": "/work/ayemole-ai/",
+      "photo": "ayemole-delegates"
+    },
+    {
+      "title": "From youth consultations to a climate action plan",
+      "body": "I helped lead the Africa Youth Climate Action Plan, launched at COP27 in Egypt. A year later, I presented findings at COP28 on what had happened since the launch.",
+      "href": "/work/aycap/"
+    },
+    {
+      "title": "Helping founders test an idea before they pitch it",
+      "body": "Through iDICE, Women-in-WACREN and Intellecap, I’ve worked with founders and innovators on customer needs, climate data, prototypes and the case for funding.",
+      "href": "/work/#enterprise"
+    },
+    {
+      "title": "Who gets a say in public data?",
+      "body": "In Katsina, I facilitated a workshop where public officials, young people, traditional leaders and disability representatives developed a shared strategy for improving public data.",
+      "href": "/work/katsina-data/"
+    }
+  ],
+  "personal_title": "A little more about me",
+  "personal_body": "I started out organising in my community. These days I run an AI lab. Somewhere in between, I learnt that I enjoy asking questions almost as much as I enjoy working with people to find the answers.",
+  "closing_title": "What are you working on?",
+  "closing_body": "A few lines are enough. Tell me what you’re trying to do, where you’re stuck and when you need help. If there’s already a brief, send it along."
 }

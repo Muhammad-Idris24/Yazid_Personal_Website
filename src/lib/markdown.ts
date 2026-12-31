@@ -24,6 +24,11 @@ export function renderMarkdown(src: string): string {
   return marked.parse(src) as string;
 }
 
+/** One paragraph of inline Markdown (links, bold, italics). */
+export function renderInline(src: string): string {
+  return marked.parseInline(src) as string;
+}
+
 /** Plain multi-paragraph text (from CMS `text` fields) → paragraphs. */
 export function paragraphs(text: string): string[] {
   return text

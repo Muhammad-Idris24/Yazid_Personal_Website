@@ -4,7 +4,7 @@ slug: when-a-forecast-changes-language
 status: published
 date: 2026-12-23
 author: Yazid Salahudeen Mikail
-topic: climate-intelligence
+topic: "climate"
 excerpt: >-
   When a forecast moves between languages, does its uncertainty move with it? A
   practical test for anyone responsible for getting a weather message from a

@@ -1,70 +1,124 @@
 {
-  "positioning": "Strategy consultant, data scientist and facilitator. Founder and Executive Director of Nest Africa AI Innovation Lab.",
-  "biography": "I am a Nigerian data scientist, climate and governance advocate and SDGs Champion. I founded Nest Africa AI Innovation Lab, where I lead applied AI research and innovation on challenges that matter across Africa and work to close the digital divide. I use data and emerging technologies to strengthen community resilience and governance, and to help institutions make decisions grounded in evidence.\n\nOver more than seven years, my work has moved from grassroots environmental advocacy to government data systems, international data governance, youth climate policy and technical consulting. I have served with the Global Partnership for Sustainable Development Data, Climate Change AI, The Iris Project and The Ashley Lashley Foundation, and I led the development of the first Africa Youth Climate Action Plan, launched at COP27.\n\nI have facilitated youth-led trainings in more than 15 countries and spoken at high-level meetings, including at the United Nations, on behalf of young people from Africa and beyond. Across these programmes I have trained more than 30,000 young people. Today I advise leadership teams, lead workshops and strategy retreats, and help organisations decide how to use AI, climate information and public data responsibly.",
+  "story": "My work in development didn’t begin in 2017. I was already organising in my community. January 2017 was when that work became more intentional and structured. I started taking on professional roles with local and national organisations and, a little later, with international nonprofits.\n\nIn the ten years since, I’ve been the data collector knocking on doors, the interviewer asking the questions and the person checking the quality of the answers. I’ve worked as a community engagement officer, project manager, master trainer, youth adviser, consultant, research and policy analyst, and data scientist. I’ve also been a mentor, a climate and AI specialist, a board member and a founder.\n\nI still think about some of the conversations I had with women in Kaduna about the fuel they used for cooking. There was a box on the questionnaire for the type of fuel. Understanding why a household couldn’t switch to a cleaner option took a little more time and a willingness to listen.\n\nThat experience has stayed with me. These days, when someone shows me a dashboard or a proposal for an AI tool, I’m usually curious about who they spoke to before they built it.\n\nI’m now the founder and Executive Director of Nest Africa AI Innovation Lab. I spend a good part of my time working with our team on research, programmes, partnerships and the everyday business of running an organisation. I also advise other organisations, mentor founders and facilitate workshops and retreats.\n\nOne of my favourite things about this work is that I get to move between very different rooms. I’ve discussed climate finance with negotiators, worked with founders on their first prototypes and found myself at a poetry festival in Kano talking about data. I thoroughly enjoyed that last one.\n\nOutside work, I write about people, leadership, society and the things I’m still figuring out.",
   "portrait": "portrait-blue-shirt",
-  "journey": [
+  "working": "I’m based in Kaduna, Nigeria, on West Africa Time (UTC+1). I’ve worked with founders and innovators in Ghana, Togo and Côte d’Ivoire on GMT (UTC+0), teams in Kenya and Ethiopia on East Africa Time (UTC+3) and colleagues in Barbados on Atlantic Standard Time (UTC−4). I’ve also worked remotely with organisations in the United States and collaborated with teams in Europe and Canada.\n\nAs Global Coordinator of the HEY Campaign, I worked with six regional focal points and more than 500 youth ambassadors across over 80 countries. That network has grown to include researchers, founders, community organisers, policymakers, funders and people running organisations of their own.\n\nI’m happy to work across time zones. For a virtual workshop or a team spread across countries, send me your locations and preferred times. We’ll find a time that works.\n\nI work in English, Hausa and Yoruba.",
+  "current": [
     {
-      "period": "2018",
-      "title": "Starting in the community",
-      "body": "My work began in grassroots environmental advocacy. As research lead for a youth fellowship team in Kaduna, I studied how cooking fuels affect women’s health and the environment. A questionnaire told us which fuel a household used. A conversation told us why a cleaner option was out of reach. I learnt to value both kinds of evidence."
+      "organisation": "Nest Africa AI Innovation Lab",
+      "role": "Founder & Executive Director",
+      "period": "October 2024–present",
+      "focus": "I set our research and programme priorities, lead our team and build partnerships around applied AI, climate resilience and public-interest technology in Africa.",
+      "url": ""
     },
     {
-      "period": "2020–2024",
-      "title": "From data to policy",
-      "body": "I managed an inclusive digital literacy programme in Kaduna, then worked with public data at the Kaduna State Bureau of Statistics. As a Data Values Advocate and as Policy Lead for Africa Youth Mobilisation for COP, I brought communities, young people and officials into decisions about data and climate policy across the continent."
-    },
-    {
-      "period": "2024",
-      "title": "Why I founded Nest Africa",
-      "body": "I founded Nest Africa AI Innovation Lab so that research, public policy and practical tools could sit in one organisation, built and led from Africa. Our flagship, AyéMọlẹ AI, asks how people can get useful local climate information in a language they use every day."
+      "organisation": "Ripple Green Integrated Limited",
+      "role": "Founder, CEO & Chairman",
+      "period": "2025–present",
+      "focus": "I lead the company’s strategy, business development and partnerships, including work in technology and geospatial services.",
+      "url": ""
     }
   ],
-  "belief": "Technology earns trust when the people who rely on it can question it.",
-  "approach": "I bring together data science, policy analysis and facilitation. Whether I am advising a founder, reviewing a programme or leading a retreat, I start with the decision people need to make and the evidence they will need to make it well. I want more African institutions to frame their own questions, assess the tools offered to them and decide when to change course.",
-  "roles": [
-    { "title": "The Institution Builder", "body": "Nest Africa AI Innovation Lab, Nest Africa AI Consult and Ripple Green Integrated Limited." },
-    { "title": "The Data Scientist", "body": "Applied AI, climate intelligence, Earth observation and public data systems." },
-    { "title": "The Strategist and Facilitator", "body": "Strategy retreats, stakeholder workshops and youth-led trainings in more than 15 countries." },
-    { "title": "The Policy Advocate", "body": "Climate policy, data governance and youth representation, from COP27 to COP31." }
-  ],
-  "milestones": [
-    { "period": "October 2024–present", "current": true, "role": "Founder & Executive Director", "organisation": "Nest Africa AI Innovation Lab", "focus": "Vision and strategy, applied AI research, partnerships, resource mobilisation and institutional governance." },
-    { "period": "2025–present", "current": true, "role": "Founder, CEO & Chairman", "organisation": "Ripple Green Integrated Limited", "focus": "Strategic leadership and enterprise development for a Nigerian business working across several sectors." },
-    { "period": "November 2023–present", "current": true, "role": "Core Team Member", "organisation": "Climate Change AI", "focus": "Co-led the Innovate Africa Challenge partnership with GIZ, Intellecap, Smart Africa and FAIR Forward; shaped the curriculum of the Climate Change AI Summer School." },
-    { "period": "2022–2025", "current": false, "role": "Global and Campaign Coordinator, HEY Campaign", "organisation": "The Ashley Lashley Foundation", "focus": "Led climate and health advocacy through the Healthy Environmentally-Friendly Youth Campaign across Africa, Asia, the Caribbean, Europe, Latin America and North America." },
-    { "period": "2022–2024", "current": false, "role": "Policy Lead", "organisation": "UNFCCC YOUNGO — Africa Youth Mobilisation for COP", "focus": "Led the first Africa Youth Climate Action Plan, launched at COP27, and its first-year assessment at COP28, with national partners in 45 African countries." },
-    { "period": "March 2023–May 2024", "current": false, "role": "Assistant Research & Policy Analyst", "organisation": "Institute for Peace and Security Studies, Addis Ababa", "focus": "Research and policy analysis for the Africa Peace and Security Programme." },
-    { "period": "November 2022–November 2023", "current": false, "role": "Data Values Advocate", "organisation": "Global Partnership for Sustainable Development Data", "focus": "Led the Data Values Community’s consultation on the UN Global Digital Compact and championed open, responsive data systems." },
-    { "period": "From 2022", "current": false, "role": "Youth Advisory Board Member", "organisation": "The Iris Project", "focus": "Helped young people around the world apply for Iris Prize funding of up to $120,000 for nature restoration and protection." },
-    { "period": "2022", "current": false, "role": "Data Science Fellow", "organisation": "Kaduna State Bureau of Statistics · Click-On Kaduna", "focus": "Led a team of six fellows to design a data management strategy for monitoring SDG 6. Recognised among the top ten fellows." },
-    { "period": "December 2020–March 2021", "current": false, "role": "Project Manager", "organisation": "Technology for Social Development (Tech4Dev)", "focus": "Led five facilitators delivering inclusive digital literacy training to 250 people in Kaduna, including women, girls and persons with disabilities." }
-  ],
-  "consulting": [
+  "previous": [
     {
-      "client": "Intellecap Advisory Services",
-      "role": "AI and climate incubation consultant",
-      "period": "July–October 2024",
-      "body": "I advised two early-stage climate ventures in Ghana and Kenya working in agriculture and carbon accounting. I assessed their AI needs, supported the teams as they developed their technical proposals and helped them present their ideas to potential investors."
+      "organisation": "Comic Relief US",
+      "role": "Youth Advisory Council Member",
+      "period": "January 2024–December 2026",
+      "focus": "I helped design funding initiatives, assessed proposals, contributed to funding decisions and supported grantees through the Juntanza Fund and the AI for Good Challenge.",
+      "url": ""
     },
     {
-      "client": "Nigeria’s Great Green Wall Initiative",
-      "role": "Research consultant",
-      "period": "March–July 2024",
-      "body": "I co-led a governance review of Nigeria’s Great Green Wall Initiative. We mapped responsibilities, examined spending and looked at how public agencies and civil society could hold the programme accountable, then presented the findings at a validation workshop."
+      "organisation": "Climate Change AI Virtual Summer School",
+      "role": "Teaching Assistant",
+      "period": "2026",
+      "focus": "I supported participants learning to apply machine learning to climate challenges.",
+      "url": "https://www.climatechange.ai/events/summer_school2026"
+    },
+    {
+      "organisation": "The Ashley Lashley Foundation",
+      "role": "Global Coordinator, HEY Campaign",
+      "period": "July 2022–December 2025",
+      "focus": "I coordinated regional teams, programme strategy, budgets, donor reporting and support for youth-led climate and health initiatives.",
+      "url": ""
+    },
+    {
+      "organisation": "Climate Change AI",
+      "role": "Core Team Member and Africa Focal Point",
+      "period": "November 2023–November 2025",
+      "focus": "I helped design the Innovate Africa Challenge, contributed to the Summer School curriculum and co-organised research workshops on machine learning and climate change.",
+      "url": ""
+    },
+    {
+      "organisation": "EU General-Purpose AI Code of Practice",
+      "role": "Working Group 2 contributor",
+      "period": "September 2024–July 2025",
+      "focus": "I contributed to discussions on identifying and assessing systemic risks from general-purpose AI models.",
+      "url": ""
+    },
+    {
+      "organisation": "The Iris Project",
+      "role": "Founding Advisory Board Member and Grantee Mentor",
+      "period": "2022–2024",
+      "focus": "I helped shape grant selection and mentored young people developing environmental projects.",
+      "url": ""
+    },
+    {
+      "organisation": "YOUNGO, Africa Youth Mobilisation for COP",
+      "role": "Policy Lead",
+      "period": "2022–2024",
+      "focus": "I coordinated national partners across 45 African countries and helped lead development and review of the Africa Youth Climate Action Plan.",
+      "url": ""
+    },
+    {
+      "organisation": "Institute for Peace and Security Studies, Addis Ababa",
+      "role": "Assistant Research and Policy Analyst",
+      "period": "March 2023–May 2024",
+      "focus": "I analysed conflict data, reviewed policy frameworks and prepared research briefs for the Africa Peace and Security Programme.",
+      "url": ""
+    },
+    {
+      "organisation": "Global Partnership for Sustainable Development Data",
+      "role": "Data Values Advocate",
+      "period": "November 2022–November 2023",
+      "focus": "I co-led consultations on the UN Global Digital Compact and facilitated discussions on how people are represented in public data.",
+      "url": ""
+    },
+    {
+      "organisation": "Kaduna State Bureau of Statistics",
+      "role": "Data Science Fellow",
+      "period": "2022",
+      "focus": "I led a team of six fellows developing a data management strategy for tracking clean water and sanitation targets under SDG 6.",
+      "url": ""
+    },
+    {
+      "organisation": "Break Free From Plastic Awareness Initiative",
+      "role": "Community Engagement Officer",
+      "period": "January 2017–December 2021",
+      "focus": "I worked on air pollution and clean cooking in Kaduna and led production of the documentary *Air Pollution, The Silent Killer*.",
+      "url": ""
+    },
+    {
+      "organisation": "Tech4Dev",
+      "role": "Project Manager",
+      "period": "December 2020–March 2021",
+      "focus": "I led five facilitators delivering digital literacy training for 250 people in Kaduna, including women, girls and people with disabilities.",
+      "url": ""
     }
   ],
   "learning": "I see learning as part of the work. Each course has given me a tool I use with the people I work alongside.",
   "education": [
-    { "title": "B.Eng. Chemical Engineering", "institution": "Ahmadu Bello University, Zaria" }
+    {
+      "title": "B.Eng. Chemical Engineering",
+      "institution": "Ahmadu Bello University, Zaria"
+    }
   ],
   "certifications": [
-    "Data Science — Google and IBM professional certificates",
-    "AI and Digital Transformation in Government — University of Oxford Saïd Business School and UNESCO",
-    "Exercising Leadership: Foundational Principles — HarvardX",
-    "Environmental Education and Community Engagement — Cornell University",
-    "Project Management — University of Virginia, Darden School of Business",
-    "Energy Technology and Policy — The University of Texas at Austin",
-    "Solving Public Problems — New York University and The Burnes Center"
+    "AI and Digital Transformation in Government · University of Oxford, Saïd Business School and UNESCO · 2026",
+    "Data Science · Google and IBM professional certificates",
+    "Exercising Leadership: Foundational Principles · HarvardX",
+    "Environmental Education and Community Engagement · Cornell University",
+    "Project Management · University of Virginia, Darden School of Business",
+    "Energy Technology and Policy · The University of Texas at Austin",
+    "Solving Public Problems · New York University and The Burnes Center"
   ],
   "fellowships": [
     "Oxford School of Climate Change Fellowship",
@@ -74,12 +128,22 @@
     "Young African Leaders Initiative — Regional Leadership Center West Africa"
   ],
   "recognition": [
-    { "title": "SDGs Champion", "detail": "Advocate for the Sustainable Development Goals" },
-    { "title": "Top ten fellow", "detail": "Click-On Kaduna Data Science Fellowship, 2022" },
-    { "title": "Lead developer, Africa Youth Climate Action Plan", "detail": "Launched at COP27, Sharm el-Sheikh, 2022" }
+    {
+      "title": "SDGs Champion",
+      "detail": "Advocate for the Sustainable Development Goals"
+    },
+    {
+      "title": "Top ten fellow",
+      "detail": "Click-On Kaduna Data Science Fellowship, 2022"
+    },
+    {
+      "title": "Africa Youth Climate Action Plan",
+      "detail": "Policy Lead and co-author. Launched at COP27, Sharm el-Sheikh, 2022"
+    }
   ],
-  "memberships": ["Data Science Nigeria", "Climate and Sustainable Development Network", "Pan African Climate Justice Alliance"],
-  "languages": "English, Hausa and Yoruba (fluent); French and Arabic (basic)",
-  "short_bio": "Yazid Salahudeen Mikail is a Nigerian data scientist, climate and governance advocate and SDGs Champion. He is the founder and Executive Director of Nest Africa AI Innovation Lab, where he leads applied AI research and innovation to address pressing challenges across Africa and bridge the digital divide. Yazid has served with the Global Partnership for Sustainable Development Data, Climate Change AI, The Iris Project and The Ashley Lashley Foundation, and led the development of the first Africa Youth Climate Action Plan. He has facilitated youth-led trainings in more than 15 countries, trained more than 30,000 young people and spoken at high-level meetings, including at the United Nations. He trained in chemical engineering at Ahmadu Bello University, Zaria, and holds certifications from Cornell University, the University of Virginia, HarvardX, IBM and Google.",
-  "one_line_bio": "Yazid Salahudeen Mikail is a Nigerian strategy consultant, data scientist and facilitator, and the founder of Nest Africa AI Innovation Lab, working on AI, climate resilience and public policy."
+  "memberships": [
+    "Data Science Nigeria",
+    "Climate and Sustainable Development Network",
+    "Pan African Climate Justice Alliance"
+  ]
 }

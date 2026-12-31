@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { paragraphs } from "@/lib/markdown";
+import { paragraphs, renderInline } from "@/lib/markdown";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-[80rem] px-5 sm:px-8 lg:px-10 ${className}`}>{children}</div>;
@@ -33,18 +33,6 @@ export function Eyebrow({ children, light = false }: { children: ReactNode; ligh
   );
 }
 
-export function SectionHeading({ eyebrow, title, intro, id }: { eyebrow?: string; title: string; intro?: string; id?: string }) {
-  return (
-    <div className="max-w-4xl">
-      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h2 id={id} className="mt-4 text-3xl font-medium sm:text-4xl">
-        {title}
-      </h2>
-      {intro && <p className="mt-4 text-base text-ink/80">{intro}</p>}
-    </div>
-  );
-}
-
 export function Tag({ children }: { children: ReactNode }) {
   return (
     <span className="inline-block rounded-full bg-ivory/90 px-2.5 py-1 text-[0.7rem] font-semibold text-ink ring-1 ring-ink/10 backdrop-blur">
@@ -65,17 +53,47 @@ export function Paras({ text, className = "" }: { text: string; className?: stri
   );
 }
 
-export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro?: string; children?: ReactNode }) {
+/** Paragraphs that may hold inline Markdown: links, bold and italics. */
+export function RichParas({ text, className = "" }: { text: string; className?: string }) {
+  return (
+    <>
+      {paragraphs(text).map((p, i) => (
+        <p key={i} className={`rich ${className}`} dangerouslySetInnerHTML={{ __html: renderInline(p) }} />
+      ))}
+    </>
+  );
+}
+
+const TEXT_LINK = "inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-clay";
+
+/** Small arrow link. Site paths use the router; full addresses open directly. */
+export function TextLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
+  return (
+    <SmartLink href={href} className={`${TEXT_LINK} ${className}`}>
+      {children} <Arrow />
+    </SmartLink>
+  );
+}
+
+export function SmartLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
+  return href.startsWith("/") ? (
+    <Link href={href} className={className}>{children}</Link>
+  ) : (
+    <a href={href} rel="noopener noreferrer" className={className}>{children}</a>
+  );
+}
+
+export function PageHero({ eyebrow, title, intro, children }: { eyebrow?: string; title: string; intro?: string; children?: ReactNode }) {
   return (
     <section className="border-b border-line">
       <Container className="grid gap-8 pt-10 pb-10 sm:pt-14 sm:pb-12 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-10">
         <div>
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="mt-5 text-4xl font-medium sm:text-5xl lg:text-6xl">{title}</h1>
+          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+          <h1 className="text-4xl [p+&]:mt-5 font-medium sm:text-5xl lg:text-6xl">{title}</h1>
         </div>
         {(intro || children) && (
           <div className="lg:pb-2">
-            {intro && <p className="text-base text-ink/80 sm:text-lg">{intro}</p>}
+            {intro && <div className="space-y-4 text-base text-ink/80 sm:text-lg"><Paras text={intro} /></div>}
             {children}
           </div>
         )}

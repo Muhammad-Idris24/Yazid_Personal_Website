@@ -6,7 +6,7 @@ slug: katsina-field-notes
 status: published
 date: 2023-06-11
 author: Yazid S. Mikail
-topic: data-and-public-policy
+topic: "ai-data"
 excerpt: >-
   “I have never attended a capacity-building workshop that has an immediate
   impact on me like this one — it changes my perspective on different aspects,
