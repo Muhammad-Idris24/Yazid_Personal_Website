@@ -109,9 +109,9 @@ export async function socialCard({
 export function siteCard() {
   const s = getSettings();
   return socialCard({
-    eyebrow: "Strategy · Facilitation · Data science",
+    eyebrow: "AI · Climate · Facilitation",
     title: s.name,
-    tagline: "AI, climate resilience and public policy.",
+    tagline: "AI & Climate Consultant in Nigeria",
     body: s.core_statement,
   });
 }

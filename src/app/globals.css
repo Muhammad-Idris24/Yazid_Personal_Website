@@ -88,5 +88,7 @@
 .prose-article th, .prose-article td { border-bottom: 1px solid var(--color-line); padding: 0.5em; text-align: left; }
 .prose-article hr { border-color: var(--color-line); }
 
-.faq-item[open] .faq-icon { transform: rotate(45deg); }
-.faq-icon { transition: transform 0.2s ease; }
+/* Links and emphasis inside short rich text */
+.rich a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+.rich a:hover { color: var(--color-clay); }
+.rich strong { font-weight: 650; }

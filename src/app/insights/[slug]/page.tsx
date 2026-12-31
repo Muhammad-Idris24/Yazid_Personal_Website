@@ -19,10 +19,10 @@ export async function generateMetadata({ params }: PageProps<"/insights/[slug]">
   const p = getInsight((await params).slug);
   if (!p) return {};
   return withSocial({
-    title: `${p.title} — Yazid Mikail`,
+    title: `${p.title} – Yazid Mikail`,
     description: p.excerpt,
     alternates: canonical(`/insights/${p.slug}/`),
-    openGraph: { type: "article", publishedTime: p.date, authors: [p.author] },
+    openGraph: { type: "article", publishedTime: p.date, authors: p.author.split(" and ") },
     robots: p.status === "published" && !showDrafts ? undefined : { index: false, follow: false },
   }, {}, `/insights/${p.slug}`);
 }
@@ -44,8 +44,8 @@ export default async function Article({ params }: PageProps<"/insights/[slug]">)
           headline: p.title,
           datePublished: p.date,
           dateModified: p.date,
-          author: { "@type": "Person", name: p.author, url: siteUrl },
-          publisher: { "@type": "Person", name: p.author },
+          author: p.author.split(" and ").map((name) => (name.startsWith("Yazid ") ? { "@type": "Person", "@id": `${metadataBase.origin}/#person`, name, url: siteUrl } : { "@type": "Person", name })),
+          publisher: { "@type": "Person", "@id": `${metadataBase.origin}/#person`, name: s.name },
           description: p.excerpt,
           inLanguage: "en-GB",
           image: new URL(`/insights/${p.slug}/opengraph-image/`, metadataBase).toString(),
@@ -66,7 +66,7 @@ export default async function Article({ params }: PageProps<"/insights/[slug]">)
       <header className="border-b border-line">
         <Container className="pt-10 pb-14 sm:pt-14">
           <nav aria-label="Breadcrumb" className="text-xs font-semibold uppercase tracking-[0.18em] text-ink/70">
-            <Link href="/insights/" className="hover:text-accent">Insights</Link> <span aria-hidden>/</span> {TOPICS[p.topic]}
+            <Link href="/insights/" className="hover:text-accent">Insights</Link> <span aria-hidden>/</span> <Link href={`/insights/?topic=${p.topic}`} className="hover:text-accent">{TOPICS[p.topic]}</Link>
           </nav>
           <h1 className="mt-4 max-w-5xl text-3xl font-medium sm:text-4xl lg:text-5xl">{p.title}</h1>
           <p className="mt-6 text-sm text-ink/75">

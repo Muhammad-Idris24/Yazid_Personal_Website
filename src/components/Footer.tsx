@@ -1,19 +1,17 @@
 import Link from "next/link";
 import type { Settings } from "@/lib/content";
-import { getNav, UpRight } from "./Header";
+import { NAV, UpRight } from "./Header";
 import { Container } from "./ui";
 
 const MORE = [
-  { href: "/expertise/", label: "Expertise" },
+  { href: "/research/", label: "Research & Publications" },
   { href: "/organisations/", label: "Organisations" },
-  { href: "/privacy/", label: "Privacy notice" },
+  { href: "/privacy/", label: "Privacy" },
 ];
 
 const label = "font-sans text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-ivory/60";
 
 export function Footer({ settings }: { settings: Settings }) {
-  /** Footer main menu mirrors the header menu, in the same order. */
-  const PRIMARY = getNav();
   const social = [
     { href: settings.linkedin_url, label: "LinkedIn" },
     { href: settings.x_url, label: "X (Twitter)" },
@@ -21,11 +19,11 @@ export function Footer({ settings }: { settings: Settings }) {
   ].filter((x) => x.href);
   return (
     <footer className="on-dark border-t-4 border-gold bg-ink-900 text-ivory">
-      <Container className="grid gap-10 py-10 sm:grid-cols-2 md:grid-cols-4 md:py-12">
+      <Container className="grid gap-10 py-10 sm:grid-cols-2 md:grid-cols-3 md:py-12">
         <nav aria-label="Footer">
           <h2 className={label}>Menu</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
-            {PRIMARY.map((n) => (
+            {NAV.map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className="hover:text-gold">
                   {n.label}
@@ -33,17 +31,7 @@ export function Footer({ settings }: { settings: Settings }) {
               </li>
             ))}
           </ul>
-          <Link
-            href="/services/"
-            className="mt-6 inline-flex min-h-10 items-center gap-2 rounded-lg bg-gold px-4 text-sm font-semibold text-ink hover:bg-ivory"
-          >
-            Work with me <UpRight />
-          </Link>
-        </nav>
-
-        <div className="text-sm">
-          <h2 className={label}>More</h2>
-          <ul className="mt-4 space-y-2.5">
+          <ul className="mt-5 space-y-2 border-t border-ivory/15 pt-4 text-xs text-ivory/75">
             {MORE.map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className="hover:text-gold">
@@ -52,17 +40,12 @@ export function Footer({ settings }: { settings: Settings }) {
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
 
         <div className="space-y-8 text-sm">
           <div>
-            <h2 className={label}>Contact</h2>
+            <h2 className={label}>Email and social</h2>
             <ul className="mt-4 space-y-2.5">
-              <li>
-                <Link href="/contact/" className="hover:text-gold">
-                  Contact
-                </Link>
-              </li>
               {settings.email && (
                 <li>
                   <a href={`mailto:${settings.email}`} className="hover:text-gold">

@@ -1,55 +1,53 @@
 import type { Metadata } from "next";
-import { getAbout, getProjects } from "@/lib/content";
-import { contactFor } from "@/lib/enquiry";
+import { getWork } from "@/lib/content";
 import { canonical, withSocial } from "@/lib/site";
-import { Arrow, Button, Container, PageHero } from "@/components/ui";
-import { WorkCard } from "@/components/WorkCard";
+import { Arrow, Button, Container, PageHero, Paras, RichParas, SmartLink, TextLink } from "@/components/ui";
+import { JumpNav } from "@/components/JumpNav";
+import { Photo } from "@/components/Photo";
 
 export const metadata: Metadata = withSocial({
-  title: "Selected AI and Public Policy Projects — Yazid Mikail",
-  description: "Case studies on multilingual climate information, satellite crop mapping, public data governance and youth climate policy.",
+  title: "AI, Climate Policy & Enterprise Support – Yazid Mikail",
+  description: "Explore my work with iDICE, Women-in-WACREN and Intellecap, my contributions to climate policy from COP27 to COP31 and my work on public data.",
   alternates: canonical("/work/"),
 });
 
 export default function Work() {
-  const projects = getProjects();
-  const consulting = getAbout().consulting;
+  const w = getWork();
   return (
     <>
-      <PageHero
-        eyebrow="Selected work"
-        title="Past work"
-        intro="Consulting assignments, facilitation, institutional leadership and collaborative research. Each example states my role, what the wider team contributed and what came out of it."
-      />
-      <section aria-labelledby="consulting" className="border-b border-line py-12 sm:py-14">
-        <Container>
-          <h2 id="consulting" className="text-3xl font-medium sm:text-4xl">Consulting assignments</h2>
-          <p className="mt-3 max-w-2xl text-ink/80">Independent assignments, with the capacity in which I worked.</p>
-          <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl bg-line md:grid-cols-2">
-            {consulting.map((c) => (
-              <li key={c.client} className="bg-ivory p-7 sm:p-8">
-                <p className="text-sm text-ink/70">{c.period}</p>
-                <h3 className="mt-2 text-xl font-medium">{c.client}</h3>
-                <p className="mt-1 font-semibold text-accent">{c.role}</p>
-                <p className="mt-4 text-ink/85">{c.body}</p>
-              </li>
-            ))}
-          </ul>
+      <PageHero title="My work" intro={w.intro} />
+      <div className="border-b border-line bg-stone">
+        <Container className="flex flex-wrap items-center gap-x-8 gap-y-4 py-5">
+          <JumpNav label="My work by sector" items={w.sections.map((x) => ({ href: `#${x.id}`, label: x.nav }))} />
+          <TextLink href="/research/">Research & Publications</TextLink>
         </Container>
-      </section>
-      <Container className="py-12 sm:py-14">
-        <h2 className="text-3xl font-medium sm:text-4xl">Case studies</h2>
-        <p className="mt-3 max-w-2xl text-ink/80">Facilitation, institutional leadership and collaborative research, with the evidence available and what it cannot yet tell us.</p>
-        <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {projects.map((p) => (
-            <WorkCard key={p.slug} p={p} headingLevel={3} />
-          ))}
-        </div>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <Button href="/research/">Research and publications <Arrow /></Button>
-          <Button href={contactFor("advisory")} variant="outline">Discuss an assignment <Arrow /></Button>
-        </div>
-      </Container>
+      </div>
+
+      {w.sections.map((x, i) => (
+        <section key={x.id} id={x.id} aria-labelledby={`${x.id}-h`} className={`py-12 sm:py-16 ${i ? "border-t border-line" : ""} ${i % 2 ? "bg-white/40" : ""}`}>
+          <Container className="grid gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-14">
+            <div>
+              <h2 id={`${x.id}-h`} className="text-3xl font-medium sm:text-4xl">{x.title}</h2>
+              {x.intro && <div className="mt-5 space-y-4 text-ink/85"><Paras text={x.intro} /></div>}
+              {x.photo && <Photo id={x.photo} aspect="aspect-[3/2]" className="mt-7" sizes="(min-width: 1024px) 35vw, 100vw" />}
+            </div>
+            <div>
+              <ul className="divide-y divide-line border-y border-line">
+                {x.entries.map((e) => (
+                  <li key={e.title} className="py-6">
+                    <h3 className="text-lg font-medium sm:text-xl">
+                      {e.href ? <SmartLink href={e.href} className="underline decoration-accent/40 underline-offset-4 hover:text-accent hover:decoration-accent">{e.title}</SmartLink> : e.title}
+                    </h3>
+                    {e.role && <p className="mt-1.5 text-sm font-semibold text-ink/75">{e.role}</p>}
+                    <div className="mt-2 text-ink/85"><RichParas text={e.body} /></div>
+                  </li>
+                ))}
+              </ul>
+              <Button href={x.cta_href} variant="outline" className="mt-7">{x.cta} <Arrow /></Button>
+            </div>
+          </Container>
+        </section>
+      ))}
     </>
   );
 }

@@ -1,21 +1,40 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getAbout, getPhoto, getProfile, getSettings } from "@/lib/content";
-import { contactFor } from "@/lib/enquiry";
+import { getAbout, getPhoto, getProfile, getSettings, type RoleItem } from "@/lib/content";
 import { canonical, withSocial } from "@/lib/site";
-import { Arrow, Button, Container, Eyebrow, Paras } from "@/components/ui";
-import { UpRight } from "@/components/Header";
-import { Photo } from "@/components/Photo";
+import { Container, Eyebrow, Paras, RichParas, SmartLink, TextLink } from "@/components/ui";
+import { Closing } from "@/components/Closing";
 import { CopyButton } from "@/components/CopyButton";
+import { UpRight } from "@/components/Header";
+import { PersonJsonLd } from "@/components/PersonJsonLd";
+import { Photo } from "@/components/Photo";
 
 export const metadata: Metadata = withSocial({
-  title: "About Yazid Salahudeen Mikail — Strategy Consultant, Data Scientist and Founder",
-  description:
-    "Nigerian strategy consultant, data scientist and facilitator, and founder of Nest Africa AI Innovation Lab. Biography, leadership journey, consulting work, education, recognition and speaker biographies.",
+  title: "About Yazid Salahudeen Mikail – Founder of Nest Africa AI Innovation Lab",
+  description: "From community organising in Kaduna to UN climate negotiations, meet the data scientist, founder and facilitator behind Nest Africa AI Innovation Lab.",
   alternates: canonical("/about/"),
 });
 
 const h2 = "text-3xl font-medium sm:text-4xl";
+
+function Roles({ items }: { items: RoleItem[] }) {
+  return (
+    <ul className="mt-6 divide-y divide-line border-y border-ink/30">
+      {items.map((m) => (
+        <li key={m.role + m.organisation} className="grid gap-2 py-6 md:grid-cols-[13rem_1fr] md:gap-10">
+          <p className="text-sm text-ink/70 md:pt-1">{m.period}</p>
+          <div>
+            <h4 className="text-lg font-medium sm:text-xl">
+              {m.url ? <SmartLink href={m.url} className="underline decoration-accent/40 underline-offset-4 hover:text-accent">{m.organisation}</SmartLink> : m.organisation}
+            </h4>
+            <p className="mt-1 font-semibold text-ink/85">{m.role}</p>
+            <div className="mt-2 max-w-3xl text-ink/80"><RichParas text={m.focus} /></div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function About() {
   const a = getAbout();
@@ -30,121 +49,58 @@ export default function About() {
 
   return (
     <>
-      {/* HEADER */}
+      <PersonJsonLd />
       <section className="border-b border-line">
         <Container className="pt-10 pb-10 sm:pt-14 sm:pb-12">
           <Eyebrow>About</Eyebrow>
           <h1 className="mt-5 text-4xl font-medium sm:text-5xl lg:text-6xl">{s.name}</h1>
-          <p className="mt-5 max-w-2xl text-base text-ink/80 sm:text-lg">{a.positioning}</p>
+          <p className="mt-5 max-w-2xl text-base text-ink/80 sm:text-lg">{s.headline}</p>
         </Container>
       </section>
 
-      {/* BIOGRAPHY */}
-      <section aria-label="Biography" className="py-12 sm:py-14">
-        <Container className="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
-          <div className="space-y-5 text-base text-ink/90 sm:text-lg">
-            <Paras text={a.biography} />
-            <dl className="grid gap-6 border-t border-line pt-8 text-sm sm:grid-cols-3">
-              {s.location && (
-                <div><dt className="font-semibold uppercase tracking-wider text-ink/70">Based in</dt><dd className="mt-1">{s.location}</dd></div>
-              )}
-              {a.languages && (
-                <div className="sm:col-span-2"><dt className="font-semibold uppercase tracking-wider text-ink/70">Languages</dt><dd className="mt-1">{a.languages}</dd></div>
-              )}
-              {social.length > 0 && (
-                <div className="sm:col-span-3">
-                  <dt className="font-semibold uppercase tracking-wider text-ink/70">Follow</dt>
-                  <dd className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
-                    {social.map((x) => (
-                      <a key={x.href} href={x.href} rel="me noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-accent hover:text-clay">
-                        {x.label} <UpRight />
-                      </a>
-                    ))}
-                  </dd>
-                </div>
-              )}
-            </dl>
+      {/* STORY */}
+      <section aria-labelledby="story" className="py-12 sm:py-14">
+        <Container className="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-14">
+          <div>
+            <h2 id="story" className={h2}>A little about me</h2>
+            <div className="mt-6 space-y-5 text-base text-ink/90 sm:text-lg"><Paras text={a.story} /></div>
           </div>
-          <Photo id={a.portrait} caption={false} priority className="w-full max-w-md lg:justify-self-end" sizes="(min-width: 1024px) 28rem, 100vw" />
-        </Container>
-      </section>
-
-      {/* JOURNEY AND PHILOSOPHY */}
-      <section aria-labelledby="journey" className="border-t border-line py-12 sm:py-14">
-        <Container>
-          <h2 id="journey" className={h2}>My journey and philosophy</h2>
-          <ol className="mt-8 grid gap-10 md:grid-cols-3 md:gap-8">
-            {a.journey.map((j) => (
-              <li key={j.title} className="border-t-2 border-gold pt-5">
-                <p className="text-sm font-semibold text-ink/70">{j.period}</p>
-                <h3 className="mt-2 text-xl font-medium">{j.title}</h3>
-                <p className="mt-3 text-ink/80">{j.body}</p>
-              </li>
-            ))}
-          </ol>
-
-          <div className="mt-10 grid gap-8 border-t border-line pt-12 lg:grid-cols-[1fr_1.3fr] lg:gap-10">
-            <p className="font-serif text-2xl leading-snug italic sm:text-3xl">{a.belief}</p>
-            <p className="text-base text-ink/85 sm:text-lg">{a.approach}</p>
+          <div className="lg:sticky lg:top-24 lg:self-start lg:justify-self-end">
+            <Photo id={a.portrait} caption={false} priority className="w-full max-w-md" sizes="(min-width: 1024px) 28rem, 100vw" />
+            <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              {social.map((x) => (
+                <li key={x.href}>
+                  <a href={x.href} rel="me noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-accent hover:text-clay">
+                    {x.label} <UpRight />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-
-          <ul className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {a.roles.map((r) => (
-              <li key={r.title} className="border-t border-ink/40 pt-5">
-                <h3 className="text-lg font-medium">{r.title}</h3>
-                <p className="mt-2 text-sm text-ink/80">{r.body}</p>
-              </li>
-            ))}
-          </ul>
         </Container>
       </section>
 
-      {/* MILESTONES */}
-      <section aria-labelledby="milestones" className="border-t border-line bg-white/40 py-12 sm:py-14">
-        <Container>
-          <h2 id="milestones" className={h2}>Leadership journey and milestones</h2>
-          <ol className="mt-10 divide-y divide-line border-y border-ink/30">
-            {a.milestones.map((m) => (
-              <li key={m.role + m.organisation} className="grid gap-2 py-7 md:grid-cols-[13rem_1fr] md:gap-10">
-                <div>
-                  <p className="text-sm text-ink/70">{m.period}</p>
-                  {m.current && (
-                    <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-accent">
-                      <span aria-hidden className="size-1.5 rounded-full bg-accent" /> Current role
-                    </p>
-                  )}
-                </div>
-                <div>
-                  <h3 className="text-lg font-medium sm:text-xl">{m.role}</h3>
-                  <p className="mt-1 font-semibold text-ink/85">{m.organisation}</p>
-                  {m.focus && <p className="mt-2 max-w-3xl text-ink/80">{m.focus}</p>}
-                </div>
-              </li>
-            ))}
-          </ol>
+      {/* WORKING LOCATIONS */}
+      <section aria-labelledby="working" className="border-t border-line bg-stone py-12 sm:py-14">
+        <Container className="grid gap-6 lg:grid-cols-[1fr_1.6fr] lg:gap-14">
+          <h2 id="working" className={h2}>Working across borders and time zones</h2>
+          <div className="space-y-5 text-base text-ink/90 sm:text-lg"><Paras text={a.working} /></div>
         </Container>
       </section>
 
-      {/* CONSULTING ASSIGNMENTS */}
-      <section aria-labelledby="consulting" className="py-12 sm:py-14">
+      {/* ROLES */}
+      <section aria-labelledby="milestones" className="py-12 sm:py-14">
         <Container>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <h2 id="consulting" className={h2}>Consulting assignments</h2>
-              <p className="mt-3 max-w-2xl text-ink/80">Independent assignments, with the capacity in which I worked.</p>
-            </div>
-            <Button href="/services/" variant="outline">Services <Arrow /></Button>
+          <h2 id="milestones" className={h2}>Where I’ve worked</h2>
+          <h3 className="mt-8 text-2xl font-medium">What I do now</h3>
+          <Roles items={a.current} />
+          <TextLink href="/organisations/" className="mt-6">Explore the organisations I work with</TextLink>
+          <h3 className="mt-12 text-2xl font-medium">Selected previous roles</h3>
+          <Roles items={a.previous} />
+          <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <TextLink href="/work/">See my consultancy, mentorship and programme work</TextLink>
+            <CopyButton text={p.bio_100} label="Copy a speaker biography" />
           </div>
-          <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl bg-line md:grid-cols-2">
-            {a.consulting.map((c) => (
-              <li key={c.client} className="bg-ivory p-7 sm:p-8">
-                <p className="text-sm text-ink/70">{c.period}</p>
-                <h3 className="mt-2 text-xl font-medium">{c.client}</h3>
-                <p className="mt-1 font-semibold text-accent">{c.role}</p>
-                <p className="mt-4 text-ink/85">{c.body}</p>
-              </li>
-            ))}
-          </ul>
         </Container>
       </section>
 
@@ -212,61 +168,21 @@ export default function About() {
         </Container>
       </section>
 
-      {/* BIOGRAPHY FOR EVENT ORGANISERS */}
-      <section aria-labelledby="bios" className="py-12 sm:py-14">
-        <Container>
-          <h2 id="bios" className={h2}>Biography for event organisers</h2>
-          <p className="mt-3 text-ink/80">Ready-to-use text for programmes, introductions and speaker pages.</p>
-          <div className="mt-10 grid gap-10 lg:grid-cols-[16rem_1fr_1fr] lg:gap-12">
-            <Photo id="portrait-hero" caption={false} aspect="aspect-[4/5]" className="max-w-[16rem]" sizes="16rem" />
-            <div className="border-t border-ink/30 pt-5">
-              <h3 className="font-semibold text-accent">Short biography</h3>
-              <p className="mt-3 text-ink/85">{a.short_bio}</p>
-              <CopyButton text={a.short_bio} label="Copy short biography" className="mt-5" />
-            </div>
-            <div className="border-t border-ink/30 pt-5">
-              <h3 className="font-semibold text-accent">One-line biography</h3>
-              <p className="mt-3 text-ink/85">{a.one_line_bio}</p>
-              <CopyButton text={a.one_line_bio} label="Copy one-line biography" className="mt-5" />
-              {p.host_intro && (
-                <>
-                  <h3 className="mt-10 font-semibold text-accent">Host introduction</h3>
-                  <p className="mt-3 text-ink/85">{p.host_intro}</p>
-                  <CopyButton text={p.host_intro} label="Copy host introduction" className="mt-5" />
-                </>
-              )}
-            </div>
-          </div>
-          <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-line pt-8">
-            {headshot && (
-              <a href={headshot.src} download="yazid-salahudeen-mikail-headshot.jpg" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-ink px-5 text-sm font-semibold text-ivory hover:bg-accent">
-                Download headshot (JPG)
-              </a>
-            )}
-            <Link href="/speaking/#bios" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-ink/25 bg-white/60 px-5 text-sm font-semibold hover:border-ink hover:bg-white">
-              Longer biographies <Arrow />
-            </Link>
-          </div>
+      {/* FOR EVENT ORGANISERS */}
+      <section aria-label="For event organisers" className="py-12 sm:py-14">
+        <Container className="flex flex-wrap items-center gap-x-8 gap-y-4">
+          <Link href="/speaking/#bio" className="font-serif text-xl font-medium underline decoration-accent/40 underline-offset-4 hover:text-accent sm:text-2xl">
+            Speaker biographies and host introduction
+          </Link>
+          {headshot && (
+            <a href={headshot.src} download="yazid-salahudeen-mikail-headshot.jpg" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-ink/25 bg-white/60 px-5 text-sm font-semibold hover:border-ink hover:bg-white">
+              Download headshot (JPG)
+            </a>
+          )}
         </Container>
       </section>
 
-      {/* CLOSING */}
-      <section aria-labelledby="closing" className="pb-14 sm:pb-16">
-        <Container>
-        <div className="grid gap-8 rounded-2xl bg-stone px-6 py-10 sm:px-10 lg:grid-cols-[1.3fr_1fr] lg:items-end">
-          <div>
-            <h2 id="closing" className={h2}>What does your team need to agree on?</h2>
-            <p className="mt-4 max-w-2xl text-ink/85">
-              Consulting, workshops and retreats, speaking or a research collaboration: tell me what you want to achieve and I’ll suggest a format.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:justify-end">
-            <Button href={contactFor("advisory")}>Discuss an assignment <Arrow /></Button>
-            <Button href={contactFor("facilitation")} variant="outline">Plan a workshop or retreat <Arrow /></Button>
-          </div>
-        </div>
-        </Container>
-      </section>
+      <Closing />
     </>
   );
 }

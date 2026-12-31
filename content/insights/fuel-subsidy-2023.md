@@ -6,7 +6,7 @@ slug: fuel-subsidy-2023
 status: published
 date: 2023-06-03
 author: Yazid S. Mikail
-topic: data-and-public-policy
+topic: "climate"
 excerpt: >-
   Fuel subsidy removal has been a topic of intense debate in Nigeria for many
   years, and its implications extend beyond economic considerations to encompass

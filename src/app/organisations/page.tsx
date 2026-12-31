@@ -7,49 +7,40 @@ import { contactFor } from "@/lib/enquiry";
 import { Photo } from "@/components/Photo";
 
 export const metadata: Metadata = withSocial({
-  title: "Nest Africa and Ripple Green — Yazid Mikail",
-  description: "Nest Africa AI Innovation Lab, Nest Africa AI Consult and Ripple Green Integrated Limited: which organisation to contact.",
+  title: "Nest Africa and Ripple Green – Yazid Mikail",
+  description: "Find the right team for research partnerships, specialist consulting, climate innovation, technology and geospatial services.",
   alternates: canonical("/organisations/"),
 });
 
 export default function Organisations() {
-  const orgs = getOrganisations();
   return (
     <>
       <PageHero
-        eyebrow="Organisations"
-        title="Find the right organisation"
-        intro="Each organisation has a different remit. Use the notes below to choose where to start; if you are unsure, ask me for an introduction."
+        eyebrow="About"
+        title="Organisations I work through"
+        intro="If you’d like to work with me directly, send me a note. If you need an institutional partner or a team of specialists, here’s where to start."
       />
-      <Container className="space-y-6 py-14">
-        {orgs.map((o, i) => (
-          <article key={o.name} className="grid gap-8 rounded-2xl bg-stone p-8 lg:grid-cols-[1fr_1.5fr] lg:p-12">
-            <div>
-              <span aria-hidden className="font-serif text-4xl font-medium text-accent">0{i + 1}</span>
-              <h2 className="mt-3 text-2xl font-medium">{o.name}</h2>
-              <p className="mt-2 text-sm font-semibold uppercase tracking-wider text-ink/70">{o.kind}</p>
-              <p className="mt-4 font-semibold text-accent">{[o.role, o.period].filter(Boolean).join(" · ")}</p>
-              {o.photo && <Photo id={o.photo} aspect="aspect-[3/2]" className="mt-6 max-w-sm" sizes="(min-width: 1024px) 24rem, 100vw" />}
-              {o.website && (
-                <a href={o.website} rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold underline">
-                  Visit website <UpRight />
-                </a>
-              )}
-            </div>
-            <div className="space-y-4 text-base text-ink/85">
-              <p>{o.summary}</p>
-              {o.detail && <p>{o.detail}</p>}
-              {o.who_should_contact && (
-                <p className="border-l-4 border-gold pl-4 text-base">
-                  <span className="font-semibold">Who should get in touch: </span>
-                  {o.who_should_contact}
-                </p>
-              )}
-            </div>
-          </article>
-        ))}
-        <div className="pt-6">
-          <Button href={contactFor("company")}>Request a team proposal or introduction <Arrow /></Button>
+      <Container className="py-12 sm:py-16">
+        <ul className="divide-y divide-line border-y border-line">
+          {getOrganisations().map((o) => (
+            <li key={o.name} className="grid gap-6 py-9 sm:py-10 lg:grid-cols-[1.6fr_1fr] lg:items-center lg:gap-14">
+              <div>
+                <h2 className="text-2xl font-medium sm:text-3xl">{o.name}</h2>
+                {o.role && <p className="mt-2 text-sm font-semibold text-ink/75">{[o.role, o.period].filter(Boolean).join(" · ")}</p>}
+                <p className="mt-4 max-w-2xl text-ink/85 sm:text-lg">{o.summary}</p>
+                {o.website && (
+                  <a href={o.website} rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent underline underline-offset-4 hover:text-clay">
+                    Visit {o.name} <UpRight />
+                  </a>
+                )}
+              </div>
+              {o.photo && <Photo id={o.photo} caption={false} aspect="aspect-[3/2]" className="max-w-md" sizes="(min-width: 1024px) 28rem, 100vw" />}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <Button href="/contact/">Send me a note <Arrow /></Button>
+          <Button href={contactFor("company")} variant="outline">Request a team proposal or introduction <Arrow /></Button>
         </div>
       </Container>
     </>

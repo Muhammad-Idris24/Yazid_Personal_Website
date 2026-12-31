@@ -4,7 +4,7 @@ slug: youth-voices-cop27
 status: published
 date: 2022-01-22
 author: Yazid S. Mikail
-topic: climate-intelligence
+topic: "climate"
 excerpt: >-
   COP27 is Africa’s COP. It must include young people in spaces that address
   Africa’s climate challenges. 60% of Africans are under 25, and more than a

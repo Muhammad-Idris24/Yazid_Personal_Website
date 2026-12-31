@@ -6,7 +6,7 @@ slug: bonn-cop29
 status: published
 date: 2024-06-28
 author: Yazid S. Mikail
-topic: climate-intelligence
+topic: "climate"
 excerpt: >-
   June 1st, 13:43 PM, I arrived in Bonn, Germany – the United Nations Framework
   Convention on Climate Change’s (UNFCCC) secretariat – with high anticipation

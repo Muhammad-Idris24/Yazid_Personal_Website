@@ -1,5 +1,7 @@
 # Website Content — Yazid Salahudeen Mikail
 
+> **Superseded (31 Dec 2026).** This is the original copy inventory, kept for history. The live copy is in `content/`, following the owner's comments for the January 2027 launch. Do not copy text from here back to the site: the childhood flood reference and the longer biographies were removed at the owner's request.
+
 **Confirmed headline:** Data Scientist, AI for Good & Policy Innovation Professional  
 **Core statement:** I help teams test AI before people have to rely on it.  
 **Supporting descriptor:** Applied AI, climate intelligence and public policy.  

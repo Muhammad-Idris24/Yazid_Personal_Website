@@ -3,14 +3,14 @@ import Link from "next/link";
 import { Arrow, Button, Container, Eyebrow } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Page not found — Yazid Mikail",
+  title: "Page not found – Yazid Mikail",
   robots: { index: false, follow: true },
 };
 
 const LINKS = [
-  { href: "/work/", label: "Case studies" },
+  { href: "/work/", label: "My Work" },
   { href: "/insights/", label: "Insights" },
-  { href: "/speaking/", label: "Speaking" },
+  { href: "/speaking/", label: "Speaking & Facilitation" },
   { href: "/contact/", label: "Contact" },
 ];
 

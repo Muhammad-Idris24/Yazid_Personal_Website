@@ -1,22 +1,17 @@
 import Link from "next/link";
 import { Container } from "./ui";
 import { NavLinks } from "./NavLinks";
-import { getAllInsights } from "@/lib/content";
 
-/** Main menu. Insights appears only once an article is published, so no empty page sits in the menu. */
-export function getNav() {
-  const hasInsights = getAllInsights().length > 0;
-  return [
-    { href: "/", label: "Home" },
-    { href: "/services/", label: "Services" },
-    { href: "/work/", label: "Work" },
-    { href: "/about/", label: "About" },
-    { href: "/speaking/", label: "Speaking" },
-    { href: "/research/", label: "Research" },
-    ...(hasInsights ? [{ href: "/insights/", label: "Insights" }] : []),
-    { href: "/contact/", label: "Contact" },
-  ];
-}
+/** Main menu, in the same order on desktop, mobile and footer. Contact, the last item, is styled as a button. */
+export const NAV = [
+  { href: "/", label: "Home" },
+  { href: "/about/", label: "About", also: ["/organisations/"] },
+  { href: "/work/", label: "My Work", also: ["/research/"] },
+  { href: "/services/", label: "Services" },
+  { href: "/speaking/", label: "Speaking & Facilitation" },
+  { href: "/insights/", label: "Insights" },
+  { href: "/contact/", label: "Contact" },
+];
 
 export function UpRight() {
   return (
@@ -28,7 +23,6 @@ export function UpRight() {
 
 export function Header({ name }: { name: string }) {
   const words = name.split(" ");
-  const NAV = getNav();
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ivory/90 backdrop-blur-md supports-[backdrop-filter]:bg-ivory/80">
       <Container className="flex h-18 items-center justify-between gap-6">
@@ -39,21 +33,14 @@ export function Header({ name }: { name: string }) {
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-5 text-sm xl:gap-6">
+          <ul className="flex items-center gap-5 text-sm whitespace-nowrap xl:gap-7">
             <NavLinks items={NAV} variant="desktop" />
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Link
-            href="/services/"
-            className="hidden min-h-11 shrink-0 items-center gap-2 rounded-lg bg-ink px-4 text-sm font-semibold whitespace-nowrap text-ivory hover:bg-accent sm:inline-flex"
-          >
-            Work with me <UpRight />
-          </Link>
-
+        <div className="lg:hidden">
           {/* No-JS mobile menu */}
-          <details className="group lg:hidden">
+          <details className="group">
             <summary className="grid size-11 place-items-center rounded-lg border border-ink/20" aria-label="Open menu">
               <svg aria-hidden width="20" height="20" viewBox="0 0 20 20" fill="none" className="group-open:hidden">
                 <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" strokeWidth="1.6" />
@@ -66,11 +53,6 @@ export function Header({ name }: { name: string }) {
               <Container>
                 <ul className="flex flex-col py-3 text-base font-medium">
                   <NavLinks items={NAV} variant="mobile" />
-                  <li className="pt-3">
-                    <Link href="/services/" className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-ivory">
-                      Work with me <UpRight />
-                    </Link>
-                  </li>
                 </ul>
               </Container>
             </nav>

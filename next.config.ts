@@ -15,13 +15,19 @@ function legacyPostRedirects() {
     .filter((f) => f.endsWith(".md"))
     .flatMap((f) => {
       const { data } = matter(fs.readFileSync(path.join(dir, f), "utf8"));
-      if (!data.legacy || !data.legacy_url) return [];
+      // A retired duplicate sends both its addresses to the version that was kept.
+      const target = data.redirect_to || data.slug;
+      const published = data.status === "published" || Boolean(data.redirect_to);
+      const moved = data.redirect_to
+        ? [{ source: `/insights/${data.slug}`, destination: `/insights/${target}/`, permanent: true }]
+        : [];
+      if (!data.legacy || !data.legacy_url) return moved;
       const oldPath = new URL(data.legacy_url).pathname; // e.g. /some-old-slug/
-      const published = data.status === "published";
       return [
+        ...moved,
         {
           source: oldPath.replace(/\/$/, ""),
-          destination: published ? `/insights/${data.slug}/` : "/insights/",
+          destination: published ? `/insights/${target}/` : "/insights/",
           permanent: published,
         },
       ];
@@ -61,6 +67,7 @@ const nextConfig: NextConfig = {
       ...primaryDomainRedirects(),
       { source: "/service", destination: "/services/", permanent: true },
       { source: "/advisory", destination: "/services/", permanent: true },
+      { source: "/expertise", destination: "/services/", permanent: true },
       { source: "/now", destination: "/about/#milestones", permanent: true },
       { source: "/latest-news", destination: "/insights/", permanent: true },
       { source: "/latest-news/page/:n", destination: "/insights/", permanent: true },

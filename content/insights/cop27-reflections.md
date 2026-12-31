@@ -4,7 +4,7 @@ slug: cop27-reflections
 status: published
 date: 2023-01-04
 author: Yazid S. Mikail
-topic: climate-intelligence
+topic: "climate"
 excerpt: >-
   I landed at Sharm El-Sheik at about 2 a.m. and took a free shuttle bus
   provided by the conference organisers from the airport to the hotel where I

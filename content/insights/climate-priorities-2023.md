@@ -3,8 +3,8 @@ title: "A call for action: What Nigeria’s President-elect must do on climate c
 slug: climate-priorities-2023
 status: published
 date: 2023-03-28
-author: Yazid S. Mikail
-topic: data-and-public-policy
+author: "Yazid S. Mikail and Ibrahim M. S."
+topic: "climate"
 excerpt: >-
   In 2022, Nigeria experienced devastating floods in several parts of the
   country, affecting millions of people and causing significant damage to

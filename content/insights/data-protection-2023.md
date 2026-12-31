@@ -6,7 +6,7 @@ slug: data-protection-2023
 status: published
 date: 2023-06-20
 author: Yazid S. Mikail
-topic: data-and-public-policy
+topic: "ai-data"
 excerpt: >-
   In an era where personal data has become a valuable commodity and digital
   interactions permeate every aspect of our lives, safeguarding privacy has

@@ -43,3 +43,10 @@ The 50-page blueprint recommends WordPress. The owner explicitly selected the Ya
 - Visual direction revised (23 Dec 2026): owner-supplied "Founderly" reference — light editorial layout, rounded photo hero with gradient fade, "currently leading" overlay card, name-only affiliation strip (no logos), stats + about block, dark footer. Sentence-case serif headings replace uppercase.
 - Hero portrait: owner supplied the photograph in chat and asked for it as the hero image (`public/uploads/yazid-salahudeen-mikail.jpg`, 864×1080, 71 KB). Photographer credit and usage rights still to be recorded.
 - Footer menu mirrors the header menu (Home + the five header items + Work with me); secondary links (Research, Advisory, Organisations) grouped under "More".
+
+## January 2027 launch comments (31 Dec 2026, owner document)
+- Menu order everywhere: Home, About, My Work, Services, Speaking & Facilitation, Insights, Contact (button). "Work with me" removed. Research, Organisations and Privacy sit in the footer.
+- `/expertise/` retired and redirected to `/services/`.
+- "10 years in international development" replaces "seven years". It never describes AI experience.
+- The 20 and 28 March 2023 climate articles are one piece: the 28 March version stays with both authors credited, and the other redirects to it.
+- Ripple Green link stays `https://ripplegreenltd.com/`; the owner is renewing the domain.

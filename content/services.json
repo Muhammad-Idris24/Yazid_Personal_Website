@@ -1,32 +1,77 @@
 {
-  "intro": "I advise public institutions, development organisations and founders on AI, climate resilience and public policy. I also lead workshops and strategy retreats where teams decide what to pursue, what to stop and who will take responsibility.",
+  "intro": "Some people come to me with a detailed brief. Others come with a question they’ve been going back and forth on for months. Either is a good place to start.",
   "services": [
     {
-      "id": "strategy",
-      "title": "Organisational strategy",
-      "body": "I help leadership teams agree priorities, assign responsibility and set milestones for the next 90 days.",
-      "example": "At the Kaduna State Bureau of Statistics, I led a team of six fellows to design a data management strategy for tracking progress on clean water and sanitation (SDG 6).",
-      "cta": "Explore strategy support",
-      "type": "advisory"
+      "id": "ai",
+      "nav": "AI for impact and operations",
+      "title": "AI strategy and practical training for impact organisations",
+      "body": "A programme team might ask, “Can AI help us understand what people are saying in thousands of survey responses?” An operations team might ask, “Can we spend less time preparing the same monthly report?” I help organisations answer both questions.\n\n**For your programmes**, we’ll identify where AI could improve a service, make information more accessible or help you understand whether an intervention is working.\n\n**For your internal workflows**, we’ll look at the tasks staff repeat, what information they handle and where mistakes would matter. We can test one workflow together using sample or appropriately anonymised material.",
+      "takeaway": "A shortlist of useful applications, a pilot your team can run, the checks people need to make and a way to measure time, quality and risk against your current approach. If a simpler change would do the job, I’ll say so.",
+      "question": "Is a model useful for this task?",
+      "cta": "Discuss an AI assessment or team workshop",
+      "cta_href": "/contact/?type=advisory&topic=ai",
+      "more": "See the education workshop",
+      "more_href": "/speaking/#education",
+      "home_title": "You want to put AI to work",
+      "home_body": "Bring me a task your team struggles with, whether that’s making sense of field reports or answering the same questions from hundreds of people. We’ll work through what AI could help with, what needs human judgement and how to test the difference.",
+      "home_cta": "Explore AI advisory and training"
     },
     {
-      "id": "workshops",
-      "title": "Workshops and retreats",
-      "body": "I design and facilitate working sessions around a decision your team needs to make together.",
-      "example": "In Katsina, I facilitated a workshop where more than 30 public officials, young people, community leaders and disability representatives developed a shared advocacy strategy for public data.",
-      "cta": "Plan a session",
-      "type": "facilitation"
+      "id": "climate",
+      "nav": "Climate and SDGs",
+      "title": "Climate policy, governance and SDG alignment",
+      "body": "What happens to your health programme when flooding cuts people off from a clinic? How does a change in the rainy season affect a livelihoods project? These are useful starting points for a climate strategy.\n\nI work with NGOs, public institutions and development partners to assess climate risks, review policies and align programmes with national climate commitments, including Nationally Determined Contributions (NDCs), and relevant SDG targets.",
+      "takeaway": "A map of risks and policy commitments, proposed changes to the programme and indicators you can use to track progress.",
+      "question": "Can someone act on the information?",
+      "cta": "Discuss a programme or policy review",
+      "cta_href": "/contact/?type=advisory&topic=climate",
+      "more": "See my climate policy work",
+      "more_href": "/work/#climate",
+      "home_title": "You want to understand what climate change means for your programmes",
+      "home_body": "You may already work in health, education or livelihoods. Let’s look at how rising temperatures, flooding or unreliable rainfall affect the people you serve and what needs to change in your programme.",
+      "home_cta": "Explore climate policy and SDG support"
     },
     {
-      "id": "advice",
-      "title": "AI, climate and policy advice",
-      "body": "I assess proposals, examine data and turn technical findings into practical options for your team.",
-      "example": "For Intellecap Advisory Services, I assessed the AI needs of two climate ventures in Ghana and Kenya and helped their teams explain their solutions to potential investors.",
-      "cta": "Discuss a brief",
-      "type": "advisory"
+      "id": "retreats",
+      "nav": "Strategy and retreats",
+      "title": "Organisational strategy, leadership retreats and workshops",
+      "body": "One of the hardest things about running an organisation is deciding which good ideas to turn down. Sometimes it helps to have someone outside the team lead that conversation.\n\nBefore a retreat, I review your plans and speak with the people responsible for delivery. In the room, I make space for disagreement and help the team decide what to continue, pause or change.",
+      "takeaway": "A record of decisions, named leads and a 90-day action plan. We can also schedule a follow-up after 30 days to work through anything that has stalled.",
+      "after": "I also facilitate stakeholder consultations, board sessions and practical team training.",
+      "question": "",
+      "cta": "Plan a workshop or retreat",
+      "cta_href": "/contact/?type=facilitation",
+      "more": "See previous sessions",
+      "more_href": "/speaking/#workshops",
+      "home_title": "Your team needs to agree on a direction",
+      "home_body": "I work with leadership teams, boards and partners to make difficult choices together. We’ll agree what to prioritise, who will lead and what progress should look like in 90 days.",
+      "home_cta": "Plan a strategy retreat"
+    },
+    {
+      "id": "enterprise",
+      "nav": "Enterprise support",
+      "title": "Founder mentorship and enterprise support",
+      "body": "I work with accelerators, innovation hubs and funders to support founders through practical clinics and one-to-one mentoring. We can focus on customer evidence, prototype testing, AI feasibility, funding applications or investor presentations.",
+      "takeaway": "A clinic designed around your cohort, individual feedback or a set of next steps for each venture, depending on the brief.",
+      "question": "What should a team be able to do by the end of a programme?",
+      "cta": "Discuss a cohort or mentoring assignment",
+      "cta_href": "/contact/?type=advisory&topic=enterprise",
+      "more": "See iDICE, WACREN and Intellecap",
+      "more_href": "/work/#enterprise"
+    },
+    {
+      "id": "research",
+      "nav": "Research and grant review",
+      "title": "Research, evaluation and grant review",
+      "body": "I help teams answer a specific question before they invest, renew a grant or expand a programme. I can review the evidence, assess a technical proposal, design an evaluation or support an independent selection panel.",
+      "takeaway": "A decision brief, evaluation plan or documented assessment against agreed criteria. For grant reviews, we’ll agree confidentiality and conflict-of-interest arrangements before I see the applications.",
+      "question": "Who has a say when data is collected or used?",
+      "cta": "Discuss a research or review brief",
+      "cta_href": "/contact/?type=advisory&topic=research",
+      "more": "See my grantmaking experience",
+      "more_href": "/work/#funding"
     }
   ],
-  "retreat_intro": "When a team has more priorities than time or money, the hardest part of planning is agreeing what can wait. I design sessions around decisions your team needs to make. We review the evidence, hear where people disagree and record what the team agrees to do.",
   "formats": [
     { "format": "Leadership retreat", "when": "You are preparing an annual plan, changing direction or deciding which programmes to continue.", "output": "Agreed priorities, a list of activities to pause and a 90-day plan with named leads." },
     { "format": "Stakeholder workshop", "when": "Public officials, partners and communities see different parts of a problem and need a shared position.", "output": "A record of agreement and disagreement, recommendations and follow-up actions." },
@@ -39,11 +84,5 @@
   ],
   "question": "If the person who usually makes this happen were away for a month, what would stop working?",
   "question_note": "The answer often reveals where a team needs clearer roles, a shared process or permission to make a decision.",
-  "faq": [
-    { "question": "How can we start working together?", "answer": "Tell me the decision, deadline and who will use the result. I’ll suggest a format, from a short review to a defined advisory assignment or a facilitated retreat. We agree scope and responsibility before work begins." },
-    { "question": "What if the work needs a full delivery team?", "answer": "If the work needs several specialists or a structured programme, we can discuss an introduction to Nest Africa AI Consult." },
-    { "question": "Do you facilitate online as well as in person?", "answer": "Yes. Share the group size, dates, time zone and whether you have a venue in mind, and I’ll suggest a format that fits." },
-    { "question": "Which languages do you work in?", "answer": "I work in English, Hausa and Yoruba." },
-    { "question": "Do you consider board or committee invitations?", "answer": "I consider board and committee invitations where the remit and time commitment are clear. Share the mandate, term and expected time." }
-  ]
+  "fees": "I quote for each assignment. Tell me what you need, who’s involved, your timing and what you’d like to receive. A budget range is helpful if you have one. I’ll suggest an approach, scope and fee before we start.\n\nIf you need ongoing support, we can agree a monthly advisory arrangement with a clear time commitment and review date."
 }

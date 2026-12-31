@@ -17,7 +17,10 @@ const dateStr = z.preprocess(
   z.string().regex(/^\d{4}-\d{2}-\d{2}/),
 );
 const precision = z.enum(["day", "month", "year"]).default("day");
-const source = z.object({ label: z.string(), url: z.string().url().optional().or(z.literal("")) });
+/** A full https:// address, or a path on this site such as /speaking/#gallery. */
+const linkTo = z.string().regex(/^(https:\/\/\S+|\/\S*)$/);
+const linkOrEmpty = linkTo.or(z.literal("")).default("");
+const source = z.object({ label: z.string(), url: linkOrEmpty });
 
 /** Public builds show only published records; dev/preview also shows draft and reviewed. */
 export function isVisible(s: (typeof STATUSES)[number]) {
@@ -54,7 +57,6 @@ const settingsSchema = z.object({
   short_name: z.string(),
   headline: z.string(),
   core_statement: z.string(),
-  descriptor: str,
   location: str,
   show_location: z.boolean().default(false),
   working_languages: str,
@@ -70,22 +72,10 @@ export type Settings = z.infer<typeof settingsSchema>;
 export const getSettings = () => readJson("settings.json", settingsSchema);
 
 const profileSchema = z.object({
-  about_intro: str,
-  flood_story: str,
-  flood_story_approved: z.boolean().default(false),
-  training: str,
-  where_i_started: str,
-  current_work: str,
-  what_i_want_to_build: str,
-  hobbies: str,
-  hobbies_approved: z.boolean().default(false),
-  bio_50: str,
-  bio_100: str,
-  bio_150: str,
-  bio_250: str,
-  host_intro: str,
+  bio_50: z.string(),
+  bio_100: z.string(),
+  host_intro: z.string(),
   byline: str,
-  education: str,
 });
 const photoSchema = z.object({
   id: z.string().min(1),
@@ -109,77 +99,98 @@ export function getPhoto(id: string | undefined): Photo | undefined {
 export const getProfile = () => readJson("profile.json", profileSchema);
 
 const homeSchema = z.object({
-  hero_intro: z.string(),
-  hero_identity: str,
-  hero_credentials: str,
-  feature_question: str,
-  feature_body: str,
-  work_with_me: str,
-  organisations_intro: str,
-  faq: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
+  greeting: z.string(),
+  role_line: z.string(),
+  intro: z.string(),
+  experience: z.array(z.object({ figure: z.string(), label: z.string() })),
+  examples: z.array(z.object({ title: z.string(), body: z.string(), href: linkTo, photo: str })),
+  personal_title: z.string(),
+  personal_body: z.string(),
+  closing_title: z.string(),
+  closing_body: z.string(),
 });
 export const getHome = () => readJson("home.json", homeSchema);
 
-export const getExpertise = () =>
-  readJson(
-    "expertise.json",
-    z.object({
-      intro: str,
-      areas: z.array(z.object({ title: z.string(), question: str, body: str, related_case: str })),
-      open_questions: str,
-    }),
-  );
-
-export const getAdvisory = () =>
-  readJson(
-    "advisory.json",
-    z.object({
-      intro: str,
-      services: z.array(z.object({ title: z.string(), body: str, outputs: str })),
-      how_we_work: str,
-    }),
-  );
-
-
-const faqItems = z.array(z.object({ question: z.string(), answer: z.string() })).default([]);
+const roleItem = z.object({ organisation: z.string(), role: z.string(), period: z.string(), focus: str, url: linkOrEmpty });
+export type RoleItem = z.infer<typeof roleItem>;
 
 export const getAbout = () =>
   readJson(
     "about.json",
     z.object({
-      positioning: str,
-      biography: z.string(),
+      story: z.string(),
       portrait: z.string(),
-      journey: z.array(z.object({ period: z.string(), title: z.string(), body: z.string() })),
-      belief: str,
-      approach: str,
-      roles: z.array(z.object({ title: z.string(), body: z.string() })),
-      milestones: z.array(z.object({ period: z.string(), current: z.boolean().default(false), role: z.string(), organisation: z.string(), focus: str })),
-      consulting: z.array(z.object({ client: z.string(), role: z.string(), period: str, body: z.string() })),
+      working: z.string(),
+      current: z.array(roleItem),
+      previous: z.array(roleItem),
       learning: str,
       education: z.array(z.object({ title: z.string(), institution: z.string() })),
       certifications: z.array(z.string()),
       fellowships: z.array(z.string()),
       recognition: z.array(z.object({ title: z.string(), detail: str })),
       memberships: z.array(z.string()),
-      languages: str,
-      short_bio: z.string(),
-      one_line_bio: z.string(),
     }),
   );
 
+/** The home_* fields are the homepage cards, so each preview and its full entry share one record. */
 export const getServices = () =>
   readJson(
     "services.json",
     z.object({
       intro: z.string(),
-      services: z.array(z.object({ id: z.string(), title: z.string(), body: z.string(), example: str, cta: z.string(), type: z.string() })),
-      retreat_intro: str,
+      services: z.array(
+        z.object({
+          id: z.string(),
+          nav: z.string(),
+          title: z.string(),
+          body: z.string(),
+          takeaway: z.string(),
+          after: str,
+          question: str,
+          cta: z.string(),
+          cta_href: linkTo,
+          more: str,
+          more_href: linkOrEmpty,
+          home_title: str,
+          home_body: str,
+          home_cta: str,
+        }),
+      ),
       formats: z.array(z.object({ format: z.string(), when: z.string(), output: z.string() })),
       process: z.array(z.object({ step: z.string(), body: z.string() })),
       question: str,
       question_note: str,
-      faq: faqItems,
+      fees: z.string(),
+    }),
+  );
+
+export const getWork = () =>
+  readJson(
+    "work.json",
+    z.object({
+      intro: z.string(),
+      sections: z.array(
+        z.object({
+          id: z.string(),
+          nav: z.string(),
+          title: z.string(),
+          intro: str,
+          photo: str,
+          entries: z.array(z.object({ title: z.string(), href: linkOrEmpty, role: str, body: z.string() })),
+          cta: z.string(),
+          cta_href: linkTo,
+        }),
+      ),
+    }),
+  );
+
+export const getSpeaking = () =>
+  readJson(
+    "speaking.json",
+    z.object({
+      intro: z.string(),
+      topics: z.array(z.object({ title: z.string(), body: z.string() })),
+      formats: z.string(),
     }),
   );
 
@@ -188,11 +199,23 @@ export const getServices = () =>
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 
 export const TOPICS = {
-  "ai-in-practice": "AI in practice",
-  "climate-intelligence": "Climate intelligence",
-  "data-and-public-policy": "Data and public policy",
-  "building-institutions": "Building institutions",
+  people: "People & everyday life",
+  leadership: "Leadership",
+  "ai-data": "AI & data",
+  climate: "Climate & policy",
 } as const;
+export type Topic = keyof typeof TOPICS;
+const topic = z.enum(Object.keys(TOPICS) as [Topic, ...Topic[]]);
+
+/** Insights page introduction, and writing published elsewhere that is listed with a link. */
+export const getNotebook = () =>
+  readJson(
+    "notebook.json",
+    z.object({
+      intro: z.string(),
+      linked: z.array(z.object({ title: z.string(), teaser: str, url: z.string().url(), topic, year: str })).default([]),
+    }),
+  );
 
 const insightSchema = z.object({
   title: z.string(),
@@ -200,7 +223,11 @@ const insightSchema = z.object({
   status,
   date: dateStr,
   author: z.string(),
-  topic: z.enum(Object.keys(TOPICS) as [keyof typeof TOPICS, ...(keyof typeof TOPICS)[]]),
+  topic,
+  /** Holds the lead position on Home and Insights, whatever its date. */
+  pinned: z.boolean().default(false),
+  /** Slug of the article that replaces a retired one; next.config.ts builds the redirect. */
+  redirect_to: str,
   excerpt: z.string(),
   related_case: str,
   cover: str,
@@ -215,7 +242,7 @@ export type Insight = z.infer<typeof insightSchema> & { body: string };
 export function getAllInsights({ includeHidden = false } = {}) {
   return readCollection("insights", insightSchema)
     .filter((i) => includeHidden || isVisible(i.status))
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.date.localeCompare(a.date));
 }
 export const getInsight = (s: string) => getAllInsights().find((i) => i.slug === s);
 
@@ -247,6 +274,7 @@ const projectSchema = z.object({
     .default([]),
   sources: z.array(source).default([]),
   enquiry_type: str,
+  enquiry_topic: str,
 });
 export type Project = z.infer<typeof projectSchema> & { body: string };
 
@@ -261,6 +289,7 @@ const researchSchema = z.object({
   title: z.string(),
   status,
   kind: z.enum(["co-authored", "institutional"]),
+  type: str,
   authors: z.string(),
   date: dateStr,
   date_precision: precision,
@@ -285,9 +314,16 @@ export const ENGAGEMENT_LABELS = {
   published: "Published",
 } as const;
 
+export const EVENT_SECTIONS = ["none", "talks", "workshops", "invited", "media"] as const;
+
 const eventSchema = z.object({
   title: z.string(),
   status,
+  /** Which list on the Speaking page the row belongs to. */
+  section: z.enum(EVENT_SECTIONS).default("none"),
+  order: z.number().default(99),
+  /** Id for direct links, e.g. /speaking/#cop30 */
+  anchor: str,
   date: dateStr,
   date_precision: precision,
   kind: z.enum(["speaking", "facilitation", "teaching", "attendance", "media"]),
@@ -296,19 +332,25 @@ const eventSchema = z.object({
   topic: str,
   location: str,
   host: str,
-  source_url: z.string().url().or(z.literal("")).default(""),
+  source_url: linkOrEmpty,
+  links: z.array(z.object({ label: z.string(), url: linkTo })).default([]),
+  /** Homepage wording; a row with a home_title appears in the homepage preview. */
+  home_title: str,
+  home_note: str,
 });
+export type Event = z.infer<typeof eventSchema> & { body: string; file: string };
 export const getEvents = () =>
   readCollection("events", eventSchema)
     .map((e) => {
       // Guardrail: an event cannot go public until its engagement status and role are confirmed.
-      if (e.status === "published" && (e.engagement_status === "to-confirm" || !e.role || !e.source_url)) {
+      const needsRole = e.section === "talks" || e.section === "workshops";
+      if (e.status === "published" && (e.engagement_status === "to-confirm" || (needsRole && !e.role) || !e.source_url)) {
         throw new Error(`content/events/${e.file}: published events need a confirmed engagement status, role and source link`);
       }
       return e;
     })
     .filter((e) => isVisible(e.status))
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .sort((a, b) => a.order - b.order);
 
 export const EXPERIENCE_TYPES = {
   employment: "Roles",
