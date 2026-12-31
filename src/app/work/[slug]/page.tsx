@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   if (!p) return {};
   return withSocial({
     title: `${p.title} — Yazid Mikail`,
-    description: p.lede,
+    description: p.card_summary || p.lede,
     alternates: canonical(`/work/${p.slug}/`),
     robots: p.status === "published" && !showDrafts ? undefined : { index: false, follow: false },
   }, {}, `/work/${p.slug}`);
@@ -59,10 +59,10 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
               "@type": "CreativeWork",
               name: p.title,
               headline: p.title,
-              description: p.lede,
+              description: p.card_summary || p.lede,
               url: new URL(`/work/${p.slug}/`, metadataBase).toString(),
               image: new URL(`/work/${p.slug}/opengraph-image/`, metadataBase).toString(),
-              creator: { "@type": "Person", name: "Yazid Salahudeen Mikail" },
+              creator: { "@type": "Person", "@id": `${metadataBase.origin}/#person`, name: "Yazid Salahudeen Mikail" },
               ...(p.website ? { sameAs: p.website } : {}),
               ...(p.location ? { spatialCoverage: p.location } : {}),
               keywords: p.tags.join(", "),

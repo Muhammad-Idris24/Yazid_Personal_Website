@@ -102,4 +102,4 @@ Exact CV email + inbox; verified LinkedIn URL; Nest Lab public title; Consult ti
 2. Owner reviews drafts in a preview build; flip approved records to `published` in Pages CMS.
 3. Run Lighthouse/axe + manual a11y; trim JS if needed.
 4. Configure contact after approval; finish privacy notice; test all 8 categories end to end.
-5. Confirm domain → set `NEXT_PUBLIC_SITE_URL`, then `SITE_INDEXABLE=true` at launch.
+5. Domain confirmed (31 Dec 2026): `https://www.yazidsmikail.com` is fixed in `src/lib/site.ts` and `next.config.ts`; `NEXT_PUBLIC_SITE_URL` is no longer used. Production is indexable unless `SITE_INDEXABLE=false`. This replaces the earlier domain and indexing notes above.

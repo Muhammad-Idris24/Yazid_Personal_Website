@@ -377,7 +377,7 @@ Require name, valid reply email, category and message (max 3,000 characters). Or
 - Contact: Contact Yazid Salahudeen Mikail
 - Privacy: Website Privacy Notice — Yazid Mikail
 
-Use canonical `https://yazidsmikail.com` only after domain confirmation.
+Canonical address: `https://www.yazidsmikail.com` (confirmed by the owner).
 
 ## 15. Visual assets
 Required: approved portrait/headshot; sanitised AyéMọlẹ AI screenshot; crop case typeset table; cleared Katsina workshop images; approved conference images with role/date/photographer verified; publication cover only if rights allow; approved organisation logos only if supplied with permission.

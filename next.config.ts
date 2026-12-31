@@ -28,6 +28,22 @@ function legacyPostRedirects() {
     });
 }
 
+/**
+ * Any other production address (bare domain, *.vercel.app) → the same path on www.
+ * Vercel already sends the bare domain to www; keep www as the primary domain there,
+ * because reversing it would loop with this rule. Previews are left alone.
+ */
+const PRIMARY = "https://www.yazidsmikail.com";
+function primaryDomainRedirects() {
+  if (process.env.VERCEL_ENV !== "production") return [];
+  return ["yazidsmikail\\.com", ".+\\.vercel\\.app"].flatMap((value) => [
+    { source: "/", has: [{ type: "host" as const, value }], destination: `${PRIMARY}/`, permanent: true },
+    // Files (robots.txt, images) keep their exact path; pages get the trailing slash here to save a second hop.
+    { source: "/:path(.*\\.[^/]+)", has: [{ type: "host" as const, value }], destination: `${PRIMARY}/:path`, permanent: true },
+    { source: "/:path(.*[^/])", has: [{ type: "host" as const, value }], destination: `${PRIMARY}/:path/`, permanent: true },
+  ]);
+}
+
 const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
@@ -42,6 +58,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...primaryDomainRedirects(),
       { source: "/service", destination: "/services/", permanent: true },
       { source: "/advisory", destination: "/services/", permanent: true },
       { source: "/now", destination: "/about/#milestones", permanent: true },

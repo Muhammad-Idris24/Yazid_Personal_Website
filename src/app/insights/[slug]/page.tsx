@@ -44,12 +44,23 @@ export default async function Article({ params }: PageProps<"/insights/[slug]">)
           headline: p.title,
           datePublished: p.date,
           dateModified: p.date,
-          author: { "@type": "Person", name: p.author, ...(siteUrl ? { url: siteUrl } : {}) },
+          author: { "@type": "Person", name: p.author, url: siteUrl },
           publisher: { "@type": "Person", name: p.author },
           description: p.excerpt,
           inLanguage: "en-GB",
           image: new URL(`/insights/${p.slug}/opengraph-image/`, metadataBase).toString(),
-          ...(siteUrl ? { mainEntityOfPage: `${siteUrl}/insights/${p.slug}/` } : {}),
+          mainEntityOfPage: `${siteUrl}/insights/${p.slug}/`,
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+            { "@type": "ListItem", position: 2, name: "Insights", item: `${siteUrl}/insights/` },
+            { "@type": "ListItem", position: 3, name: p.title },
+          ],
         }}
       />
       <header className="border-b border-line">

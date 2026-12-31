@@ -104,7 +104,7 @@ Setting a Clear Path Towards Nigeria’s Net Zero Target by 2060:
 
 In conclusion, as Nigeria’s President-elect, you have a critical role to play in leading the country towards a sustainable and low-carbon future. By prioritizing investments in renewable energy, implementing Nigeria’s NDCs, and setting a clear path towards net-zero emissions, you can help position Nigeria as a leader in the global fight against climate change while also promoting sustainable development and economic growth. It is important to prioritize these efforts and work towards achieving Nigeria’s climate targets to ensure a better future for all Nigerians.
 
-[Ibrahim M. S.](http://linkedin.com/in/dheenylkhair) And [Yazid S. Mikail](https://yazidsmikail.com/) 
+[Ibrahim M. S.](http://linkedin.com/in/dheenylkhair) And [Yazid S. Mikail](https://www.yazidsmikail.com/) 
 
 Writes from Zaria, Kaduna State
 

@@ -12,16 +12,17 @@ const serif = Source_Serif_4({ variable: "--font-source-serif", subsets: ["latin
 const sans = Open_Sans({ variable: "--font-open-sans", subsets: ["latin", "latin-ext"], display: "swap" });
 
 const settings = getSettings();
+const defaultTitle = `${settings.name} — ${settings.headline}`;
 
 export const metadata: Metadata = {
   metadataBase,
   title: {
-    default: "Yazid Salahudeen Mikail — Applied AI and Climate Intelligence",
+    default: defaultTitle,
     template: "%s",
   },
   description: settings.core_statement + " " + settings.descriptor,
   applicationName: settings.name,
-  authors: [{ name: settings.name, ...(siteUrl ? { url: siteUrl } : {}) }],
+  authors: [{ name: settings.name, url: siteUrl }],
   creator: settings.name,
   publisher: settings.name,
   keywords: [
@@ -55,12 +56,12 @@ export const metadata: Metadata = {
     type: "website",
     siteName: settings.name,
     locale: "en_GB",
-    title: "Yazid Salahudeen Mikail — Applied AI and Climate Intelligence",
+    title: defaultTitle,
     description: settings.core_statement + " " + settings.descriptor,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yazid Salahudeen Mikail — Applied AI and Climate Intelligence",
+    title: defaultTitle,
     description: settings.core_statement + " " + settings.descriptor,
   },
 };
