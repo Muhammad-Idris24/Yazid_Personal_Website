@@ -68,51 +68,49 @@ export default function Home() {
         }}
       />
 
-      {/* OPENING — one clear offer, two actions and a line of evidence */}
-      <section className="pt-4 sm:pt-6">
-        <Container>
-          <div className="relative flex flex-col overflow-hidden rounded-2xl bg-stone lg:block lg:min-h-[38rem]">
-            <div className="relative order-2 h-[20rem] sm:h-[26rem] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[52%]">
-              {s.portrait ? (
-                <Image
-                  src={s.portrait}
-                  alt={s.portrait_alt}
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 52vw, 100vw"
-                  quality={85}
-                  className="object-cover object-[30%_20%] origin-[15%_30%] scale-[1.18]"
-                />
-              ) : (
-                <div className="grid h-full place-items-center bg-ink/90 p-10"><PortraitSlot src="" alt="" initials="YSM" /></div>
-              )}
-              <div aria-hidden className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-stone to-transparent lg:inset-y-0 lg:left-0 lg:h-auto lg:w-40 lg:bg-gradient-to-r" />
-            </div>
+      {/* OPENING — fills the screen below the header. Phones: portrait above, text over its faded lower edge. Desktop: slanted portrait on the right. */}
+      <section className="on-dark relative isolate flex min-h-[calc(100svh-4.5rem-1px)] flex-col justify-end overflow-hidden bg-ink-900 text-ivory lg:justify-center">
+        <div className="absolute inset-x-0 top-0 -z-10 h-[62%] lg:left-auto lg:h-full lg:w-[54%] min-[106rem]:w-[52%] lg:[clip-path:polygon(16%_0,100%_0,100%_100%,0_100%)]">
+          {s.portrait ? (
+            <Image
+              src={s.portrait}
+              alt={s.portrait_alt}
+              fill
+              priority
+              sizes="(min-width: 1024px) 60vw, 100vw"
+              quality={85}
+              className="object-cover object-[50%_15%]"
+            />
+          ) : (
+            <div className="grid h-full place-items-center p-10"><PortraitSlot src="" alt="" initials="YSM" /></div>
+          )}
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/75 via-40% to-transparent to-70% lg:hidden" />
+        </div>
 
-            <div className="relative z-10 order-1 px-6 pt-10 pb-10 sm:px-10 lg:w-[52%] lg:px-12 lg:py-14">
-              <Eyebrow>{s.headline}</Eyebrow>
-              <h1 className="mt-6 font-serif text-[1.875rem] leading-[1.08] font-medium tracking-[-0.02em] sm:text-5xl lg:text-[2.75rem]">
-                {s.core_statement}
-              </h1>
-              <p className="mt-6 max-w-xl text-base text-ink/80">{sv.intro}</p>
-              <p className="mt-3 text-sm text-ink/70">
-                Based in {s.location}. I work in {s.working_languages}.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Button href={contactFor("advisory")}>
-                  Discuss a consulting assignment <Arrow />
-                </Button>
-                <Button href={contactFor("facilitation")} variant="outline">
-                  Plan a workshop or retreat <Arrow />
-                </Button>
-              </div>
-              <p className="mt-8 max-w-xl border-t border-ink/15 pt-5 text-sm text-ink/80">
-                In Katsina, I led a workshop where more than 30 participants developed a shared advocacy strategy for public data.{" "}
-                <Link href="/work/katsina-data/" className="inline-flex items-center gap-1 font-semibold text-accent underline underline-offset-4 hover:text-clay">
-                  Read the case <Arrow />
-                </Link>
-              </p>
+        <Container className="pt-[max(27svh,12.5rem)] pb-6 sm:pb-12 lg:pt-6 lg:pb-4">
+          <div className="lg:w-[46%] min-[106rem]:w-[44%]">
+            <Eyebrow light>{s.headline}</Eyebrow>
+            <h1 className="mt-4 text-[2rem] leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:mt-6 lg:text-[clamp(2.5rem,min(4vw,7.5svh),4rem)] min-[106rem]:text-[3.25rem]">
+              {s.core_statement}
+            </h1>
+            <p className="mt-4 max-w-xl text-base text-ivory/85 lg:mt-6 lg:text-lg">{sv.intro}</p>
+            <p className="mt-3 hidden text-sm text-ivory/75 sm:block">
+              Based in {s.location}. I work in {s.working_languages}.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-8 xl:w-max xl:flex-nowrap">
+              <Button href={contactFor("advisory")} variant="gold">
+                Discuss a consulting assignment <Arrow />
+              </Button>
+              <Button href={contactFor("facilitation")} variant="outline-light">
+                Plan a workshop or retreat <Arrow />
+              </Button>
             </div>
+            <p className="mt-8 hidden max-w-xl border-t border-ivory/20 pt-5 text-sm text-ivory/80 xl:block">
+              In Katsina, I led a workshop where more than 30 participants developed a shared advocacy strategy for public data.{" "}
+              <Link href="/work/katsina-data/" className="inline-flex items-center gap-1 font-semibold text-gold underline underline-offset-4 hover:text-ivory">
+                Read the case <Arrow />
+              </Link>
+            </p>
           </div>
         </Container>
       </section>
