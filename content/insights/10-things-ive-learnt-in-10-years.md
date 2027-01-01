@@ -82,6 +82,4 @@ Grit, resilience and the ability to adapt will get you through a lot of it. Most
 
 *I hope you find these ten lessons useful. Take this as an early birthday gift from me to you. And with that, let me officially welcome you to my updated portfolio.*
 
-*Wrapping up with my favorite quote and reminder , "In a world where you can be anything you want, be kind"* 
-
-**Yazid Salahudeen Mikail, 1st January 2027.**
+*Wrapping up with my favorite quote and reminder , "In a world where you can be anything you want, be kind"*
