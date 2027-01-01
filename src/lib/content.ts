@@ -75,7 +75,6 @@ const profileSchema = z.object({
   bio_50: z.string(),
   bio_100: z.string(),
   host_intro: z.string(),
-  byline: str,
 });
 const photoSchema = z.object({
   id: z.string().min(1),
@@ -97,6 +96,15 @@ export function getPhoto(id: string | undefined): Photo | undefined {
 }
 
 export const getProfile = () => readJson("profile.json", profileSchema);
+
+/** The photo and short bio shown with every article Yazid wrote. */
+const authorSchema = z.object({
+  photo: z.string().startsWith("/"),
+  /** Left empty, the crop favours the top of the photo, where a face usually is. */
+  photo_position: str.transform((v) => v || "50% 20%"),
+  bio: z.string().min(1),
+});
+export const getAuthor = () => readJson("author.json", authorSchema);
 
 const homeSchema = z.object({
   greeting: z.string(),

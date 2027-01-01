@@ -16,6 +16,8 @@ Topics are People & everyday life, Leadership, AI & data, and Climate & policy. 
 
 **Ten-year reflection:** when the article is finished, publish it and pin it. Suggested title: "Ten years in development, and what I’m still figuring out". Suggested excerpt: "In January 2017, I started taking on more structured roles in development. Ten years and quite a few job titles later, I’ve been thinking about the people, the questions and the work that stayed with me."
 
+**Author photo and short bio:** edit them once under Site → Article author; every article Yazid wrote or co-wrote updates. An article whose author field does not name Yazid shows no photo or bio.
+
 ## Update a case
 Required: title/slug, date/period, location, organisation, Yazid's role, team contribution, problem, approach, evidence, limitations, source links and enquiry type. Never turn team outcomes into individual achievements or remove case limitations.
 

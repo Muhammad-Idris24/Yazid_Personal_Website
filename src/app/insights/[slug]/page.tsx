@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { formatDate, getAllInsights, getInsight, getProfile, getProjects, getSettings, TOPICS } from "@/lib/content";
+import { formatDate, getAllInsights, getInsight, getProjects, getSettings, TOPICS } from "@/lib/content";
 import { renderMarkdown } from "@/lib/markdown";
 import { canonical, showDrafts, siteUrl, withSocial, metadataBase } from "@/lib/site";
+import { AboutTheAuthor, ArticleByline } from "@/components/Author";
 import { ViewCount } from "@/components/ViewCount";
 import { Arrow, Button, Container, JsonLd } from "@/components/ui";
 
@@ -32,8 +33,8 @@ export default async function Article({ params }: PageProps<"/insights/[slug]">)
   const { slug } = await params;
   const p = getInsight(slug);
   if (!p) notFound();
-  const profile = getProfile();
   const s = getSettings();
+  const byYazid = p.author.split(" and ").some((name) => name.startsWith("Yazid "));
   const related = getProjects().find((x) => x.slug === p.related_case);
 
   return (
@@ -70,10 +71,10 @@ export default async function Article({ params }: PageProps<"/insights/[slug]">)
             <Link href="/insights/" className="hover:text-accent">Insights</Link> <span aria-hidden>/</span> <Link href={`/insights/?topic=${p.topic}`} className="hover:text-accent">{TOPICS[p.topic]}</Link>
           </nav>
           <h1 className="mt-4 max-w-5xl text-3xl font-medium sm:text-4xl lg:text-5xl">{p.title}</h1>
-          <p className="mt-6 text-sm text-ink/75">
-            By {p.author} · <time dateTime={p.date}>{formatDate(p.date)}</time>
+          <ArticleByline author={p.author} photo={byYazid}>
+            <time dateTime={p.date}>{formatDate(p.date)}</time>
             <ViewCount slug={p.slug} />
-          </p>
+          </ArticleByline>
         </Container>
       </header>
 
@@ -102,7 +103,7 @@ export default async function Article({ params }: PageProps<"/insights/[slug]">)
         <div className="prose-article max-w-[78ch] lg:text-[1.125rem]" dangerouslySetInnerHTML={{ __html: renderMarkdown(p.body) }} />
 
         <footer className="mt-10 space-y-8 border-t border-line pt-10">
-          {!p.legacy && <p className="max-w-[78ch] text-ink/80">{profile.byline}</p>}
+          {byYazid && <AboutTheAuthor />}
           <div className="flex flex-wrap gap-3">
             {related && (
               <Button href={`/work/${related.slug}/`}>
