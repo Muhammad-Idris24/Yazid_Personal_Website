@@ -16,7 +16,7 @@ excerpt: >-
   Some I’ve mastered, others I’m still learning.
 cover: /uploads/yazid-on-a-beach.jpeg
 cover_alt: Yazid Salahudeen Mikail on a beach in Istanbul
-cover_credit: Mohammed Bayero Yayandi
+cover_credit: "Photo Credit: Mohammed Bayero Yayandi"
 legacy: false
 legacy_media_removed: -26
 ---
