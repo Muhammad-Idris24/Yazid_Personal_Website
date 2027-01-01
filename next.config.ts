@@ -54,6 +54,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   images: { qualities: [75, 85] },
+  // The view count checks the article exists, so it needs the articles at run time.
+  outputFileTracingIncludes: { "/api/views/*": ["./content/insights/**/*"] },
   turbopack: {
     rules: {
       "*.css": {

@@ -50,3 +50,9 @@ The 50-page blueprint recommends WordPress. The owner explicitly selected the Ya
 - "10 years in international development" replaces "seven years". It never describes AI experience.
 - The 20 and 28 March 2023 climate articles are one piece: the 28 March version stays with both authors credited, and the other redirects to it.
 - Ripple Green link stays `https://ripplegreenltd.com/`; the owner is renewing the domain.
+
+## Article view counts (1 January 2027)
+- Each article shows a public view count: one view per browser, remembered in that browser's local storage. A phone and a laptop count as two.
+- Known bots and link previews are not counted. Treat the number as a good guide; a determined person could inflate it.
+- Stored in Upstash Redis as one number per article (`views:<slug>`), with nothing about the visitor. Local testing and previews use `views:local:<slug>` and `views:preview:<slug>`.
+- A renamed slug starts again from zero.

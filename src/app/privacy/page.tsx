@@ -40,6 +40,12 @@ export default function Privacy() {
               protect the service.
             </li>
             <li>
+              <strong>Article views.</strong> Each article shows roughly how many times it has been viewed. So that you are
+              counted once, your browser keeps a small note of which articles it has opened. The note stays on your
+              device and you can remove it by clearing this site’s data. Only the total for each article is stored, with
+              nothing that identifies you.
+            </li>
+            <li>
               <strong>Enquiries.</strong> This website has no contact form. If you write by email or through LinkedIn,
               I receive whatever you choose to include, such as your name, email address and message.
             </li>
@@ -49,13 +55,15 @@ export default function Privacy() {
           <p>
             Enquiry details are used only to read and reply to your enquiry and to keep a record of the conversation.
             The basis is your request to be contacted and my legitimate interest in responding to it. Your details are
-            not sold, used for marketing or added to a mailing list.
+            not sold, used for marketing or added to a mailing list. Article view counts rest on my legitimate interest in
+            knowing how widely an article is read.
           </p>
 
           <h2>Who processes it</h2>
           <p>
             Emails are received in a Google (Gmail) account and LinkedIn messages are handled by LinkedIn, under those
-            providers’ own terms; both may process data outside Nigeria. The website itself is hosted by Vercel.
+            providers’ own terms; both may process data outside Nigeria. The website itself is hosted by Vercel, and the
+            article view totals are kept in an Upstash database.
           </p>
 
           <h2>How long it is kept</h2>
