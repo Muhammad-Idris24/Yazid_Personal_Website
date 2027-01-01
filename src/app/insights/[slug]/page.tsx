@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { formatDate, getAllInsights, getInsight, getProfile, getProjects, getSettings, TOPICS } from "@/lib/content";
 import { renderMarkdown } from "@/lib/markdown";
 import { canonical, showDrafts, siteUrl, withSocial, metadataBase } from "@/lib/site";
+import { ViewCount } from "@/components/ViewCount";
 import { Arrow, Button, Container, JsonLd } from "@/components/ui";
 
 export const dynamicParams = false;
@@ -71,6 +72,7 @@ export default async function Article({ params }: PageProps<"/insights/[slug]">)
           <h1 className="mt-4 max-w-5xl text-3xl font-medium sm:text-4xl lg:text-5xl">{p.title}</h1>
           <p className="mt-6 text-sm text-ink/75">
             By {p.author} · <time dateTime={p.date}>{formatDate(p.date)}</time>
+            <ViewCount slug={p.slug} />
           </p>
         </Container>
       </header>
